@@ -3,18 +3,24 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 TOOL = Path(__file__).resolve().parents[1] / "remap_catalog.py"
 
+# The QML install dir differs between distros: Arch, Fedora, Debian.
+QML_DIRS = ["usr/lib/qt6/qml", "usr/lib64/qt6/qml", "usr/lib/x86_64-linux-gnu/qt6/qml"]
 
-def test_remaps_staged_keys_to_repo_relative(tmp_path):
+
+@pytest.mark.parametrize("qml_dir", QML_DIRS)
+def test_remaps_staged_keys_to_repo_relative(tmp_path, qml_dir):
     cat = {
         "units": [
             {"file": "usr/share/plasma/plasmoids/lu.waldrich.dock.plasmoid/contents/ui/TasksExtendedManager.qml",
              "name": "addToBuffer", "start_line": 10, "end_line": 14, "loc": 5,
              "key": "usr/share/plasma/plasmoids/lu.waldrich.dock.plasmoid/contents/ui/TasksExtendedManager.qml::addToBuffer@10"},
-            {"file": "usr/lib64/qt6/qml/lu/waldrich/dock/components/CheckBox.qml",
+            {"file": f"{qml_dir}/lu/waldrich/dock/components/CheckBox.qml",
              "name": "onClicked", "start_line": 3, "end_line": 5, "loc": 3,
-             "key": "usr/lib64/qt6/qml/lu/waldrich/dock/components/CheckBox.qml::onClicked@3"},
+             "key": f"{qml_dir}/lu/waldrich/dock/components/CheckBox.qml::onClicked@3"},
             {"file": "tests/qml/_covself/CovSelf.qml",
              "name": "covSelfCovered", "start_line": 6, "end_line": 9, "loc": 4,
              "key": "tests/qml/_covself/CovSelf.qml::covSelfCovered@6"},
@@ -36,15 +42,16 @@ def test_remaps_staged_keys_to_repo_relative(tmp_path):
     assert "tests/qml/_covself/CovSelf.qml" in files
 
 
-def test_merges_multiple_catalogs_dedup_by_key(tmp_path):
+@pytest.mark.parametrize("qml_dir", QML_DIRS)
+def test_merges_multiple_catalogs_dedup_by_key(tmp_path, qml_dir):
     staged = {"units": [
         # Unique to the staged catalog — only present if the first catalog is actually merged.
         {"file": "usr/share/plasma/plasmoids/lu.waldrich.dock.plasmoid/contents/ui/Unique.qml",
          "name": "onLoad", "start_line": 1, "end_line": 2, "loc": 2,
          "key": "usr/share/plasma/plasmoids/lu.waldrich.dock.plasmoid/contents/ui/Unique.qml::onLoad@1"},
-        {"file": "usr/lib64/qt6/qml/lu/waldrich/dock/components/CheckBox.qml",
+        {"file": f"{qml_dir}/lu/waldrich/dock/components/CheckBox.qml",
          "name": "onClicked", "start_line": 3, "end_line": 5, "loc": 3,
-         "key": "usr/lib64/qt6/qml/lu/waldrich/dock/components/CheckBox.qml::onClicked@3"},
+         "key": f"{qml_dir}/lu/waldrich/dock/components/CheckBox.qml::onClicked@3"},
     ]}
     covself = {"units": [
         {"file": "tests/qml/_covself/CovSelf.qml", "name": "covSelfCovered",
@@ -74,7 +81,8 @@ def test_merges_multiple_catalogs_dedup_by_key(tmp_path):
     assert not any("usr/" in u["file"] for u in data["units"])
 
 
-def test_remaps_runlog_tick_keys_to_repo_relative(tmp_path):
+@pytest.mark.parametrize("qml_dir", QML_DIRS)
+def test_remaps_runlog_tick_keys_to_repo_relative(tmp_path, qml_dir):
     # A staged tick carries the install prefix; an already-repo-relative tick
     # (mirror run / _covself) must pass through untouched; non-tick lines stay.
     runlog = (
@@ -82,7 +90,7 @@ def test_remaps_runlog_tick_keys_to_repo_relative(tmp_path):
         "lu.waldrich.dock.plasmoid/contents/ui/TasksExtendedManager.qml::addToBuffer@10\n"
         "PASS   : some::test()\n"
         "QWARN  : qml: __COV_TICK__:tests/qml/_covself/CovSelf.qml::covSelfCovered@6\n"
-        "QWARN  : qml: __COV_TICK__:usr/lib64/qt6/qml/lu/waldrich/dock/components/CheckBox.qml::onClicked@3\n"
+        f"QWARN  : qml: __COV_TICK__:{qml_dir}/lu/waldrich/dock/components/CheckBox.qml::onClicked@3\n"
     )
     src = tmp_path / "run.txt"
     src.write_text(runlog, encoding="utf-8")
@@ -100,7 +108,7 @@ def test_remaps_runlog_tick_keys_to_repo_relative(tmp_path):
     assert "PASS   : some::test()" in text
     # No staged prefixes leak through.
     assert "usr/share/plasma" not in text
-    assert "usr/lib64/qt6" not in text
+    assert qml_dir not in text
 
 
 def test_runlog_requires_runlog_out(tmp_path):

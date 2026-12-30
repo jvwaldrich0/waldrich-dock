@@ -37,29 +37,21 @@ PREFIX_MAP: list[tuple[str, str]] = [
         "usr/share/plasma/shells/lu.waldrich.dock.shell/contents",
         "shell/package/contents",
     ),
-    (
-        "usr/lib64/qt6/qml/lu/waldrich/dock/components",
-        "declarativeimports/components",
-    ),
-    (
-        "usr/lib64/qt6/qml/lu/waldrich/dock/core",
-        "declarativeimports/core",
-    ),
-    (
-        "usr/lib64/qt6/qml/lu/waldrich/dock/abilities",
-        "declarativeimports/abilities",
-    ),
 ]
 
 # Sort by descending length so the longest match wins if prefixes ever overlap.
 PREFIX_MAP.sort(key=lambda pair: len(pair[0]), reverse=True)
+
+# The dock's QML modules sit in the QML install dir, which depends on the distro
+# (usr/lib/qt6/qml, usr/lib64/qt6/qml, ...), so match whatever comes before the module.
+_QML_MODULE = re.compile(r"^usr/(?:[^/]+/)*?lu/waldrich/dock/(components|core|abilities)(?=/)")
 
 
 def remap(s: str) -> str:
     for staged, repo in PREFIX_MAP:
         if s.startswith(staged):
             return repo + s[len(staged):]
-    return s
+    return _QML_MODULE.sub(r"declarativeimports/\1", s)
 
 
 # The staged run's __COV_TICK__ keys carry staged install prefixes too, so the

@@ -1093,6 +1093,7 @@ set_tests_properties(alternativescreateapplettest PROPERTIES
 # from QMLTESTRUNNER.
 include(ECMQueryQt)
 ecm_query_qt(LATTE_QT_QML_DIR QT_INSTALL_QML)
+ecm_query_qt(LATTE_QT_BIN_DIR QT_INSTALL_BINS)
 function(latte_check_qml_module uri result)
     string(REPLACE "." "/" _rel "${uri}")
     set(_found FALSE)
@@ -1107,11 +1108,15 @@ latte_check_qml_module(org.kde.plasma.configuration HAVE_PLASMA_CONFIGURATION_QM
 
 # A Containment built in the runner's setup creates a KActivities::Info, which would start
 # kactivitymanagerd on the session bus; the dead bus keeps the gates off it.
+# LATTE_QML_INSTALL_DIR is where the dock's own modules land under the stage. The FULL variable
+# is absolute whether KDE_INSTALL_QMLDIR is relative to the prefix or a Qt system path.
 set(LATTE_QML_GATE_ENV "STAGE=${LATTE_SHELL_STAGE}" "LATTE_QT_QML_DIR=${LATTE_QT_QML_DIR}"
-    "${LATTE_NO_SESSION_BUS}")
+    "LATTE_QML_INSTALL_DIR=${KDE_INSTALL_FULL_QMLDIR}" "${LATTE_NO_SESSION_BUS}")
 if(NOT HAVE_PLASMOID_QML_MODULE OR NOT HAVE_PLASMA_CONFIGURATION_QML_MODULE)
     add_subdirectory(plasmaqmlrunner)
     list(APPEND LATTE_QML_GATE_ENV "QMLTESTRUNNER=$<TARGET_FILE:latteqmltestrunner>")
+else()
+    list(APPEND LATTE_QML_GATE_ENV "QMLTESTRUNNER=${LATTE_QT_BIN_DIR}/qmltestrunner")
 endif()
 
 # Headless QML compile gate: compiles every shell/containment/plasmoid QML in the

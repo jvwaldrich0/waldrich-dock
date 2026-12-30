@@ -391,16 +391,23 @@ void ScriptGuardTest::qmlRunners_importQtModulesFromTheDirectoryTheBuildProbed()
     for (const QString &rel : scripts) {
         const QString src = codeOnly(readRepoFile(rel));
         QVERIFY2(!src.isEmpty(), qPrintable(rel + QStringLiteral(" unreadable")));
-        QVERIFY2(!src.contains(QStringLiteral("-import /usr/lib64/qt6/qml")),
-                 qPrintable(rel + QStringLiteral(" imports a hardcoded Qt QML directory instead of $LATTE_QT_QML_DIR")));
         QVERIFY2(src.contains(QStringLiteral("-import \"$LATTE_QT_QML_DIR\"")),
                  qPrintable(rel + QStringLiteral(" does not import $LATTE_QT_QML_DIR")));
+    }
+
+    // The libdir is lib64 on Fedora and lib on Arch, for Qt's modules and the staged ones alike.
+    for (const QString &dir : {QStringLiteral("/lib64/"), QStringLiteral("/lib/qt6")}) {
+        const QStringList hits = shellScriptsContaining(dir);
+        QVERIFY2(hits.isEmpty(),
+                 qPrintable(QStringLiteral("these hardcode a libdir (%1): %2").arg(dir, hits.join(QStringLiteral(", ")))));
     }
 
     const QString cmake = readRepoFile(QStringLiteral("tests/CMakeLists.txt"));
     QVERIFY2(!cmake.isEmpty(), "tests/CMakeLists.txt unreadable");
     QVERIFY2(cmake.contains(QStringLiteral("\"LATTE_QT_QML_DIR=${LATTE_QT_QML_DIR}\"")),
              "the QML gate environment must hand the scripts the directory the probe looked in");
+    QVERIFY2(cmake.contains(QStringLiteral("\"LATTE_QML_INSTALL_DIR=${KDE_INSTALL_FULL_QMLDIR}\"")),
+             "the QML gate environment must hand the scripts the directory the modules install to");
     for (const char *test : {"qmlloadcompile", "qmlpkg", "qmlinteraction"}) {
         const int at = cmake.indexOf(QStringLiteral("set_tests_properties(%1 PROPERTIES").arg(QLatin1String(test)));
         QVERIFY2(at != -1, test);
@@ -811,6 +818,10 @@ void ScriptGuardTest::loadCompile_reportsItsSkippedFilesAsUnchecked()
     QVERIFY(QDir().mkpath(shell));
     QVERIFY(!writeExecutable(shell, QStringLiteral("Skipped.qml"), QStringLiteral("import lu.waldrich.dock.private.app 0.1 as LatteApp\n")).isEmpty());
     QVERIFY(!writeExecutable(shell, QStringLiteral("Kept.qml"), QStringLiteral("import QtQuick\n")).isEmpty());
+    // The script refuses a stage without the dock's QML modules.
+    const QString core = tmp.path() + QStringLiteral("/usr/lib/qt6/qml/lu/waldrich/dock/core");
+    QVERIFY(QDir().mkpath(core));
+    QVERIFY(!writeExecutable(core, QStringLiteral("qmldir"), QStringLiteral("module lu.waldrich.dock.core\n")).isEmpty());
 
     QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
     env.insert(QStringLiteral("STAGE"), tmp.path());

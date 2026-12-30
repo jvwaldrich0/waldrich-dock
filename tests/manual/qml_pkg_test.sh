@@ -16,15 +16,15 @@
 set -u
 
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
+. "$REPO/tests/lib/qml_dirs.sh"
 STAGE="${STAGE:?set STAGE to a staged install; ctest passes it from the shellpackage fixture}"
-QMLTESTRUNNER="${QMLTESTRUNNER:-/usr/lib64/qt6/bin/qmltestrunner}"
-# Where Qt's own QML modules live. ctest passes the QT_INSTALL_QML it probed for the plasmoid
-# modules, so this script and that probe look in the same place.
-LATTE_QT_QML_DIR="${LATTE_QT_QML_DIR:-/usr/lib64/qt6/qml}"
 
 if [ ! -d "$STAGE/usr/share/plasma" ]; then
     echo "no staged install at $STAGE (expected the shellpackage fixture to provide it)"; exit 2
 fi
+# ctest passes the runner and Qt's QML dir from CMake (the QT_INSTALL_QML it probed for the
+# plasmoid modules, so this script and that probe look in the same place).
+resolve_qt_paths || exit 2
 
 QMLREL="$("$REPO/tests/coverage/drop_stage_module.sh" "$STAGE")" || exit 2
 
