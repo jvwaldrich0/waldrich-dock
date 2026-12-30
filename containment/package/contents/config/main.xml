@@ -114,7 +114,7 @@
     </entry>
     <entry name="backgroundStyle" type="Int">
       <default>0</default>
-      <label>0: Plasma theme, 1: Notch, 2: Island. The last two match Dynamic Island</label>
+      <label>0: Plasma theme, 1: Notch, 2: Island. The last two match Waldrich Island</label>
     </entry>
     <entry name="backgroundStyleColor" type="String">
       <default>#000000</default>

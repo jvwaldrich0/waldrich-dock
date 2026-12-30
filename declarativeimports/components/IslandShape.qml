@@ -10,7 +10,7 @@ import org.kde.plasma.core as PlasmaCore
 
 import "code/Contour.js" as Contour
 
-//! The outline of Dynamic Island, for any screen edge. Notch (pill = 0): flush with the edge, and two
+//! The outline of Waldrich Island, for any screen edge. Notch (pill = 0): flush with the edge, and two
 //! small curves outside of the item, the ears, join it to the edge. Pill (pill = 1): four rounded
 //! corners. In between the ears shrink away first and then the corners at the edge get round.
 Item {

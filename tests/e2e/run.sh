@@ -32,7 +32,7 @@ DESTDIR="$STAGE" cmake --install "$BUILD" >"$WORK"/install.log 2>&1 \
 TEMPLATE="$REPO/shell/package/contents/templates/Default.layout.latte"
 [ -r "$TEMPLATE" ] || { echo "no layout template at $TEMPLATE"; exit 2; }
 cp "$TEMPLATE" "$HOMEDIR/.config/waldrich-dock/Default.layout.latte"
-printf '[UniversalSettings]\ncurrentLayout=Default\n' > "$HOMEDIR/.config/waldrich-dockrc"
+printf '[UniversalSettings]\ncurrentLayout=Default\n' > "$HOMEDIR/.config/waldrichdockrc"
 
 SESS="$WORK/session.sh"
 cat > "$SESS" <<EOF

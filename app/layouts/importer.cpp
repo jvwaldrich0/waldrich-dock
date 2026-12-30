@@ -372,7 +372,7 @@ bool Importer::exportFullConfiguration(QString file)
         return false;
     }
 
-    archive.addLocalFile(Latte::configPath() + QStringLiteral("/waldrich-dockrc"), QStringLiteral("waldrich-dockrc"));
+    archive.addLocalFile(Latte::configPath() + QStringLiteral("/waldrichdockrc"), QStringLiteral("waldrichdockrc"));
 
     for(const auto &layoutName : availableLayouts()) {
         archive.addLocalFile(layoutUserFilePath(layoutName), QStringLiteral("waldrich-dock/") + layoutName + CoronaHelpers::LAYOUTEXTENSION);
@@ -454,7 +454,7 @@ Importer::LatteFileVersion Importer::fileVersion(QString file)
 
 
     //rc file
-    QString rcFile(archiveTempDir.path() + QStringLiteral("/waldrich-dockrc"));
+    QString rcFile(archiveTempDir.path() + QStringLiteral("/waldrichdockrc"));
 
     if (!QFile::exists(rcFile)) {
         //! the archive was exported by Latte Dock
@@ -532,7 +532,7 @@ bool Importer::importHelper(QString fileName)
     QTemporaryDir archiveTempDir;
     archive.directory()->copyTo(archiveTempDir.path());
 
-    const QString rcFile = Latte::configPath() + QStringLiteral("/waldrich-dockrc");
+    const QString rcFile = Latte::configPath() + QStringLiteral("/waldrichdockrc");
     QFile::remove(rcFile);
 
     if (version == ConfigVersion2) {

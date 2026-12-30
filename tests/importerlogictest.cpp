@@ -69,10 +69,10 @@ private:
 
     // Build a .latterc tar archive holding the named member files. Each pair is
     // (archive member name -> a KConfig group/key/value triplet rendered to text),
-    // matching what fileVersion() peeks at: waldrich-dockrc[UniversalSettings/version]
+    // matching what fileVersion() peeks at: waldrichdockrc[UniversalSettings/version]
     // and lattedock-appletsrc[LayoutSettings/version].
     QString writeArchive(const QString &path,
-                         int rcVersion,      // -1 = omit waldrich-dockrc
+                         int rcVersion,      // -1 = omit waldrichdockrc
                          int appletsVersion, // -1 = omit lattedock-appletsrc
                          bool withLatteDir,
                          bool fromLatteDock = false)
@@ -86,7 +86,7 @@ private:
             const QByteArray rc = QStringLiteral("[UniversalSettings]\nversion=%1\n")
                                       .arg(rcVersion)
                                       .toUtf8();
-            archive.writeFile(fromLatteDock ? QStringLiteral("lattedockrc") : QStringLiteral("waldrich-dockrc"), rc);
+            archive.writeFile(fromLatteDock ? QStringLiteral("lattedockrc") : QStringLiteral("waldrichdockrc"), rc);
         }
         if (appletsVersion >= 0) {
             const QByteArray applets = QStringLiteral("[LayoutSettings]\nversion=%1\n")
@@ -287,7 +287,7 @@ void ImporterLogicTest::nameOfConfigFile_data()
 
     QTest::newRow("strips latterc") << QStringLiteral("/home/u/My Config.latterc") << QStringLiteral("My Config");
     QTest::newRow("bare latterc") << QStringLiteral("foo.latterc") << QStringLiteral("foo");
-    QTest::newRow("non-latterc kept") << QStringLiteral("/p/waldrich-dockrc") << QStringLiteral("waldrich-dockrc");
+    QTest::newRow("non-latterc kept") << QStringLiteral("/p/waldrichdockrc") << QStringLiteral("waldrichdockrc");
     // The -1 lastIndexOf miss must NOT chop the trailing character (the Qt6
     // remove(-1,8) bug the chop()/endsWith() rewrite fixed).
     QTest::newRow("no extension kept") << QStringLiteral("/p/Plasma") << QStringLiteral("Plasma");
@@ -577,7 +577,7 @@ void ImporterLogicTest::exportFullConfigurationArchivesTree()
 {
     // Lay down a small config tree: the rc file, one user layout, and two custom
     // templates.
-    const QString rc = configPath() + QStringLiteral("/waldrich-dockrc");
+    const QString rc = configPath() + QStringLiteral("/waldrichdockrc");
     QFile rcFile(rc);
     QVERIFY(rcFile.open(QIODevice::WriteOnly));
     rcFile.write("[UniversalSettings]\nversion=2\n");
@@ -603,7 +603,7 @@ void ImporterLogicTest::exportFullConfigurationArchivesTree()
     KTar archive(archivePath, QStringLiteral("application/x-tar"));
     QVERIFY(archive.open(QIODevice::ReadOnly));
     const KArchiveDirectory *root = archive.directory();
-    QVERIFY(root->entries().contains(QStringLiteral("waldrich-dockrc")));
+    QVERIFY(root->entries().contains(QStringLiteral("waldrichdockrc")));
 
     const auto *latte = dynamic_cast<const KArchiveDirectory *>(root->entry(QStringLiteral("waldrich-dock")));
     QVERIFY(latte);
@@ -777,7 +777,7 @@ void ImporterLogicTest::importHelperExtractsConfigArchive()
     QFile adopted(latteDir() + QStringLiteral("/dummy"));
     QVERIFY(adopted.open(QIODevice::ReadOnly));
     QCOMPARE(adopted.readAll(), QByteArray("plugin=lu.waldrich.dock.containment"));
-    QVERIFY(QFile::exists(configPath() + QStringLiteral("/waldrich-dockrc")));
+    QVERIFY(QFile::exists(configPath() + QStringLiteral("/waldrichdockrc")));
     QVERIFY(!QFile::exists(configPath() + QStringLiteral("/lattedockrc")));
 }
 

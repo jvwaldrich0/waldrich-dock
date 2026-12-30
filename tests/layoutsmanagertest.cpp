@@ -79,7 +79,7 @@ private:
 
 void LayoutsManagerTest::initTestCase()
 {
-    // setMemoryUsage() writes waldrich-dockrc, so point config writes at a temp dir
+    // setMemoryUsage() writes waldrichdockrc, so point config writes at a temp dir
     // and keep the test out of the real config. XDG_DATA_DIRS is left untouched
     // so the installed Latte shell package still resolves for the Corona.
     QVERIFY(m_sandbox.arm());

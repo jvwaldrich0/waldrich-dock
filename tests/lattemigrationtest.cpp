@@ -66,7 +66,7 @@ private Q_SLOTS:
         QVERIFY(Migration::adoptConfiguration(path, path));
 
         const QByteArray adopted("[Containments][1]\nplugin=lu.waldrich.dock.containment\n");
-        QCOMPARE(read(path + QStringLiteral("/waldrich-dockrc")), QByteArray("[UniversalSettings]\nversion=2\n"));
+        QCOMPARE(read(path + QStringLiteral("/waldrichdockrc")), QByteArray("[UniversalSettings]\nversion=2\n"));
         QCOMPARE(read(path + QStringLiteral("/waldrich-dock/My Layout.layout.latte")), adopted);
         QCOMPARE(read(path + QStringLiteral("/waldrich-dock/templates/Mine.view.latte")), adopted);
         QVERIFY(QFile::exists(path + QStringLiteral("/waldrich-dock/.multiple-layouts_hidden.layout.latte")));
@@ -82,10 +82,10 @@ private Q_SLOTS:
 
         write(path + QStringLiteral("/lattedockrc"), "[UniversalSettings]\nversion=2\n");
         write(path + QStringLiteral("/latte/A.layout.latte"), "a");
-        write(path + QStringLiteral("/waldrich-dockrc"), "mine");
+        write(path + QStringLiteral("/waldrichdockrc"), "mine");
 
         QVERIFY(!Migration::adoptConfiguration(path, path));
-        QCOMPARE(read(path + QStringLiteral("/waldrich-dockrc")), QByteArray("mine"));
+        QCOMPARE(read(path + QStringLiteral("/waldrichdockrc")), QByteArray("mine"));
         QVERIFY(!QFile::exists(path + QStringLiteral("/waldrich-dock")));
     }
 };

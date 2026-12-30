@@ -135,7 +135,7 @@ Latte::Data::ScreensTable ScreenPool::screensTable()
 
 void ScreenPool::reload(QString path)
 {
-    QFile rcfile(path + QStringLiteral("/waldrich-dockrc"));
+    QFile rcfile(path + QStringLiteral("/waldrichdockrc"));
 
     if (rcfile.exists()) {
         qDebug() << "load screen connectors from ::: " << rcfile.fileName();

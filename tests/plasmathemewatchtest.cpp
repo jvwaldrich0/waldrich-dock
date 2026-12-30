@@ -123,7 +123,7 @@ void PlasmaThemeWatchTest::initTestCase()
     QVERIFY(QDir().mkpath(m_themeDir));
     m_themeColors = m_themeDir + QStringLiteral("/colors");
 
-    m_config = KSharedConfig::openConfig(m_sandbox.path() + QStringLiteral("/waldrich-dockrc"));
+    m_config = KSharedConfig::openConfig(m_sandbox.path() + QStringLiteral("/waldrichdockrc"));
     QVERIFY(m_config);
 }
 

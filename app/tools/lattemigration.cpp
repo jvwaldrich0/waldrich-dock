@@ -69,7 +69,7 @@ bool adoptConfiguration(const QString &sourceDir, const QString &destinationDir)
 {
     const QString sourceRc = sourceDir + QStringLiteral("/lattedockrc");
     const QString sourceLayouts = sourceDir + QStringLiteral("/latte");
-    const QString destinationRc = destinationDir + QStringLiteral("/waldrich-dockrc");
+    const QString destinationRc = destinationDir + QStringLiteral("/waldrichdockrc");
     const QString destinationLayouts = destinationDir + QStringLiteral("/waldrich-dock");
 
     if (!QFile::exists(sourceRc) || !QFileInfo(sourceLayouts).isDir()

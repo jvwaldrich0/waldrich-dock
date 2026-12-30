@@ -91,15 +91,15 @@ PlasmaCore.ToolTipArea {
         //! not just the branch that installed it.
         if (fullRepresentation.Layout && fullRepresentation.Layout.preferredWidth > 0) {
             popupWindow.mainItem.width = Qt.binding(function() {
-                return fullRepresentation?.Layout?.preferredWidth ?? _mSize.advanceWidth * 35
+                return (fullRepresentation && fullRepresentation.Layout) ? fullRepresentation.Layout.preferredWidth : _mSize.advanceWidth * 35
             })
         } else if (fullRepresentation.implicitWidth > 0) {
             popupWindow.mainItem.width = Qt.binding(function() {
-                return fullRepresentation?.implicitWidth ?? _mSize.advanceWidth * 35
+                return fullRepresentation ? fullRepresentation.implicitWidth : _mSize.advanceWidth * 35
             })
         } else if (fullRepresentation.width > 0) {
             popupWindow.mainItem.width = Qt.binding(function() {
-                return fullRepresentation?.width ?? _mSize.advanceWidth * 35
+                return fullRepresentation ? fullRepresentation.width : _mSize.advanceWidth * 35
             })
         } else {
             popupWindow.mainItem.width = Qt.binding(function() {
@@ -109,15 +109,15 @@ PlasmaCore.ToolTipArea {
 
         if (fullRepresentation.Layout && fullRepresentation.Layout.preferredHeight > 0) {
             popupWindow.mainItem.height = Qt.binding(function() {
-                return fullRepresentation?.Layout?.preferredHeight ?? _mSize.height * 25
+                return (fullRepresentation && fullRepresentation.Layout) ? fullRepresentation.Layout.preferredHeight : _mSize.height * 25
             })
         } else if (fullRepresentation.implicitHeight > 0) {
             popupWindow.mainItem.height = Qt.binding(function() {
-                return fullRepresentation?.implicitHeight ?? _mSize.height * 25
+                return fullRepresentation ? fullRepresentation.implicitHeight : _mSize.height * 25
             })
         } else if (fullRepresentation.height > 0) {
             popupWindow.mainItem.height = Qt.binding(function() {
-                return fullRepresentation?.height ?? _mSize.height * 25
+                return fullRepresentation ? fullRepresentation.height : _mSize.height * 25
             })
         } else {
             popupWindow.mainItem.height = Qt.binding(function() {

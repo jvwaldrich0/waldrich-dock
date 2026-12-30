@@ -24,7 +24,7 @@
 Latte Dock was the dock many people used on Plasma, and its development stopped. A port brought it to Plasma 6, but only for Wayland. Waldrich Dock picks it up from there.
 
 - **Zoom that follows the pointer.** Icons grow and shrink smoothly around it, by as much as you like, and never jump.
-- **Notch and Island.** A dock that grows out of the screen edge, or one that floats as a pill, made to match Dynamic Island.
+- **Notch and Island.** A dock that grows out of the screen edge, or one that floats as a pill, made to match Waldrich Island.
 - **A background that moves with the zoom.** The Notch and the Island swell around the icons that grow, in one smooth curve.
 - **Wayland and X11.** The same build runs on both. Plasma itself supports X11 up to version 6.7.
 - **Apps and widgets together.** Any Plasma widget can sit next to your apps.
@@ -163,7 +163,7 @@ The first time it opens, Waldrich Dock copies your Latte Dock settings, layouts 
 - **Layouts and backups** exported from Latte Dock (`.layout.latte`, `.view.latte` and `.latterc`) can be imported.
 - **Indicators made for Latte Dock** don't work yet: they load its modules by name, and here those have another name.
 
-To copy the settings again, quit Waldrich Dock, remove `~/.config/waldrich-dockrc` and `~/.config/waldrich-dock`, and open it.
+To copy the settings again, quit Waldrich Dock, remove `~/.config/waldrichdockrc` and `~/.config/waldrich-dock`, and open it.
 
 ## Status
 

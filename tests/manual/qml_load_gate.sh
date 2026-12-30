@@ -75,7 +75,7 @@ TEMPLATE="$REPO/shell/package/contents/templates/Default.layout.latte"
 [ -r "$TEMPLATE" ] || { echo "qml_load_gate: cannot read $TEMPLATE" >&2; exit 2; }
 mkdir -p "$HOMEDIR/.config/waldrich-dock" || exit 2
 cp "$TEMPLATE" "$HOMEDIR/.config/waldrich-dock/Default.layout.latte" || exit 2
-printf '[UniversalSettings]\ncurrentLayout=Default\n' > "$HOMEDIR/.config/waldrich-dockrc" || exit 2
+printf '[UniversalSettings]\ncurrentLayout=Default\n' > "$HOMEDIR/.config/waldrichdockrc" || exit 2
 
 # launch_nested_kwin takes a script path and no arguments.
 SESS="$WORK/session.sh"
