@@ -12,7 +12,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.components as PlasmaComponents
 import org.kde.kirigami as Kirigami
 
-import lu.waldrich.betterdock.components 1.0 as LatteComponents
+import lu.waldrich.dock.components 1.0 as LatteComponents
 
 import "code/DockStyle.js" as DockStyle
 
@@ -32,8 +32,8 @@ ColumnLayout {
         Repeater {
             model: [
                 { style: DockStyle.THEME, name: i18nc("background style", "Plasma theme"), tip: i18n("The panel background of the Plasma theme") },
-                { style: DockStyle.NOTCH, name: i18nc("background style", "Notch"), tip: i18n("Joined to the screen edge, like the notch of Dynamic Island") },
-                { style: DockStyle.ISLAND, name: i18nc("background style", "Island"), tip: i18n("A floating pill, like Dynamic Island") }
+                { style: DockStyle.NOTCH, name: i18nc("background style", "Notch"), tip: i18n("Joined to the screen edge, like the notch of the island") },
+                { style: DockStyle.ISLAND, name: i18nc("background style", "Island"), tip: i18n("A floating pill, like the island") }
             ]
 
             QQC2.AbstractButton {

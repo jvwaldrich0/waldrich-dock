@@ -65,14 +65,14 @@ void ActionsHandler::initItems()
     itemid = QLatin1String(Latte::Data::ContextMenu::PREFERENCESACTION);
     itemindex = Latte::Data::ContextMenu::ACTIONSEDITORDER.indexOf(itemid);
     m_items[itemid] = new ActionsDialog::ActionListWidgetItem(QIcon::fromTheme(QStringLiteral("configure")),
-                                                              i18nc("global settings window", "Configure Better Dock..."),
+                                                              i18nc("global settings window", "Configure Dock..."),
                                                               itemindex,
                                                               itemid);
 
     itemid = QLatin1String(Latte::Data::ContextMenu::QUITLATTEACTION);
     itemindex = Latte::Data::ContextMenu::ACTIONSEDITORDER.indexOf(itemid);
     m_items[itemid] = new ActionsDialog::ActionListWidgetItem(QIcon::fromTheme(QStringLiteral("application-exit")),
-                                                              i18nc("quit application", "Quit Better Dock"),
+                                                              i18nc("quit application", "Quit Dock"),
                                                               itemindex,
                                                               itemid);
 

@@ -28,14 +28,14 @@ import QtQuick
 import QtTest
 import Stage 1.0
 
-import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.dock.core 0.2 as LatteCore
 
 TestCase {
     id: root
     name: "Launchers6"
     when: windowShown
 
-    readonly property url target: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/abilities/Launchers.qml")
+    readonly property url target: Stage.share("plasma/plasmoids/lu.waldrich.dock.plasmoid/contents/ui/abilities/Launchers.qml")
 
     // ---- creation-context globals the component reads unqualified ----
 

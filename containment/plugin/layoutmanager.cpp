@@ -428,10 +428,10 @@ void LayoutManager::restore()
         }
     }
 
-    qDebug() << "lu.waldrich.betterdock ::: applets found :: " << applets.count() << " : " << appletIdsOrder << " :: " << splitterPosition << " : " << splitterPosition2 << " | " << alignment;
-    qDebug() << "lu.waldrich.betterdock ::: applets orphaned added in the end:: " << orphanedIds;
-    qDebug() << "lu.waldrich.betterdock ::: applets recorded order :: " << appletIdsOrder;
-    qDebug() << "lu.waldrich.betterdock ::: applets produced order ?? " << validateAppletsOrder;
+    qDebug() << "lu.waldrich.dock ::: applets found :: " << applets.count() << " : " << appletIdsOrder << " :: " << splitterPosition << " : " << splitterPosition2 << " | " << alignment;
+    qDebug() << "lu.waldrich.dock ::: applets orphaned added in the end:: " << orphanedIds;
+    qDebug() << "lu.waldrich.dock ::: applets recorded order :: " << appletIdsOrder;
+    qDebug() << "lu.waldrich.dock ::: applets produced order ?? " << validateAppletsOrder;
 
     if (alignment != Latte::Types::Justify) {
         for (int i=0; i<orderedApplets.count(); ++i) {

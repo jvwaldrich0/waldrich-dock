@@ -1,5 +1,5 @@
-set(betterdock-app_SRCS
-    ${betterdock-app_SRCS}
+set(waldrichdock-app_SRCS
+    ${waldrichdock-app_SRCS}
     ${CMAKE_CURRENT_SOURCE_DIR}/activitydata.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/activitiesinfo.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/appletdata.cpp

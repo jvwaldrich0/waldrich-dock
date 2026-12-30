@@ -1,10 +1,10 @@
 # Authors
 
-## Better Dock
+## Waldrich Dock
 
 - [João V. Waldrich](https://github.com/jvwaldrich0): creator and maintainer.
 
-Better Dock is a modified version of Latte Dock. It started in December 2026 from commit `6b0b43fc3` of the Plasma 6 port. Every change since then is in the git history, which also keeps all the earlier commits with their original authors.
+Waldrich Dock is a modified version of Latte Dock. It started in December 2026 from commit `6b0b43fc3` of the Plasma 6 port. Every change since then is in the git history, which also keeps all the earlier commits with their original authors.
 
 ## Latte Dock
 

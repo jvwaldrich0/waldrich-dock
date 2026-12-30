@@ -44,7 +44,7 @@ TestCase {
         function action(name) { actionCalls++; lastActionName = name; return "act:" + name; }
     }
 
-    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/host/MyView.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/dock/abilities/host/MyView.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

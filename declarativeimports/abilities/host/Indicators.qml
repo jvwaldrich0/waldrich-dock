@@ -5,7 +5,7 @@
 
 import QtQuick 2.7
 
-import lu.waldrich.betterdock.abilities.definition 0.1 as AbilityDefinition
+import lu.waldrich.dock.abilities.definition 0.1 as AbilityDefinition
 
 AbilityDefinition.Indicators {
     id: apis

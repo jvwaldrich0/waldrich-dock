@@ -14,8 +14,8 @@ import org.kde.plasma.core 2.0 as PlasmaCore
 import org.kde.ksvg 1.0 as KSvg
 import org.kde.kquickcontrolsaddons 2.0
 
-import lu.waldrich.betterdock.core 0.2 as LatteCore
-import lu.waldrich.betterdock.components 1.0 as LatteComponents
+import lu.waldrich.dock.core 0.2 as LatteCore
+import lu.waldrich.dock.components 1.0 as LatteComponents
 
 import "../colorizer" as Colorizer
 
@@ -202,14 +202,14 @@ BackgroundProperties{
     //! Metrics related
     readonly property bool isGreaterThanItemThickness: root.useThemePanel && (totals.visualThickness >= (metrics.iconSize + metrics.margin.tailThickness))
 
-    //! Notch and Island, the backgrounds that match Dynamic Island
+    //! Notch and Island, the backgrounds that match Waldrich Island
     readonly property bool isNotch: root.backgroundStyle === 1
     readonly property bool isIsland: root.backgroundStyle === 2
     //! not from the two above: going from one to the other, both would be false for a moment
     readonly property bool isStyled: root.backgroundStyle > 0
     readonly property color styleColor: isStyled ? Plasmoid.configuration.backgroundStyleColor : "transparent"
     readonly property int earSize: isNotch && root.behaveAsDockWithMask ? Math.max(0, Plasmoid.configuration.notchEarSize) : 0
-    //! percentages of the thickness, the same proportions Dynamic Island has
+    //! percentages of the thickness, the same proportions Waldrich Island has
     readonly property int styleRadius: isIsland ? 50 : 38
 
     //! The background swells around the items that are zoomed. It is followed on every frame because

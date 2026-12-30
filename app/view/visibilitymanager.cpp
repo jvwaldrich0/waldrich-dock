@@ -638,7 +638,7 @@ void VisibilityManager::removeBlockHidingEvent(const QString &type)
     if (!m_blockHidingEvents.contains(type) || type.isEmpty()) {
         return;
     }
-    //qDebug() << " lu.waldrich.betterdock {{ ---- remove block hiding event :: " << type;
+    //qDebug() << " lu.waldrich.dock {{ ---- remove block hiding event :: " << type;
 
     bool prevHidingIsBlocked = hidingIsBlocked();
 

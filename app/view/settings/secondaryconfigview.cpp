@@ -56,7 +56,7 @@ void SecondaryConfigView::init()
 {
     SubConfigView::init();
 
-    QByteArray tempFilePath = "betterdocksecondaryconfigurationui";
+    QByteArray tempFilePath = "waldrichdocksecondaryconfigurationui";
 
     updateEnabledBorders();
 

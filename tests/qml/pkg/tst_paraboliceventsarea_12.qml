@@ -16,7 +16,7 @@ TestCase {
     width: 200
     height: 200
 
-    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/items/basicitem/ParabolicEventsArea.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/dock/abilities/items/basicitem/ParabolicEventsArea.qml")
 
     // ---- mock backing objects, shared by the wrapper instances ----
 

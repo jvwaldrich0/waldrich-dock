@@ -9,8 +9,8 @@ import QtQuick.Layouts 1.1
 import org.kde.plasma.plasmoid 2.0
 import org.kde.plasma.core 2.0 as PlasmaCore
 
-import lu.waldrich.betterdock.core 0.2 as LatteCore
-import lu.waldrich.betterdock.components 1.0 as LatteComponents
+import lu.waldrich.dock.core 0.2 as LatteCore
+import lu.waldrich.dock.components 1.0 as LatteComponents
 
 LatteComponents.IndicatorItem{
     id: root

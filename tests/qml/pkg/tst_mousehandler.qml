@@ -30,7 +30,7 @@ TestCase {
     name: "MouseHandler"
     when: windowShown
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.plasmoid/contents/ui/taskslayout/MouseHandler.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.dock.plasmoid/contents/ui/taskslayout/MouseHandler.qml")
 
     // The Connections inside MouseHandler binds target: root and reads
     // dragSource unqualified; both resolve here. showPreviewForTasks is called
@@ -162,7 +162,7 @@ TestCase {
         // right format, wrong service -> false
         verify(!dh.isDroppingSeparator(mockEvent({
             formats: ["text/x-plasmoidservicename"],
-            serviceName: "lu.waldrich.betterdock.plasmoid"
+            serviceName: "lu.waldrich.dock.plasmoid"
         })));
         // separator service but not first format -> false
         verify(!dh.isDroppingSeparator(mockEvent({

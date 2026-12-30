@@ -1,4 +1,4 @@
-project(betterdock)
+project(waldrichdock)
 cmake_minimum_required(VERSION 3.16 FATAL_ERROR)
 
 set(CMAKE_CXX_STANDARD 17)
@@ -6,9 +6,9 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(VERSION 0.1.0)
 set(AUTHOR "João V. Waldrich")
 set(EMAIL "contact@waldrich.lu")
-set(WEBSITE "https://github.com/jvwaldrich0/better-dock")
-set(BUG_ADDRESS "https://github.com/jvwaldrich0/better-dock/issues")
-set(FAQS "https://github.com/jvwaldrich0/better-dock#readme")
+set(WEBSITE "https://github.com/jvwaldrich0/waldrich-dock")
+set(BUG_ADDRESS "https://github.com/jvwaldrich0/waldrich-dock/issues")
+set(FAQS "https://github.com/jvwaldrich0/waldrich-dock#readme")
 
 set(QT_MIN_VERSION "6.7.0")
 set(KF6_MIN_VERSION "6.8.0") # KLocalizedQmlContext
@@ -144,7 +144,7 @@ configure_file(app/data/contextmenudata.h containmentactions/contextmenu/context
 
 # Clang source-based coverage. OFF by default; production and RPM builds stay on
 # gcc. Defined before the subdirectories so the production app target picks up the
-# flags too: with LATTE_COVERAGE on, the whole betterdock app is instrumented and
+# flags too: with LATTE_COVERAGE on, the whole waldrichdock app is instrumented and
 # the coverage gate measures real whole-app line coverage (test-linked sources +
 # the behavioral tests that link the app objects + the live-dock capture).
 option(LATTE_COVERAGE "Enable Clang source-based coverage instrumentation" OFF)

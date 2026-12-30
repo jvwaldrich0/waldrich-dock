@@ -5,8 +5,8 @@
 
 import QtQuick 2.7
 
-import lu.waldrich.betterdock.abilities.host 0.1 as AbilityHost
-import lu.waldrich.betterdock.abilities.bridge 0.1 as AbilityBridge
+import lu.waldrich.dock.abilities.host 0.1 as AbilityHost
+import lu.waldrich.dock.abilities.bridge 0.1 as AbilityBridge
 
 Item{
     id: settings

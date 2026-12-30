@@ -21,7 +21,7 @@ import QtQuick.Layouts 1.1
 
 import org.kde.plasma.private.shell 2.0 as PlasmaShell
 
-import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.dock.core 0.2 as LatteCore
 
 PC3.Page {
     id: main

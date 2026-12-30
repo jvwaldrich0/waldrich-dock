@@ -53,9 +53,9 @@ bool pluginIdIsSafe(const QString &id)
 //! ahead of every custom indicator.
 const QStringList &builtinPluginIds()
 {
-    static const QStringList ids{QStringLiteral("lu.waldrich.betterdock.default"),
-                                 QStringLiteral("lu.waldrich.betterdock.plasma"),
-                                 QStringLiteral("lu.waldrich.betterdock.plasmatabstyle")};
+    static const QStringList ids{QStringLiteral("lu.waldrich.dock.default"),
+                                 QStringLiteral("lu.waldrich.dock.plasma"),
+                                 QStringLiteral("lu.waldrich.dock.plasmatabstyle")};
     return ids;
 }
 }
@@ -68,7 +68,7 @@ Factory::Factory(QObject *parent)
     m_mainPaths = Latte::Layouts::Importer::standardPaths();
 
     for(int i=0; i<m_mainPaths.count(); ++i) {
-        m_mainPaths[i] = m_mainPaths[i] + QStringLiteral("/betterdock/indicators");
+        m_mainPaths[i] = m_mainPaths[i] + QStringLiteral("/waldrichdock/indicators");
         discoverNewIndicators(m_mainPaths[i]);
     }
 
@@ -437,7 +437,7 @@ Latte::ImportExport::State Factory::importIndicatorFile(QString compressedFile)
             return Latte::ImportExport::FailedState;
         }
 
-        const QString indicatorsPath = QDir::cleanPath(standardPaths.at(0) + QStringLiteral("/betterdock/indicators"));
+        const QString indicatorsPath = QDir::cleanPath(standardPaths.at(0) + QStringLiteral("/waldrichdock/indicators"));
         const QString installPath = QDir::cleanPath(indicatorsPath + QLatin1Char('/') + metadata.pluginId());
 
         //! the archive picks its own install directory through the metadata id, so an id
@@ -508,7 +508,7 @@ void Factory::removeIndicator(QString id)
             };
 
             qDebug() << "Trying to remove indicator :: " << id;
-            const bool removed = commandSucceeded(QStringLiteral("kpackagetool6"), {QStringLiteral("-r"), id, QStringLiteral("-t"), QStringLiteral("BetterDock/Indicator")});
+            const bool removed = commandSucceeded(QStringLiteral("kpackagetool6"), {QStringLiteral("-r"), id, QStringLiteral("-t"), QStringLiteral("WaldrichDock/Indicator")});
 
             if (removed) {
                 showRemovedSucceed(pluginName);
@@ -523,7 +523,7 @@ void Factory::removeIndicator(QString id)
 
 void Factory::downloadIndicator()
 {
-    KNSWidgets::Dialog dialog(QStringLiteral("betterdock-indicators.knsrc"), m_parentWidget);
+    KNSWidgets::Dialog dialog(QStringLiteral("waldrichdock-indicators.knsrc"), m_parentWidget);
     dialog.exec();
 }
 

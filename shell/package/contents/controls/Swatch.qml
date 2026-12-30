@@ -6,7 +6,7 @@
 import QtQuick
 import QtQuick.Templates as T
 
-import lu.waldrich.betterdock.components 1.0 as LatteComponents
+import lu.waldrich.dock.components 1.0 as LatteComponents
 
 T.AbstractButton {
     id: swatch

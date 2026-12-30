@@ -6,7 +6,7 @@
 // Real-object behavioral test for the static parser/path helpers of
 // app/layouts/importer.cpp (Latte::Layouts::Importer). The header drags in
 // manager.h/lattecorona.h transitively, so importer.cpp is driven through the
-// prebuilt betterdock application objects (the glob-link), not recompiled here.
+// prebuilt waldrichdock application objects (the glob-link), not recompiled here.
 //
 // This test calls the REAL compiled statics rather than re-implementing the
 // suffix/extension string logic in the test itself:
@@ -46,7 +46,7 @@ private:
     QTemporaryDir m_dataDir; // XDG_DATA_DIRS   -> system data root
 
     QString configPath() const { return m_sandbox.configHome(); }
-    QString latteDir() const { return m_sandbox.configHome() + QStringLiteral("/betterdock"); }
+    QString latteDir() const { return m_sandbox.configHome() + QStringLiteral("/waldrich-dock"); }
 
     // Write a .layout.latte KConfig with the given LayoutSettings/version.
     QString writeLayoutFile(const QString &path, int version)
@@ -62,17 +62,17 @@ private:
     QString writeVersionlessLayoutFile(const QString &path, const QString &group)
     {
         KConfig c(path);
-        c.group(group).group(QStringLiteral("1")).writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.betterdock.containment"));
+        c.group(group).group(QStringLiteral("1")).writeEntry(QStringLiteral("plugin"), QStringLiteral("lu.waldrich.dock.containment"));
         c.sync();
         return path;
     }
 
     // Build a .latterc tar archive holding the named member files. Each pair is
     // (archive member name -> a KConfig group/key/value triplet rendered to text),
-    // matching what fileVersion() peeks at: betterdockrc[UniversalSettings/version]
+    // matching what fileVersion() peeks at: waldrichdockrc[UniversalSettings/version]
     // and lattedock-appletsrc[LayoutSettings/version].
     QString writeArchive(const QString &path,
-                         int rcVersion,      // -1 = omit betterdockrc
+                         int rcVersion,      // -1 = omit waldrichdockrc
                          int appletsVersion, // -1 = omit lattedock-appletsrc
                          bool withLatteDir,
                          bool fromLatteDock = false)
@@ -86,7 +86,7 @@ private:
             const QByteArray rc = QStringLiteral("[UniversalSettings]\nversion=%1\n")
                                       .arg(rcVersion)
                                       .toUtf8();
-            archive.writeFile(fromLatteDock ? QStringLiteral("lattedockrc") : QStringLiteral("betterdockrc"), rc);
+            archive.writeFile(fromLatteDock ? QStringLiteral("lattedockrc") : QStringLiteral("waldrichdockrc"), rc);
         }
         if (appletsVersion >= 0) {
             const QByteArray applets = QStringLiteral("[LayoutSettings]\nversion=%1\n")
@@ -96,7 +96,7 @@ private:
         }
         if (withLatteDir) {
             // A directory entry; copyTo() recreates it so QDir(dir).exists() is true.
-            archive.writeFile(fromLatteDock ? QStringLiteral("latte/dummy") : QStringLiteral("betterdock/dummy"),
+            archive.writeFile(fromLatteDock ? QStringLiteral("latte/dummy") : QStringLiteral("waldrich-dock/dummy"),
                               QByteArray("plugin=org.kde.latte.containment"));
         }
 
@@ -187,7 +187,7 @@ void ImporterLogicTest::initTestCase()
     // strings, which makes it its own reverse and any ordering assertion vacuous.
     qputenv("XDG_DATA_DIRS", m_dataDir.path().toLocal8Bit());
 
-    QDir(configPath()).mkpath(QStringLiteral("betterdock"));
+    QDir(configPath()).mkpath(QStringLiteral("waldrich-dock"));
 }
 
 void ImporterLogicTest::fileVersionLayoutFiles()
@@ -287,7 +287,7 @@ void ImporterLogicTest::nameOfConfigFile_data()
 
     QTest::newRow("strips latterc") << QStringLiteral("/home/u/My Config.latterc") << QStringLiteral("My Config");
     QTest::newRow("bare latterc") << QStringLiteral("foo.latterc") << QStringLiteral("foo");
-    QTest::newRow("non-latterc kept") << QStringLiteral("/p/betterdockrc") << QStringLiteral("betterdockrc");
+    QTest::newRow("non-latterc kept") << QStringLiteral("/p/waldrichdockrc") << QStringLiteral("waldrichdockrc");
     // The -1 lastIndexOf miss must NOT chop the trailing character (the Qt6
     // remove(-1,8) bug the chop()/endsWith() rewrite fixed).
     QTest::newRow("no extension kept") << QStringLiteral("/p/Plasma") << QStringLiteral("Plasma");
@@ -341,7 +341,7 @@ void ImporterLogicTest::uniqueLayoutNameDedups()
 
 void ImporterLogicTest::systemPaths()
 {
-    const QString sysData = m_dataDir.path() + QStringLiteral("/plasma/shells/lu.waldrich.betterdock.shell");
+    const QString sysData = m_dataDir.path() + QStringLiteral("/plasma/shells/lu.waldrich.dock.shell");
     QCOMPARE(Importer::systemShellDataPath(), sysData);
     QCOMPARE(Importer::layoutTemplateSystemFilePath(QStringLiteral("Default")),
              sysData + QStringLiteral("/contents/templates/Default.layout.latte"));
@@ -366,10 +366,10 @@ void ImporterLogicTest::standardPathsOrdering()
 
     // standardPathsFor appends the subPath to every entry, inserting a single
     // separator only when the subPath isn't already slash-prefixed.
-    const QStringList withSub = Importer::standardPathsFor(QStringLiteral("betterdock"), true);
+    const QStringList withSub = Importer::standardPathsFor(QStringLiteral("waldrich-dock"), true);
     QCOMPARE(withSub.count(), localFirst.count());
     for (int i = 0; i < withSub.count(); ++i) {
-        QCOMPARE(withSub[i], localFirst[i] + QStringLiteral("/betterdock"));
+        QCOMPARE(withSub[i], localFirst[i] + QStringLiteral("/waldrich-dock"));
     }
 
     const QStringList absSub = Importer::standardPathsFor(QStringLiteral("/abs"), true);
@@ -445,7 +445,7 @@ void ImporterLogicTest::availableTemplatesScanAndDedup()
     writeLayoutFile(userTemplates + QStringLiteral("/UserView.view.latte"), 2);
     writeLayoutFile(userTemplates + QStringLiteral("/UserLayout.layout.latte"), 2);
 
-    const QString sysTemplates = m_dataDir.path() + QStringLiteral("/plasma/shells/lu.waldrich.betterdock.shell/contents/templates");
+    const QString sysTemplates = m_dataDir.path() + QStringLiteral("/plasma/shells/lu.waldrich.dock.shell/contents/templates");
     QVERIFY(QDir().mkpath(sysTemplates));
     writeLayoutFile(sysTemplates + QStringLiteral("/SysView.view.latte"), 2);
     // Same name in both trees must appear once (the system entry is deduped).
@@ -468,7 +468,7 @@ void ImporterLogicTest::autostartEnableDisableRoundTrip()
     // autostart dir; disableAutostart removes it.
     const QString apps = m_dataDir.path() + QStringLiteral("/applications");
     QVERIFY(QDir().mkpath(apps));
-    QFile meta(apps + QStringLiteral("/lu.waldrich.betterdock.desktop"));
+    QFile meta(apps + QStringLiteral("/lu.waldrich.dock.desktop"));
     QVERIFY(meta.open(QIODevice::WriteOnly | QIODevice::Text));
     meta.write("[Desktop Entry]\nType=Application\nName=Latte\n");
     meta.close();
@@ -489,7 +489,7 @@ void ImporterLogicTest::enableAutostartCopiesTheSystemDesktopFileOverTheUsers()
 {
     // The autostart entry comes from the packaged launcher even when the user has a local
     // override of it, so the system data dirs are searched before the user's.
-    const QString name = QStringLiteral("/applications/lu.waldrich.betterdock.desktop");
+    const QString name = QStringLiteral("/applications/lu.waldrich.dock.desktop");
     QVERIFY(QDir().mkpath(m_dataDir.path() + QStringLiteral("/applications")));
     QVERIFY(QDir().mkpath(m_sandbox.dataHome() + QStringLiteral("/applications")));
 
@@ -507,7 +507,7 @@ void ImporterLogicTest::enableAutostartCopiesTheSystemDesktopFileOverTheUsers()
     Importer::enableAutostart();
     QVERIFY(Importer::isAutostartEnabled());
 
-    QFile copied(configPath() + QStringLiteral("/autostart/lu.waldrich.betterdock.desktop"));
+    QFile copied(configPath() + QStringLiteral("/autostart/lu.waldrich.dock.desktop"));
     QVERIFY(copied.open(QIODevice::ReadOnly | QIODevice::Text));
     const QByteArray content = copied.readAll();
     copied.close();
@@ -577,7 +577,7 @@ void ImporterLogicTest::exportFullConfigurationArchivesTree()
 {
     // Lay down a small config tree: the rc file, one user layout, and two custom
     // templates.
-    const QString rc = configPath() + QStringLiteral("/betterdockrc");
+    const QString rc = configPath() + QStringLiteral("/waldrichdockrc");
     QFile rcFile(rc);
     QVERIFY(rcFile.open(QIODevice::WriteOnly));
     rcFile.write("[UniversalSettings]\nversion=2\n");
@@ -603,9 +603,9 @@ void ImporterLogicTest::exportFullConfigurationArchivesTree()
     KTar archive(archivePath, QStringLiteral("application/x-tar"));
     QVERIFY(archive.open(QIODevice::ReadOnly));
     const KArchiveDirectory *root = archive.directory();
-    QVERIFY(root->entries().contains(QStringLiteral("betterdockrc")));
+    QVERIFY(root->entries().contains(QStringLiteral("waldrichdockrc")));
 
-    const auto *latte = dynamic_cast<const KArchiveDirectory *>(root->entry(QStringLiteral("betterdock")));
+    const auto *latte = dynamic_cast<const KArchiveDirectory *>(root->entry(QStringLiteral("waldrich-dock")));
     QVERIFY(latte);
     QVERIFY(latte->entries().contains(QStringLiteral("MyLayout.layout.latte")));
 
@@ -645,7 +645,7 @@ void ImporterLogicTest::importOldLayoutDefaultSession()
     QFile importedFile(newPath);
     QVERIFY(importedFile.open(QIODevice::ReadOnly));
     const QByteArray importedContents = importedFile.readAll();
-    QVERIFY(importedContents.contains("plugin=lu.waldrich.betterdock.containment"));
+    QVERIFY(importedContents.contains("plugin=lu.waldrich.dock.containment"));
     QVERIFY(!importedContents.contains("org.kde.latte."));
 
     QCOMPARE(imported.color(), QStringLiteral("blue"));
@@ -776,8 +776,8 @@ void ImporterLogicTest::importHelperExtractsConfigArchive()
 
     QFile adopted(latteDir() + QStringLiteral("/dummy"));
     QVERIFY(adopted.open(QIODevice::ReadOnly));
-    QCOMPARE(adopted.readAll(), QByteArray("plugin=lu.waldrich.betterdock.containment"));
-    QVERIFY(QFile::exists(configPath() + QStringLiteral("/betterdockrc")));
+    QCOMPARE(adopted.readAll(), QByteArray("plugin=lu.waldrich.dock.containment"));
+    QVERIFY(QFile::exists(configPath() + QStringLiteral("/waldrichdockrc")));
     QVERIFY(!QFile::exists(configPath() + QStringLiteral("/lattedockrc")));
 }
 

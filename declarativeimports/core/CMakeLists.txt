@@ -23,6 +23,6 @@ target_link_libraries(lattecoreplugin
     KF6::WindowSystem
 )
 
-install(TARGETS lattecoreplugin DESTINATION ${KDE_INSTALL_QMLDIR}/lu/waldrich/betterdock/core)
+install(TARGETS lattecoreplugin DESTINATION ${KDE_INSTALL_QMLDIR}/lu/waldrich/dock/core)
 
-install(FILES qmldir DESTINATION ${KDE_INSTALL_QMLDIR}/lu/waldrich/betterdock/core)
+install(FILES qmldir DESTINATION ${KDE_INSTALL_QMLDIR}/lu/waldrich/dock/core)

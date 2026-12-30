@@ -1,2 +1,2 @@
-module lu.waldrich.betterdock.private.tasks
+module lu.waldrich.dock.private.tasks
 plugin lattetasksplugin 

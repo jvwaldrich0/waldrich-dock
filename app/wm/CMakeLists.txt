@@ -1,9 +1,9 @@
 if(HAVE_X11)
-    list(APPEND betterdock-app_SRCS ${CMAKE_CURRENT_SOURCE_DIR}/xwindowinterface.cpp)
+    list(APPEND waldrichdock-app_SRCS ${CMAKE_CURRENT_SOURCE_DIR}/xwindowinterface.cpp)
 endif()
 
-set(betterdock-app_SRCS
-    ${betterdock-app_SRCS}
+set(waldrichdock-app_SRCS
+    ${waldrichdock-app_SRCS}
     ${CMAKE_CURRENT_SOURCE_DIR}/abstractwindowinterface.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/schemecolors.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/waylandinterface.cpp

@@ -16,7 +16,7 @@ TestCase {
     width: 460
     height: 260
 
-    readonly property url targetUrl: Stage.share("plasma/shells/lu.waldrich.betterdock.shell/contents/controls/StylePicker.qml")
+    readonly property url targetUrl: Stage.share("plasma/shells/lu.waldrich.dock.shell/contents/controls/StylePicker.qml")
 
     QtObject {
         id: plasmoid

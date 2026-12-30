@@ -54,7 +54,7 @@ TestCase {
         }
     }
 
-    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/betterdock/abilities/bridge/PositionShortcuts.qml")
+    readonly property url targetUrl: Stage.qmlModule("lu/waldrich/dock/abilities/bridge/PositionShortcuts.qml")
 
     function makeBridge() {
         const c = Qt.createComponent(targetUrl);

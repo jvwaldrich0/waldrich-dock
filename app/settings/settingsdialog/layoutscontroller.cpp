@@ -325,7 +325,7 @@ const Latte::Data::ScreensTable Layouts::screensData()
     //! Print no-removable screens
     /*for (int i=0; i<scrtable.rowCount(); ++i) {
         if (!scrtable[i].isRemovable) {
-            qDebug() <<"lu.waldrich.betterdock NO REMOVABLE EXP SCREEN ::: " << scrtable[i].id;
+            qDebug() <<"lu.waldrich.dock NO REMOVABLE EXP SCREEN ::: " << scrtable[i].id;
         }
     }*/
 

@@ -1,5 +1,5 @@
-set(betterdock-app_SRCS
-    ${betterdock-app_SRCS}
+set(waldrichdock-app_SRCS
+    ${waldrichdock-app_SRCS}
     ${CMAKE_CURRENT_SOURCE_DIR}/canvasconfigview.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/indicatoruimanager.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/primaryconfigview.cpp

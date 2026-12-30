@@ -104,7 +104,7 @@ void DebugOutputTest::initTestCase()
 
 QStringList DebugOutputTest::editModeLogLines() const
 {
-    QFile log(m_runtimeDir.filePath(QStringLiteral("betterdock-editmode.log")));
+    QFile log(m_runtimeDir.filePath(QStringLiteral("waldrichdock-editmode.log")));
 
     if (!log.open(QIODevice::ReadOnly | QIODevice::Text)) {
         return QStringList();
@@ -117,7 +117,7 @@ void DebugOutputTest::logFileAloneSelectsTheRealHandler()
 {
     QCommandLineParser parser;
     addOptions(parser);
-    QVERIFY(parser.parse({QStringLiteral("betterdock"), QStringLiteral("--log-file"), QStringLiteral("/tmp/x.log")}));
+    QVERIFY(parser.parse({QStringLiteral("waldrichdock"), QStringLiteral("--log-file"), QStringLiteral("/tmp/x.log")}));
 
     QVERIFY2(Latte::DebugOutput::outputRequested(parser),
              "--log-file on its own must install the handler, or it writes nothing");
@@ -128,7 +128,7 @@ void DebugOutputTest::debugAndMaskSelectTheRealHandler()
     for (const QString &opt : {QStringLiteral("--debug"), QStringLiteral("--mask")}) {
         QCommandLineParser parser;
         addOptions(parser);
-        QVERIFY(parser.parse({QStringLiteral("betterdock"), opt}));
+        QVERIFY(parser.parse({QStringLiteral("waldrichdock"), opt}));
         QVERIFY2(Latte::DebugOutput::outputRequested(parser), qPrintable(opt));
     }
 }
@@ -137,7 +137,7 @@ void DebugOutputTest::bareCommandLineAsksForNoOutput()
 {
     QCommandLineParser parser;
     addOptions(parser);
-    QVERIFY(parser.parse({QStringLiteral("betterdock")}));
+    QVERIFY(parser.parse({QStringLiteral("waldrichdock")}));
 
     QVERIFY(!Latte::DebugOutput::outputRequested(parser));
 }

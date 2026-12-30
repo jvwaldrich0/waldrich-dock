@@ -781,7 +781,7 @@ bool XWindowInterface::isAcceptableWindow(WindowId wid)
             registerPlasmaIgnoredWindow(wid);
             return false;
         }
-    } else if ((winClass == QLatin1String("betterdock"))
+    } else if ((winClass == QLatin1String("waldrichdock"))
                || (winClass == QLatin1String("ksmserver"))) {
         if (isFullScreenWindow(info.geometry())) {
             registerIgnoredWindow(wid);

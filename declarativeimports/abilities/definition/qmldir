@@ -1,4 +1,4 @@
-module lu.waldrich.betterdock.abilities.definition
+module lu.waldrich.dock.abilities.definition
 
 Animations 0.1 Animations.qml
 AppletRequirements 0.1 AppletRequirements.qml

@@ -1,8 +1,8 @@
-// Renders Latte's real lu.waldrich.betterdock.components.ShadowedItem (a preconfigured MultiEffect
+// Renders Latte's real lu.waldrich.dock.components.ShadowedItem (a preconfigured MultiEffect
 // drop shadow). Resolved from the freshly staged source modules that run.sh puts on the
 // import path.
 import QtQuick
-import lu.waldrich.betterdock.components 1.0 as LatteComponents
+import lu.waldrich.dock.components 1.0 as LatteComponents
 
 Item {
     width: 256; height: 256

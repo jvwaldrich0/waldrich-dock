@@ -52,8 +52,8 @@ private:
     {
         return {
             QStringLiteral("default"),
-            QStringLiteral("lu.waldrich.betterdock.plasma"),
-            QStringLiteral("lu.waldrich.betterdock.plasmatabstyle"),
+            QStringLiteral("lu.waldrich.dock.plasma"),
+            QStringLiteral("lu.waldrich.dock.plasmatabstyle"),
         };
     }
 

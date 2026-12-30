@@ -7,7 +7,7 @@ pragma Singleton
 
 import QtQuick
 
-//! The colors and measures of the Edit Dock window, the same ones Dynamic Island uses
+//! The colors and measures of the Edit Dock window, the same ones Waldrich Island uses
 QtObject {
     readonly property color window: "#000000"
     readonly property color surface: "#161618"
@@ -24,6 +24,6 @@ QtObject {
     readonly property int buttonRadius: 9
     readonly property int duration: 140
 
-    //! The backgrounds Dynamic Island offers
+    //! The backgrounds Waldrich Island offers
     readonly property var backgrounds: ["#000000", "#1c1c1e", "#0b1f33", "#1e1033", "#0f2a1d", "#2a1512", "#f2f2f7", "#fff4dc"]
 }

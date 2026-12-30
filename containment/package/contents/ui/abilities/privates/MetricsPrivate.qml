@@ -6,8 +6,8 @@
 import QtQuick 2.7
 import org.kde.plasma.plasmoid 2.0
 
-import lu.waldrich.betterdock.core 0.2 as LatteCore
-import lu.waldrich.betterdock.abilities.host 0.1 as AbilityHost
+import lu.waldrich.dock.core 0.2 as LatteCore
+import lu.waldrich.dock.abilities.host 0.1 as AbilityHost
 
 import "./metrics" as MetricsPrivateTypes
 

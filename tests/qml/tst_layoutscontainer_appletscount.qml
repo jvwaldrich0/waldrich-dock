@@ -24,7 +24,7 @@
 import QtQuick
 import QtTest
 
-import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.dock.core 0.2 as LatteCore
 
 import "../../declarativeimports/abilities/definition/animations" as AnimationsDefinition
 

@@ -12,12 +12,12 @@ import org.kde.plasma.core 2.0 as PlasmaCore
 import org.kde.kquickcontrolsaddons 2.0
 import org.kde.plasma.plasmoid 2.0
 
-import lu.waldrich.betterdock.abilities.host 0.1 as AbilityHost
+import lu.waldrich.dock.abilities.host 0.1 as AbilityHost
 
-import lu.waldrich.betterdock.core 0.2 as LatteCore
-import lu.waldrich.betterdock.components 1.0 as LatteComponents
-import lu.waldrich.betterdock.private.app 0.1 as LatteApp
-import lu.waldrich.betterdock.private.containment 0.1 as LatteContainment
+import lu.waldrich.dock.core 0.2 as LatteCore
+import lu.waldrich.dock.components 1.0 as LatteComponents
+import lu.waldrich.dock.private.app 0.1 as LatteApp
+import lu.waldrich.dock.private.containment 0.1 as LatteContainment
 
 import "abilities" as Ability
 import "applet" as Applet
@@ -511,7 +511,7 @@ ContainmentItem {
     }
 
     Component.onDestruction: {
-        console.debug("Destroying Better Dock Containment ui...");
+        console.debug("Destroying Dock Containment ui...");
 
         layouter.appletsInParentChange = true;
         fastLayoutManager.save();

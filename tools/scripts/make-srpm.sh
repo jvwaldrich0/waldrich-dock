@@ -25,7 +25,7 @@
 
 set -euo pipefail
 
-NAME=better-dock
+NAME=waldrich-dock
 
 outdir=""
 spec=""
@@ -38,7 +38,7 @@ usage: make-srpm.sh [--outdir DIR] [--spec PATH] [--release N] [--allow-skew]
 
   --outdir DIR   where the .src.rpm and its tarball land
                  (default: <repo>/build/srpm)
-  --spec PATH    spec template to stamp (default: <repo>/rpm/better-dock.spec)
+  --spec PATH    spec template to stamp (default: <repo>/rpm/waldrich-dock.spec)
   --release N    release serial (default 1).  Bump it to republish the SAME
                  commit -- after a soname bump in the build chroot, say.  Leave
                  it alone and the rebuild carries an EVR identical to the build

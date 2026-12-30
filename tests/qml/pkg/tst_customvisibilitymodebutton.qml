@@ -22,7 +22,7 @@ TestCase {
     width: 300
     height: 100
 
-    readonly property url targetUrl: Stage.share("plasma/shells/lu.waldrich.betterdock.shell/contents/controls/CustomVisibilityModeButton.qml")
+    readonly property url targetUrl: Stage.share("plasma/shells/lu.waldrich.dock.shell/contents/controls/CustomVisibilityModeButton.qml")
 
     readonly property var testModes: [
         { name: "Windows Go Below", tooltip: "wgb", pluginId: 10 },

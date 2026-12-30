@@ -9,6 +9,7 @@
 
 // local
 #include "modifiertracker.h"
+#include "shortcutdefaults.h"
 #include "shortcutstracker.h"
 #include "../lattecorona.h"
 #include "../layout/centrallayout.h"
@@ -77,9 +78,9 @@ void GlobalShortcuts::init()
 
     //show-hide the main view in the primary screen
     QAction *showAction = generalActions->addAction(QStringLiteral("show latte view"));
-    showAction->setText(i18n("Show Better Dock/Panel"));
-    showAction->setShortcut(QKeySequence(Qt::META | Qt::Key_QuoteLeft));
-    KGlobalAccel::setGlobalShortcut(showAction, QKeySequence(Qt::META | Qt::Key_QuoteLeft));
+    showAction->setText(i18n("Show Dock/Panel"));
+    showAction->setShortcut(ShortcutsPart::defaultShowViewsShortcut());
+    KGlobalAccel::setGlobalShortcut(showAction, ShortcutsPart::defaultShowViewsShortcut());
     connect(showAction, &QAction::triggered, this, [this]() {
         showViews();
     });
@@ -87,7 +88,7 @@ void GlobalShortcuts::init()
     //show-cycle between Latte settings windows
     QAction *settingsAction = generalActions->addAction(QStringLiteral("show view settings"));
     settingsAction->setText(i18n("Cycle Through Dock/Panel Settings Windows"));
-    KGlobalAccel::setGlobalShortcut(settingsAction, QKeySequence(Qt::META | Qt::Key_A));
+    KGlobalAccel::setGlobalShortcut(settingsAction, ShortcutsPart::defaultShowViewSettingsShortcut());
     connect(settingsAction, &QAction::triggered, this, [this] {
         m_modifierTracker->cancelMetaPressed();
         showSettings();
@@ -95,7 +96,7 @@ void GlobalShortcuts::init()
 
     //show the layouts editor
     QAction *layoutsAction = generalActions->addAction(QStringLiteral("show latte global settings"));
-    layoutsAction->setText(i18n("Show Better Dock Global Settings"));
+    layoutsAction->setText(i18n("Show Dock Global Settings"));
     layoutsAction->setShortcut(QKeySequence());
     KGlobalAccel::setGlobalShortcut(layoutsAction, QKeySequence());
     connect(layoutsAction, &QAction::triggered, this, [this]() {
@@ -108,12 +109,11 @@ void GlobalShortcuts::init()
     //activate actions [1-9]
     for (int i = 1; i < 10; ++i) {
         const int entryNumber = i;
-        const Qt::Key key = static_cast<Qt::Key>(Qt::Key_0 + i);
 
         QAction *action = taskbarActions->addAction(QStringLiteral("activate entry %1").arg(QString::number(entryNumber)));
         action->setText(i18n("Activate Entry %1", entryNumber));
-        action->setShortcut(QKeySequence(Qt::META | key));
-        KGlobalAccel::setGlobalShortcut(action, QKeySequence(Qt::META | key));
+        action->setShortcut(ShortcutsPart::defaultActivateEntryShortcut(entryNumber));
+        KGlobalAccel::setGlobalShortcut(action, ShortcutsPart::defaultActivateEntryShortcut(entryNumber));
         connect(action, &QAction::triggered, this, [this, i] {
             // qDebug() << "meta action...";
             m_modifierTracker->cancelMetaPressed();
@@ -121,15 +121,14 @@ void GlobalShortcuts::init()
         });
     }
 
-    //! Array that is used to register correctly actions for task index>=10 and <19
-    std::array<Qt::Key, 10> keysAboveTen{  Qt::Key_0,  Qt::Key_Z,  Qt::Key_X, Qt::Key_C, Qt::Key_V, Qt::Key_B, Qt::Key_N, Qt::Key_M, Qt::Key_Comma, Qt::Key_Period };
-
+    //! Entries 10-19 follow ShortcutsPart::defaultActivateEntryShortcut(): Meta+0, V, B and N are left
+    //! without a default because the island uses them.
     //activate actions [10-19]
     for (int i = 10; i < 20; ++i) {
         QAction *action = taskbarActions->addAction(QStringLiteral("activate entry %1").arg(QString::number(i)));
         action->setText(i18n("Activate Entry %1", i));
-        action->setShortcut(QKeySequence(Qt::META | keysAboveTen[i - 10]));
-        KGlobalAccel::setGlobalShortcut(action, QKeySequence(Qt::META | keysAboveTen[i - 10]));
+        action->setShortcut(ShortcutsPart::defaultActivateEntryShortcut(i));
+        KGlobalAccel::setGlobalShortcut(action, ShortcutsPart::defaultActivateEntryShortcut(i));
         connect(action, &QAction::triggered, this, [this, i] {
             m_modifierTracker->cancelMetaPressed();
             activateEntry(i, static_cast<Qt::Key>(Qt::META));
@@ -155,7 +154,7 @@ void GlobalShortcuts::init()
     for (int i = 10; i < 20; ++i) {
         QAction *action = taskbarActions->addAction(QStringLiteral("new instance for entry %1").arg(QString::number(i)));
         action->setText(i18n("New Instance for Entry %1", i));
-        KGlobalAccel::setGlobalShortcut(action, QKeySequence(Qt::META | Qt::CTRL | keysAboveTen[i - 10]));
+        KGlobalAccel::setGlobalShortcut(action, QKeySequence(Qt::META | Qt::CTRL | ShortcutsPart::newInstanceEntryKey(i)));
         connect(action, &QAction::triggered, this, [this, i] {
             m_modifierTracker->cancelMetaPressed();
             activateEntry(i, static_cast<Qt::Key>(Qt::CTRL));

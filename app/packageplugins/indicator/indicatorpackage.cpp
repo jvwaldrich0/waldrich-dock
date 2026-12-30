@@ -21,7 +21,7 @@ IndicatorPackage::IndicatorPackage(QObject *parent, const QVariantList &args)
 
 void IndicatorPackage::initPackage(KPackage::Package *package)
 {
-    package->setDefaultPackageRoot(QStringLiteral("betterdock/indicators"));
+    package->setDefaultPackageRoot(QStringLiteral("waldrichdock/indicators"));
 
     package->addDirectoryDefinition("config", QStringLiteral("config"));
     package->addDirectoryDefinition("ui", QStringLiteral("ui"));
@@ -32,6 +32,6 @@ void IndicatorPackage::initPackage(KPackage::Package *package)
 
 }
 
-K_PLUGIN_CLASS_WITH_JSON(Latte::IndicatorPackage, "betterdock-packagestructure-indicator.json")
+K_PLUGIN_CLASS_WITH_JSON(Latte::IndicatorPackage, "waldrichdock-packagestructure-indicator.json")
 
 #include "indicatorpackage.moc"

@@ -99,7 +99,7 @@ bool Storage::isLatteContainment(const Plasma::Containment *containment) const
         return false;
     }
 
-    if (containment->pluginMetaData().pluginId() == QLatin1String("lu.waldrich.betterdock.containment")) {
+    if (containment->pluginMetaData().pluginId() == QLatin1String("lu.waldrich.dock.containment")) {
         return true;
     }
 
@@ -109,7 +109,7 @@ bool Storage::isLatteContainment(const Plasma::Containment *containment) const
 bool Storage::isLatteContainment(const KConfigGroup &group) const
 {
     QString pluginId = group.readEntry(QStringLiteral("plugin"), QString());
-    return pluginId == QLatin1String("lu.waldrich.betterdock.containment");
+    return pluginId == QLatin1String("lu.waldrich.dock.containment");
 }
 
 bool Storage::isSubContainment(const Plasma::Corona *corona, const Plasma::Applet *applet) const
