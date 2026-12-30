@@ -13,7 +13,7 @@
 // unbalanced addFile keeps the entry (and its inotify watch) alive for the whole session.
 //
 // theme.cpp reaches lattecorona.h through its includes, so this drives the real compiled
-// object out of betterdock-objs rather than recompiling the source here.
+// object out of waldrichdock-objs rather than recompiling the source here.
 
 #include "plasma/extended/theme.h"
 #include "xdgsandbox.h"
@@ -123,7 +123,7 @@ void PlasmaThemeWatchTest::initTestCase()
     QVERIFY(QDir().mkpath(m_themeDir));
     m_themeColors = m_themeDir + QStringLiteral("/colors");
 
-    m_config = KSharedConfig::openConfig(m_sandbox.path() + QStringLiteral("/betterdockrc"));
+    m_config = KSharedConfig::openConfig(m_sandbox.path() + QStringLiteral("/waldrich-dockrc"));
     QVERIFY(m_config);
 }
 

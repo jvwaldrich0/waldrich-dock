@@ -1,5 +1,5 @@
 [Panel]
-Containment=lu.waldrich.betterdock.containment
+Containment=lu.waldrich.dock.containment
 
 [Panel][ContainmentActions]
-RightButton;NoModifier=lu.waldrich.betterdock.contextmenu
+RightButton;NoModifier=lu.waldrich.dock.contextmenu

@@ -1,2 +1,2 @@
-module lu.waldrich.betterdock.private.containment
+module lu.waldrich.dock.private.containment
 plugin lattecontainmentplugin 

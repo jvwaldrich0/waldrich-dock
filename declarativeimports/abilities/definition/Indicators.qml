@@ -12,7 +12,7 @@ Item{
 
     readonly property real padding: Math.max(info.minLengthPadding, info.lengthPadding)
 
-    property string type: "lu.waldrich.betterdock.default"
+    property string type: "lu.waldrich.dock.default"
 
     property QtObject configuration: null
     property QtObject resources: null   

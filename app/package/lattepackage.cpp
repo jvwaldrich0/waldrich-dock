@@ -32,13 +32,13 @@ void Package::initPackage(KPackage::Package *package)
 {
     auto fallback = KPackage::PackageLoader::self()->loadPackage(QStringLiteral("Plasma/Shell"), QStringLiteral("org.kde.plasma.desktop"));
     package->setDefaultPackageRoot(QStringLiteral("plasma/shells/"));
-    package->setPath(QStringLiteral("lu.waldrich.betterdock.shell"));
+    package->setPath(QStringLiteral("lu.waldrich.dock.shell"));
     package->addFileDefinition(QByteArrayLiteral("defaults"), QStringLiteral("defaults"));
-    package->addFileDefinition(QByteArrayLiteral("betterdockui"), QStringLiteral("views/Panel.qml"));
+    package->addFileDefinition(QByteArrayLiteral("waldrichdockui"), QStringLiteral("views/Panel.qml"));
     package->addFileDefinition(QByteArrayLiteral("widgetexplorerui"), QStringLiteral("views/WidgetExplorer.qml"));
     //Configuration
-    package->addFileDefinition(QByteArrayLiteral("betterdockconfigurationui"), QStringLiteral("configuration/LatteDockConfiguration.qml"));
-    package->addFileDefinition(QByteArrayLiteral("betterdocksecondaryconfigurationui"), QStringLiteral("configuration/LatteDockSecondaryConfiguration.qml"));
+    package->addFileDefinition(QByteArrayLiteral("waldrichdockconfigurationui"), QStringLiteral("configuration/LatteDockConfiguration.qml"));
+    package->addFileDefinition(QByteArrayLiteral("waldrichdocksecondaryconfigurationui"), QStringLiteral("configuration/LatteDockSecondaryConfiguration.qml"));
     package->addFileDefinition(QByteArrayLiteral("canvasconfigurationui"), QStringLiteral("configuration/CanvasConfiguration.qml"));
     package->addFileDefinition(QByteArrayLiteral("configmodel"), QStringLiteral("configuration/config.qml"));
     package->addFileDefinition(QByteArrayLiteral("splitter"), QStringLiteral("images/splitter.svgz"));
@@ -85,10 +85,10 @@ void Package::pathChanged(KPackage::Package *package)
 
     const QString pluginName = package->metadata().pluginId();
 
-    if (!pluginName.isEmpty() && pluginName != QLatin1String("lu.waldrich.betterdock.shell")) {
-        auto fallback = KPackage::PackageLoader::self()->loadPackage(QStringLiteral("Plasma/Shell"), QStringLiteral("lu.waldrich.betterdock.shell"));
+    if (!pluginName.isEmpty() && pluginName != QLatin1String("lu.waldrich.dock.shell")) {
+        auto fallback = KPackage::PackageLoader::self()->loadPackage(QStringLiteral("Plasma/Shell"), QStringLiteral("lu.waldrich.dock.shell"));
         package->setFallbackPackage(fallback);
-    } else if (pluginName.isEmpty() || pluginName == QLatin1String("lu.waldrich.betterdock.shell")) {
+    } else if (pluginName.isEmpty() || pluginName == QLatin1String("lu.waldrich.dock.shell")) {
         package->setFallbackPackage(KPackage::Package());
     }
 }

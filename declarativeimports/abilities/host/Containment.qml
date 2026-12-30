@@ -8,8 +8,8 @@ import QtQuick 2.7
 import org.kde.plasma.plasmoid 2.0
 import org.kde.plasma.core 2.0 as PlasmaCore
 
-import lu.waldrich.betterdock.core 0.2 as LatteCore
-import lu.waldrich.betterdock.abilities.definition 0.1 as AbilityDefinition
+import lu.waldrich.dock.core 0.2 as LatteCore
+import lu.waldrich.dock.abilities.definition 0.1 as AbilityDefinition
 
 AbilityDefinition.Containment {
     id: apis

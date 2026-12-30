@@ -240,7 +240,7 @@ QString Importer::layoutCanBeImported(QString oldAppletsPath, QString newName, Q
     QDir layoutDir(exportDirectory.isNull() ? layoutUserDir() : exportDirectory);
 
     if (!layoutDir.exists() && exportDirectory.isNull()) {
-        QDir(Latte::configPath()).mkdir(QStringLiteral("betterdock"));
+        QDir(Latte::configPath()).mkdir(QStringLiteral("waldrich-dock"));
     }
 
     //! set up the new layout name
@@ -372,13 +372,13 @@ bool Importer::exportFullConfiguration(QString file)
         return false;
     }
 
-    archive.addLocalFile(Latte::configPath() + QStringLiteral("/betterdockrc"), QStringLiteral("betterdockrc"));
+    archive.addLocalFile(Latte::configPath() + QStringLiteral("/waldrich-dockrc"), QStringLiteral("waldrich-dockrc"));
 
     for(const auto &layoutName : availableLayouts()) {
-        archive.addLocalFile(layoutUserFilePath(layoutName), QStringLiteral("betterdock/") + layoutName + CoronaHelpers::LAYOUTEXTENSION);
+        archive.addLocalFile(layoutUserFilePath(layoutName), QStringLiteral("waldrich-dock/") + layoutName + CoronaHelpers::LAYOUTEXTENSION);
     }
 
-    //! custom templates. The "betterdock/templates/" below names the entry INSIDE the archive,
+    //! custom templates. The "waldrich-dock/templates/" below names the entry INSIDE the archive,
     //! which importHelper() unpacks with copyTo(configPath()) -- an absolute host path there
     //! would bake /home/<user> into every backup.
     QDir templatesDir(layoutTemplatesUserDir());
@@ -388,7 +388,7 @@ bool Importer::exportFullConfiguration(QString file)
 
     for (int i=0; i<templates.count(); ++i) {
         QString templatePath = templatesDir.path() + QStringLiteral("/") + templates[i];
-        archive.addLocalFile(templatePath, QStringLiteral("betterdock/templates/") + templates[i]);
+        archive.addLocalFile(templatePath, QStringLiteral("waldrich-dock/templates/") + templates[i]);
     }
 
     filters.clear();
@@ -397,7 +397,7 @@ bool Importer::exportFullConfiguration(QString file)
 
     for (int i=0; i<templates.count(); ++i) {
         QString templatePath = templatesDir.path() + QStringLiteral("/") + templates[i];
-        archive.addLocalFile(templatePath, QStringLiteral("betterdock/templates/") + templates[i]);
+        archive.addLocalFile(templatePath, QStringLiteral("waldrich-dock/templates/") + templates[i]);
     }
 
     archive.close();
@@ -454,7 +454,7 @@ Importer::LatteFileVersion Importer::fileVersion(QString file)
 
 
     //rc file
-    QString rcFile(archiveTempDir.path() + QStringLiteral("/betterdockrc"));
+    QString rcFile(archiveTempDir.path() + QStringLiteral("/waldrich-dockrc"));
 
     if (!QFile::exists(rcFile)) {
         //! the archive was exported by Latte Dock
@@ -489,7 +489,7 @@ Importer::LatteFileVersion Importer::fileVersion(QString file)
     }
 
     //layouts directory, the second name is the one Latte Dock uses
-    if (QDir(archiveTempDir.path() + QStringLiteral("/betterdock")).exists()
+    if (QDir(archiveTempDir.path() + QStringLiteral("/waldrich-dock")).exists()
             || QDir(archiveTempDir.path() + QStringLiteral("/latte")).exists()) {
         version2LatteDir = true;
     }
@@ -532,7 +532,7 @@ bool Importer::importHelper(QString fileName)
     QTemporaryDir archiveTempDir;
     archive.directory()->copyTo(archiveTempDir.path());
 
-    const QString rcFile = Latte::configPath() + QStringLiteral("/betterdockrc");
+    const QString rcFile = Latte::configPath() + QStringLiteral("/waldrich-dockrc");
     QFile::remove(rcFile);
 
     if (version == ConfigVersion2) {
@@ -549,15 +549,15 @@ bool Importer::importHelper(QString fileName)
 
 bool Importer::isAutostartEnabled()
 {
-    QFile autostartFile(Latte::configPath() + QStringLiteral("/autostart/lu.waldrich.betterdock.desktop"));
+    QFile autostartFile(Latte::configPath() + QStringLiteral("/autostart/lu.waldrich.dock.desktop"));
     return autostartFile.exists();
 }
 
 void Importer::enableAutostart()
 {
-    QFile autostartFile(Latte::configPath() + QStringLiteral("/autostart/lu.waldrich.betterdock.desktop"));
+    QFile autostartFile(Latte::configPath() + QStringLiteral("/autostart/lu.waldrich.dock.desktop"));
     //! the packaged launcher wins over a user-local override of it, so system dirs go first
-    QFile metaFile(Latte::standardPathIn(standardPaths(false), QStringLiteral("applications/lu.waldrich.betterdock.desktop")));
+    QFile metaFile(Latte::standardPathIn(standardPaths(false), QStringLiteral("applications/lu.waldrich.dock.desktop")));
 
     if (autostartFile.exists()) {
         //! if autostart file already exists, do nothing
@@ -578,7 +578,7 @@ void Importer::enableAutostart()
 
 void Importer::disableAutostart()
 {
-    QFile autostartFile(Latte::configPath() + QStringLiteral("/autostart/lu.waldrich.betterdock.desktop"));
+    QFile autostartFile(Latte::configPath() + QStringLiteral("/autostart/lu.waldrich.dock.desktop"));
 
     if (autostartFile.exists()) {
         autostartFile.remove();
@@ -617,7 +617,7 @@ QString Importer::importLayoutHelper(const QString &fileName, const QString &sug
     QDir localLayoutsDir(layoutUserDir());
 
     if (!localLayoutsDir.exists()) {
-        QDir(Latte::configPath()).mkdir(QStringLiteral("betterdock"));
+        QDir(Latte::configPath()).mkdir(QStringLiteral("waldrich-dock"));
     }
 
     QFile(fileName).copy(newPath);
@@ -725,7 +725,7 @@ bool Importer::layoutExists(QString layoutName)
 
 QString Importer::layoutUserDir()
 {
-    return Latte::configPath() + QStringLiteral("/betterdock");
+    return Latte::configPath() + QStringLiteral("/waldrich-dock");
 }
 
 QString Importer::layoutTemplatesUserDir()
@@ -742,7 +742,7 @@ QString Importer::systemShellDataPath()
 {
     QStringList paths = QStandardPaths::standardLocations(QStandardPaths::GenericDataLocation);
     QString rootpath = paths.count() > 0 ? paths[paths.count()-1] : QStringLiteral("/usr/share");
-    return  rootpath + QStringLiteral("/plasma/shells/lu.waldrich.betterdock.shell");
+    return  rootpath + QStringLiteral("/plasma/shells/lu.waldrich.dock.shell");
 }
 
 QString Importer::layoutTemplateSystemFilePath(const QString &name)

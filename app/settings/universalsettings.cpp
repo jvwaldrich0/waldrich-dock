@@ -26,7 +26,7 @@
 #include <KWindowSystem>
 #include <KPackage/Package>
 
-#define KWINMETAFORWARDTOLATTESTRING "lu.waldrich.betterdock,/BetterDock,lu.waldrich.BetterDock,activateLauncherMenu"
+#define KWINMETAFORWARDTOLATTESTRING "lu.waldrich.waldrichdock,/WaldrichDock,lu.waldrich.Dock,activateLauncherMenu"
 #define KWINMETAFORWARDTOPLASMASTRING "org.kde.plasmashell,/PlasmaShell,org.kde.PlasmaShell,activateLauncherMenu"
 
 #define KWINCOLORSSCRIPT "kwin/scripts/lattewindowcolors"

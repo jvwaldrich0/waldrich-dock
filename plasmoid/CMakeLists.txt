@@ -1,6 +1,6 @@
-add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_lu.waldrich.betterdock.plasmoid\")
+add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_lu.waldrich.dock.plasmoid\")
 
-plasma_install_package(package lu.waldrich.betterdock.plasmoid)
+plasma_install_package(package lu.waldrich.dock.plasmoid)
 
 set(tasks_SRCS
     plugin/types.cpp
@@ -36,5 +36,5 @@ target_link_libraries(lattetasksplugin
 
 target_include_directories(lattetasksplugin PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
                       
-install(TARGETS lattetasksplugin DESTINATION ${KDE_INSTALL_QMLDIR}/lu/waldrich/betterdock/private/tasks)
-install(FILES plugin/qmldir DESTINATION ${KDE_INSTALL_QMLDIR}/lu/waldrich/betterdock/private/tasks)
+install(TARGETS lattetasksplugin DESTINATION ${KDE_INSTALL_QMLDIR}/lu/waldrich/dock/private/tasks)
+install(FILES plugin/qmldir DESTINATION ${KDE_INSTALL_QMLDIR}/lu/waldrich/dock/private/tasks)

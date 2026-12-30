@@ -11,9 +11,9 @@ import org.kde.plasma.plasmoid 2.0
 
 import org.kde.plasma.core 2.0 as PlasmaCore
 
-import lu.waldrich.betterdock.private.app 0.1 as LatteApp
-import lu.waldrich.betterdock.core 0.2 as LatteCore
-import lu.waldrich.betterdock.private.containment 0.1 as LatteContainment
+import lu.waldrich.dock.private.app 0.1 as LatteApp
+import lu.waldrich.dock.core 0.2 as LatteCore
+import lu.waldrich.dock.private.containment 0.1 as LatteContainment
 
 import "../debugger" as Debugger
 

@@ -16,8 +16,8 @@ import org.kde.kirigami 2.20 as Kirigami
 import org.kde.plasma.components 3.0 as PlasmaComponents
 import org.kde.plasma.extras 2.0 as PlasmaExtras
 
-import lu.waldrich.betterdock.core 0.2 as LatteCore
-import lu.waldrich.betterdock.components 1.0 as LatteComponents
+import lu.waldrich.dock.core 0.2 as LatteCore
+import lu.waldrich.dock.components 1.0 as LatteComponents
 
 import org.kde.draganddrop 2.0
 

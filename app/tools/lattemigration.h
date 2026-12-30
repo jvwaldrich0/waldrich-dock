@@ -11,7 +11,7 @@
 #include <QString>
 
 namespace Latte {
-//! Better Dock keeps the file formats of Latte Dock but not its plugin ids nor its
+//! Waldrich Dock keeps the file formats of Latte Dock but not its plugin ids nor its
 //! file names, so everything that was written by Latte Dock goes through here first.
 namespace Migration {
 
@@ -25,7 +25,7 @@ bool adoptFile(const QString &path);
 //! copies the Latte Dock configuration found in sourceDir (lattedockrc and latte/) to
 //! destinationDir under our names. The originals are never changed. It does nothing and
 //! returns false when there is nothing to copy or when destinationDir already has a
-//! Better Dock configuration.
+//! Waldrich Dock configuration.
 bool adoptConfiguration(const QString &sourceDir, const QString &destinationDir);
 
 }

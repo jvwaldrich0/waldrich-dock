@@ -9,7 +9,7 @@ import QtQuick.Controls 2.15 as QQC2
 
 import org.kde.plasma.components 3.0 as PlasmaComponents
 
-import lu.waldrich.betterdock.components 1.0 as LatteComponents
+import lu.waldrich.dock.components 1.0 as LatteComponents
 
 Rectangle {
     id: root

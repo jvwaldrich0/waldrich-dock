@@ -102,7 +102,7 @@ DragDrop.DropArea {
 
         var isLatteTasks = event !== undefined
                 && event.mimeData !== undefined
-                && latteView.mimeContainsPlasmoid(event.mimeData, "lu.waldrich.betterdock.plasmoid");
+                && latteView.mimeContainsPlasmoid(event.mimeData, "lu.waldrich.dock.plasmoid");
 
         var isPlasmoid = event !== undefined
                 && event.mimeData !== undefined

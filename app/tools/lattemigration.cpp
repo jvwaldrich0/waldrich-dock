@@ -24,7 +24,7 @@ QByteArray adoptIds(const QByteArray &contents)
 
     //! Latin1 maps every byte to one character and back, so the rest of the file is kept as it is
     QString text = QString::fromLatin1(contents);
-    text.replace(ownIds, QStringLiteral("lu.waldrich.betterdock.\\1"));
+    text.replace(ownIds, QStringLiteral("lu.waldrich.dock.\\1"));
     return text.toLatin1();
 }
 
@@ -69,8 +69,8 @@ bool adoptConfiguration(const QString &sourceDir, const QString &destinationDir)
 {
     const QString sourceRc = sourceDir + QStringLiteral("/lattedockrc");
     const QString sourceLayouts = sourceDir + QStringLiteral("/latte");
-    const QString destinationRc = destinationDir + QStringLiteral("/betterdockrc");
-    const QString destinationLayouts = destinationDir + QStringLiteral("/betterdock");
+    const QString destinationRc = destinationDir + QStringLiteral("/waldrich-dockrc");
+    const QString destinationLayouts = destinationDir + QStringLiteral("/waldrich-dock");
 
     if (!QFile::exists(sourceRc) || !QFileInfo(sourceLayouts).isDir()
             || QFile::exists(destinationRc) || QFile::exists(destinationLayouts)) {

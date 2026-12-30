@@ -31,11 +31,11 @@ if(NOT _result EQUAL 0)
     message(FATAL_ERROR "installing into ${STAGE} failed (${_result}):\n${_stdout}${_stderr}")
 endif()
 
-# The relative destination is "share/betterdock/indicators", so at prefix /usr the installed tree
+# The relative destination is "share/waldrichdock/indicators", so at prefix /usr the installed tree
 # is byte-identical to what the absolute form produced. Pinning the full path here is what
 # catches a fix that relocates the packages while it makes them relocatable.
-foreach(_indicator default lu.waldrich.betterdock.plasma lu.waldrich.betterdock.plasmatabstyle)
-    set(_metadata "${STAGE}/share/betterdock/indicators/${_indicator}/metadata.json")
+foreach(_indicator default lu.waldrich.dock.plasma lu.waldrich.dock.plasmatabstyle)
+    set(_metadata "${STAGE}/share/waldrichdock/indicators/${_indicator}/metadata.json")
     if(NOT EXISTS "${_metadata}")
         message(FATAL_ERROR "${_metadata} is missing -- the indicator packages did not install to that path")
     endif()

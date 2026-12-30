@@ -1,4 +1,4 @@
-module lu.waldrich.betterdock.abilities.items
+module lu.waldrich.dock.abilities.items
 
 BasicItem 0.1 BasicItem.qml
 IndicatorLevel 0.1 IndicatorLevel.qml

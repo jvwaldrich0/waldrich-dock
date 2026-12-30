@@ -1,0 +1,44 @@
+[KNewStuff3]
+Name=Dock Layouts
+Name[ar]=مخطّطات لاتيه
+Name[az]=Dock Maketləri
+Name[ca]=Disposicions del Dock
+Name[ca@valencia]=Disposicions de Dock
+Name[cs]=Rozvržení Dock
+Name[de]=Dock-Profile
+Name[el]=Προφίλ Dock
+Name[en_GB]=Dock Layouts
+Name[eo]=Aranĝoj de Dock
+Name[es]=Distribuciones de Dock
+Name[et]=Dock paigutused
+Name[eu]=Dock antolamenduak
+Name[fi]=Dock-asettelut
+Name[fr]=Dispositions de Dock
+Name[gl]=Disposicións de Dock
+Name[he]=פריסות לאטה
+Name[hsb]=Dock layouty
+Name[id]=Tataletak Dock
+Name[it]=Disposizioni di Dock
+Name[ja]=Dock レイアウト
+Name[ka]=Dock -ის განლაგებები
+Name[ko]=Dock 레이아웃
+Name[lt]=Dock išdėstymai
+Name[nl]=Dock-indelingen
+Name[nn]=Dock-utformingar
+Name[pl]=Układy Dock
+Name[pt]=Disposições do Dock
+Name[pt_BR]=Layouts do Dock
+Name[ru]=Макеты Dock
+Name[sk]=Rozloženia Dock
+Name[sl]=Postavitve Dock
+Name[sv]=Dock layouter
+Name[tr]=Dock Yerleşimleri
+Name[uk]=Компонування Латте
+Name[zh_CN]=Dock 布局
+Name[zh_TW]=Dock 佈局
+
+ProvidersUrl=https://autoconfig.kde.org/ocs/providers.xml
+Categories=Latte Layouts
+TargetDir=waldrichdock-layouts
+Uncompress=archive
+

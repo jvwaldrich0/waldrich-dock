@@ -4,12 +4,16 @@
 */
 
 // Real-link unit tests for the two pure-logic shortcut helpers:
-//   ShortcutsPart::ShortcutsTracker  — parses [betterdock] entries from kglobalshortcutsrc
+//   ShortcutsPart::ShortcutsTracker  — parses [waldrichdock] entries from kglobalshortcutsrc
 //   ShortcutsPart::ModifierTracker   — modifier press/track bookkeeping
+// plus the default global shortcuts (shortcutdefaults.h): none of them may be Meta+0, V, B, N, A
+// or `, the keys the island uses.
 // Both link against the real production .cpp.
 
 #include "shortcutstracker.h"
 #include "modifiertracker.h"
+#include "shortcutdefaults.h"
+#include "sourcereader.h"
 #include "xdgsandbox.h"
 
 #include <QDir>
@@ -42,6 +46,11 @@ private Q_SLOTS:
     void appletWidgetShortcutParsesIdAndBadge();
     void unknownAppletBadgeIsEmpty();
 
+    //! default global shortcuts: the Meta+key combinations the island owns stay free
+    void defaultsLeaveTheIslandKeysFree();
+    void defaultsKeepTheEntryKeysTheDockStillOwns();
+    void defaultsAreWhatGlobalShortcutsRegisters();
+
     //! ModifierTracker
     void freshTrackerHasNoModifierPressed();
     void singleModifierFalseWhenNothingPressed();
@@ -51,7 +60,7 @@ private Q_SLOTS:
 
 private:
     //! write a kglobalshortcutsrc under the temp XDG_CONFIG_HOME with the given
-    //! [betterdock] body lines, then return a freshly-parsed tracker.
+    //! [waldrichdock] body lines, then return a freshly-parsed tracker.
     void writeShortcutsConfig(const QStringList &latteLines);
 
     XdgSandbox m_sandbox;
@@ -77,8 +86,8 @@ void ShortcutsTest::writeShortcutsConfig(const QStringList &latteLines)
     QFile f(path);
     QVERIFY(f.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text));
     QTextStream out(&f);
-    out << QStringLiteral("[betterdock]") << QStringLiteral("\n");
-    out << QStringLiteral("_k_friendly_name=Better Dock") << QStringLiteral("\n");
+    out << QStringLiteral("[waldrichdock]") << QStringLiteral("\n");
+    out << QStringLiteral("_k_friendly_name=Dock") << QStringLiteral("\n");
     for (const QString &line : latteLines) {
         out << line << QStringLiteral("\n");
     }
@@ -87,7 +96,7 @@ void ShortcutsTest::writeShortcutsConfig(const QStringList &latteLines)
 
 void ShortcutsTest::emptyConfigGivesNineteenEmptyBadges()
 {
-    // No [betterdock] group at all -> parseGlobalShortcuts() leaves the 19 empty
+    // No [waldrichdock] group at all -> parseGlobalShortcuts() leaves the 19 empty
     // placeholders it seeded in initGlobalShortcutsWatcher().
     const QString path = m_sandbox.configHome() + QStringLiteral("/kglobalshortcutsrc");
     QFile f(path);
@@ -200,6 +209,81 @@ void ShortcutsTest::unknownAppletBadgeIsEmpty()
 
     ShortcutsTracker tracker(nullptr);
     QVERIFY(tracker.appletShortcutBadge(999).isEmpty());
+}
+
+//! Every default the dock registers, as "action name" -> sequence (empty = no default).
+static QMap<QString, QKeySequence> allDefaults()
+{
+    QMap<QString, QKeySequence> all;
+    for (int i = 1; i <= 19; ++i) {
+        all.insert(QStringLiteral("activate entry %1").arg(i), defaultActivateEntryShortcut(i));
+    }
+    all.insert(QStringLiteral("show latte view"), defaultShowViewsShortcut());
+    all.insert(QStringLiteral("show view settings"), defaultShowViewSettingsShortcut());
+    return all;
+}
+
+void ShortcutsTest::defaultsLeaveTheIslandKeysFree()
+{
+    const QList<QKeySequence> island{
+        QKeySequence(Qt::META | Qt::Key_0), QKeySequence(Qt::META | Qt::Key_V),
+        QKeySequence(Qt::META | Qt::Key_B), QKeySequence(Qt::META | Qt::Key_N),
+        QKeySequence(Qt::META | Qt::Key_A), QKeySequence(Qt::META | Qt::Key_QuoteLeft)};
+
+    const auto all = allDefaults();
+    for (auto it = all.cbegin(); it != all.cend(); ++it) {
+        QVERIFY2(!island.contains(it.value()),
+                 qPrintable(QStringLiteral("%1 still defaults to %2").arg(it.key(), it.value().toString())));
+    }
+
+    // the actions are still there, with an empty default
+    QVERIFY(defaultActivateEntryShortcut(10).isEmpty());
+    QVERIFY(defaultActivateEntryShortcut(14).isEmpty());
+    QVERIFY(defaultActivateEntryShortcut(15).isEmpty());
+    QVERIFY(defaultActivateEntryShortcut(16).isEmpty());
+    QVERIFY(defaultShowViewSettingsShortcut().isEmpty());
+    QVERIFY(defaultShowViewsShortcut().isEmpty());
+}
+
+void ShortcutsTest::defaultsKeepTheEntryKeysTheDockStillOwns()
+{
+    for (int i = 1; i <= 9; ++i) {
+        QCOMPARE(defaultActivateEntryShortcut(i), QKeySequence(Qt::META | static_cast<Qt::Key>(Qt::Key_0 + i)));
+    }
+
+    QCOMPARE(defaultActivateEntryShortcut(11), QKeySequence(Qt::META | Qt::Key_Z));
+    QCOMPARE(defaultActivateEntryShortcut(12), QKeySequence(Qt::META | Qt::Key_X));
+    QCOMPARE(defaultActivateEntryShortcut(13), QKeySequence(Qt::META | Qt::Key_C));
+    QCOMPARE(defaultActivateEntryShortcut(17), QKeySequence(Qt::META | Qt::Key_M));
+    QCOMPARE(defaultActivateEntryShortcut(18), QKeySequence(Qt::META | Qt::Key_Comma));
+    QCOMPARE(defaultActivateEntryShortcut(19), QKeySequence(Qt::META | Qt::Key_Period));
+
+    // outside 1-19 there is no entry, so no default
+    QVERIFY(defaultActivateEntryShortcut(0).isEmpty());
+    QVERIFY(defaultActivateEntryShortcut(20).isEmpty());
+
+    // the new-instance shortcuts (Meta+Ctrl+key) keep all ten keys above entry 9
+    QCOMPARE(newInstanceEntryKey(10), Qt::Key_0);
+    QCOMPARE(newInstanceEntryKey(14), Qt::Key_V);
+    QCOMPARE(newInstanceEntryKey(19), Qt::Key_Period);
+}
+
+void ShortcutsTest::defaultsAreWhatGlobalShortcutsRegisters()
+{
+    // globalshortcuts.cpp needs a whole Corona to run, so read it: every default it sets must
+    // come from shortcutdefaults.h, never from a literal key.
+    const QString src = LatteTest::readRepoFile(QStringLiteral("app/shortcuts/globalshortcuts.cpp"));
+    QVERIFY2(!src.isEmpty(), "app/shortcuts/globalshortcuts.cpp not found");
+
+    QVERIFY(src.contains(QStringLiteral("defaultShowViewsShortcut()")));
+    QVERIFY(src.contains(QStringLiteral("defaultShowViewSettingsShortcut()")));
+    QVERIFY(src.contains(QStringLiteral("defaultActivateEntryShortcut(")));
+    QVERIFY(src.contains(QStringLiteral("newInstanceEntryKey(")));
+
+    for (const char *literal : {"Qt::Key_QuoteLeft", "Qt::META | Qt::Key_A", "keysAboveTen"}) {
+        QVERIFY2(!src.contains(QLatin1String(literal)),
+                 literal);
+    }
 }
 
 void ShortcutsTest::freshTrackerHasNoModifierPressed()

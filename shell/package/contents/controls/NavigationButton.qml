@@ -9,7 +9,7 @@ import QtQuick.Templates as T
 
 import org.kde.kirigami as Kirigami
 
-import lu.waldrich.betterdock.components 1.0 as LatteComponents
+import lu.waldrich.dock.components 1.0 as LatteComponents
 
 //! A page in the side bar of the Edit Dock window
 T.AbstractButton {

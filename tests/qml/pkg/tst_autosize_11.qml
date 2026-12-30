@@ -15,7 +15,7 @@
 import QtQuick
 import QtTest
 import Stage 1.0
-import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.dock.core 0.2 as LatteCore
 import org.kde.plasma.plasmoid 2.0
 
 TestCase {
@@ -84,7 +84,7 @@ TestCase {
         property QtObject positioner: positionerObj
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/abilities/AutoSize.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.dock.containment/contents/ui/abilities/AutoSize.qml")
 
     // Mock for the declared `property Item metrics`. inCalculatedIconSize reads
     // iconSize/maxIconSize; updateIconSize reads totals.length; the metrics

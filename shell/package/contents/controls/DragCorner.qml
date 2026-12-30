@@ -5,7 +5,7 @@
 
 import QtQuick 2.7
 import org.kde.plasma.core 2.0 as PlasmaCore
-import lu.waldrich.betterdock.components 1.0 as LatteComponents
+import lu.waldrich.dock.components 1.0 as LatteComponents
 
 //! The corner of the window that resizes it, an arc that follows the rounded edge of the panel
 Item {

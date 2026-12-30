@@ -233,7 +233,7 @@ void Positioner::updateWaylandId()
         return;
     }
 
-    Latte::WindowSystem::WindowId newId = m_corona->wm()->winIdFor(QStringLiteral("betterdock"), validTitle);
+    Latte::WindowSystem::WindowId newId = m_corona->wm()->winIdFor(QStringLiteral("waldrichdock"), validTitle);
 
     if (m_trackedWindowId != newId) {
         if (!m_trackedWindowId.isNull()) {

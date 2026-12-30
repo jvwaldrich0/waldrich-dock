@@ -1,2 +1,2 @@
-module lu.waldrich.betterdock.core
+module lu.waldrich.dock.core
 plugin lattecoreplugin

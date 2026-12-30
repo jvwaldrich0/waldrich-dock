@@ -25,7 +25,7 @@ Applets::Applets(QObject *parent)
     m_appletsWithNoPersonalData = {
         QStringLiteral("org.kde.latte.separator"),
         QStringLiteral("org.kde.latte.spacer"),
-        QStringLiteral("lu.waldrich.betterdock.plasmoid"),
+        QStringLiteral("lu.waldrich.dock.plasmoid"),
         QStringLiteral("org.kde.windowtitle"),
         QStringLiteral("org.kde.windowbuttons"),
         QStringLiteral("org.kde.windowappmenu"),

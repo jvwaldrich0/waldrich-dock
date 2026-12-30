@@ -6,7 +6,7 @@
 
 import QtQuick 2.1
 
-import lu.waldrich.betterdock.core 0.2 as LatteCore
+import lu.waldrich.dock.core 0.2 as LatteCore
 
 Item{
     id: hiddenSpacer

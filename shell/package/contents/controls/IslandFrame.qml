@@ -7,8 +7,8 @@ import QtQuick
 
 import org.kde.kirigami as Kirigami
 
-import lu.waldrich.betterdock.core 0.2 as LatteCore
-import lu.waldrich.betterdock.components 1.0 as LatteComponents
+import lu.waldrich.dock.core 0.2 as LatteCore
+import lu.waldrich.dock.components 1.0 as LatteComponents
 
 //! The window's own background: a black rounded panel that floats inside of a transparent window,
 //! which leaves room for its shadow. Without compositing there is no transparency, so it fills it.

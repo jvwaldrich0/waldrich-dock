@@ -10,8 +10,8 @@ import QtQuick.Controls 2.15 as QQC2
 
 import org.kde.plasma.components 3.0 as PlasmaComponents
 
-import lu.waldrich.betterdock.components 1.0 as LatteComponents
-import lu.waldrich.betterdock.private.containment 0.1 as LatteContainment
+import lu.waldrich.dock.components 1.0 as LatteComponents
+import lu.waldrich.dock.private.containment 0.1 as LatteContainment
 
 import "../../controls" as LatteExtraControls
 import org.kde.kirigami 2.20 as Kirigami
@@ -407,8 +407,8 @@ PlasmaComponents.Page {
 
                         LatteComponents.TabButton {
                             id: latteBtn
-                            text: i18nc("latte indicator style", "Better Dock")
-                            readonly property string type: "lu.waldrich.betterdock.default"
+                            text: i18nc("latte indicator style", "Dock")
+                            readonly property string type: "lu.waldrich.dock.default"
 
                             onCheckedChanged: {
                                 if (checked) {
@@ -419,7 +419,7 @@ PlasmaComponents.Page {
                         LatteComponents.TabButton {
                             id: plasmaBtn
                             text: i18nc("plasma indicator style", "Plasma")
-                            readonly property string type: "lu.waldrich.betterdock.plasma"
+                            readonly property string type: "lu.waldrich.dock.plasma"
 
                             onCheckedChanged: {
                                 if (checked) {

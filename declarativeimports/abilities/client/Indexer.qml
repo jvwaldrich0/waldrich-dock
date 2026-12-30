@@ -5,7 +5,7 @@
 
 import QtQuick 2.0
 
-import lu.waldrich.betterdock.abilities.definition 0.1 as AbilityDefinition
+import lu.waldrich.dock.abilities.definition 0.1 as AbilityDefinition
 
 AbilityDefinition.Indexer {
     id: _indexer
@@ -133,7 +133,7 @@ AbilityDefinition.Indexer {
                         && !item.isSeparator /*not using "separators" array to avoid binding loops*/
                         && !(item.isHidden || item.isSeparatorHidden) /*not using "hidden" array to avoid binding loops*/
                         && item.itemIndex > ind) {
-                     //console.log("lu/waldrich/betterdock SETTING UP ::: " + item.itemIndex + " / " + layout.children.length);
+                     //console.log("lu/waldrich/dock SETTING UP ::: " + item.itemIndex + " / " + layout.children.length);
                     ind = item.itemIndex;
                 }
             }

@@ -34,11 +34,11 @@ private Q_SLOTS:
         QTest::addColumn<QByteArray>("before");
         QTest::addColumn<QByteArray>("after");
 
-        QTest::newRow("containment") << QByteArray("plugin=org.kde.latte.containment\n") << QByteArray("plugin=lu.waldrich.betterdock.containment\n");
-        QTest::newRow("tasks") << QByteArray("plugin=org.kde.latte.plasmoid") << QByteArray("plugin=lu.waldrich.betterdock.plasmoid");
-        QTest::newRow("menu") << QByteArray("RightButton;NoModifier=org.kde.latte.contextmenu") << QByteArray("RightButton;NoModifier=lu.waldrich.betterdock.contextmenu");
+        QTest::newRow("containment") << QByteArray("plugin=org.kde.latte.containment\n") << QByteArray("plugin=lu.waldrich.dock.containment\n");
+        QTest::newRow("tasks") << QByteArray("plugin=org.kde.latte.plasmoid") << QByteArray("plugin=lu.waldrich.dock.plasmoid");
+        QTest::newRow("menu") << QByteArray("RightButton;NoModifier=org.kde.latte.contextmenu") << QByteArray("RightButton;NoModifier=lu.waldrich.dock.contextmenu");
         QTest::newRow("indicators") << QByteArray("[org.kde.latte.default][org.kde.latte.plasma][org.kde.latte.plasmatabstyle]")
-                                    << QByteArray("[lu.waldrich.betterdock.default][lu.waldrich.betterdock.plasma][lu.waldrich.betterdock.plasmatabstyle]");
+                                    << QByteArray("[lu.waldrich.dock.default][lu.waldrich.dock.plasma][lu.waldrich.dock.plasmatabstyle]");
         QTest::newRow("third party applet") << QByteArray("plugin=org.kde.latte.separator") << QByteArray("plugin=org.kde.latte.separator");
         QTest::newRow("longer id") << QByteArray("type=org.kde.latte.plasma-extra org.kde.latte.default.mine") << QByteArray("type=org.kde.latte.plasma-extra org.kde.latte.default.mine");
         QTest::newRow("plasma ids and utf8") << QByteArray("plugin=org.kde.plasma.digitalclock\nname=Pain\xc3\xa9l") << QByteArray("plugin=org.kde.plasma.digitalclock\nname=Pain\xc3\xa9l");
@@ -65,11 +65,11 @@ private Q_SLOTS:
 
         QVERIFY(Migration::adoptConfiguration(path, path));
 
-        const QByteArray adopted("[Containments][1]\nplugin=lu.waldrich.betterdock.containment\n");
-        QCOMPARE(read(path + QStringLiteral("/betterdockrc")), QByteArray("[UniversalSettings]\nversion=2\n"));
-        QCOMPARE(read(path + QStringLiteral("/betterdock/My Layout.layout.latte")), adopted);
-        QCOMPARE(read(path + QStringLiteral("/betterdock/templates/Mine.view.latte")), adopted);
-        QVERIFY(QFile::exists(path + QStringLiteral("/betterdock/.multiple-layouts_hidden.layout.latte")));
+        const QByteArray adopted("[Containments][1]\nplugin=lu.waldrich.dock.containment\n");
+        QCOMPARE(read(path + QStringLiteral("/waldrich-dockrc")), QByteArray("[UniversalSettings]\nversion=2\n"));
+        QCOMPARE(read(path + QStringLiteral("/waldrich-dock/My Layout.layout.latte")), adopted);
+        QCOMPARE(read(path + QStringLiteral("/waldrich-dock/templates/Mine.view.latte")), adopted);
+        QVERIFY(QFile::exists(path + QStringLiteral("/waldrich-dock/.multiple-layouts_hidden.layout.latte")));
         QCOMPARE(read(path + QStringLiteral("/latte/My Layout.layout.latte")), layout);
         QVERIFY(QFile::exists(path + QStringLiteral("/lattedockrc")));
     }
@@ -82,11 +82,11 @@ private Q_SLOTS:
 
         write(path + QStringLiteral("/lattedockrc"), "[UniversalSettings]\nversion=2\n");
         write(path + QStringLiteral("/latte/A.layout.latte"), "a");
-        write(path + QStringLiteral("/betterdockrc"), "mine");
+        write(path + QStringLiteral("/waldrich-dockrc"), "mine");
 
         QVERIFY(!Migration::adoptConfiguration(path, path));
-        QCOMPARE(read(path + QStringLiteral("/betterdockrc")), QByteArray("mine"));
-        QVERIFY(!QFile::exists(path + QStringLiteral("/betterdock")));
+        QCOMPARE(read(path + QStringLiteral("/waldrich-dockrc")), QByteArray("mine"));
+        QVERIFY(!QFile::exists(path + QStringLiteral("/waldrich-dock")));
     }
 };
 

@@ -545,8 +545,8 @@ void Theme::saveConfig()
 
 void Theme::qmlRegisterTypes()
 {
-    qmlRegisterAnonymousType<Latte::PlasmaExtended::Theme>("betterdock", 1);
-    qmlRegisterAnonymousType<Latte::PlasmaExtended::PanelBackground>("betterdock", 1);
+    qmlRegisterAnonymousType<Latte::PlasmaExtended::Theme>("waldrichdock", 1);
+    qmlRegisterAnonymousType<Latte::PlasmaExtended::PanelBackground>("waldrichdock", 1);
 }
 
 }

@@ -6,7 +6,7 @@
 import QtQuick 2.7
 import QtQuick.Effects
 
-import lu.waldrich.betterdock.components 1.0 as LatteComponents
+import lu.waldrich.dock.components 1.0 as LatteComponents
 
 import org.kde.plasma.plasmoid 2.0
 

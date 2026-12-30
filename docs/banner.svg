@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Better Dock: a dock with zoom for KDE Plasma 6, on Wayland and X11">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Waldrich Dock: a dock with zoom for KDE Plasma 6, on Wayland and X11">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16324f"/><stop offset=".55" stop-color="#1f6f8b"/><stop offset="1" stop-color="#2fb5a0"/></linearGradient>
     <clipPath id="card"><rect width="1200" height="320" rx="24"/></clipPath>
@@ -7,7 +7,7 @@
     <rect width="1200" height="320" fill="url(#bg)"/>
     <circle cx="170" cy="30" r="200" fill="#ffd166" fill-opacity=".09"/><circle cx="1060" cy="290" r="230" fill="#fff" fill-opacity=".07"/>
     <g font-family="Noto Sans, Segoe UI, Helvetica, Arial, sans-serif" text-anchor="middle">
-      <text x="600" y="104" font-size="68" font-weight="700" fill="#fff">Better Dock</text>
+      <text x="600" y="104" font-size="68" font-weight="700" fill="#fff">Waldrich Dock</text>
       <text x="600" y="148" font-size="27" fill="#d3ebe9">Your apps, one zoom away, on KDE Plasma</text>
     </g>
     <path d="M303 304a33 33 0 0 1 0-66h77C450 238 490 180 633 180S816 238 886 238h11a33 33 0 0 1 0 66z" fill="#000"/>

@@ -1,4 +1,4 @@
-module lu.waldrich.betterdock.components
+module lu.waldrich.dock.components
 
 AddItem 1.0 AddItem.qml
 AddingArea 1.0 AddingArea.qml

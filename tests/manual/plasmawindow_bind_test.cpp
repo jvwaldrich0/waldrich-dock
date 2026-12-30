@@ -16,7 +16,7 @@ int main(int argc, char **argv)
     qputenv("QT_QPA_PLATFORM", "wayland");
     QGuiApplication app(argc, argv);
     // MUST match the indexed .desktop that declares X-KDE-Wayland-Interfaces:
-    QGuiApplication::setDesktopFileName(QStringLiteral("lu.waldrich.betterdock"));
+    QGuiApplication::setDesktopFileName(QStringLiteral("lu.waldrich.dock"));
 
     ConnectionThread *connection = ConnectionThread::fromApplication(&app);
     if (!connection) {

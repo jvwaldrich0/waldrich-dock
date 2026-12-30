@@ -14,8 +14,8 @@ import org.kde.plasma.core 2.0 as PlasmaCore
 import org.kde.ksvg 1.0 as KSvg
 import org.kde.plasma.components 3.0 as PlasmaComponents
 
-import lu.waldrich.betterdock.core 0.2 as LatteCore
-import lu.waldrich.betterdock.components 1.0 as LatteComponents
+import lu.waldrich.dock.core 0.2 as LatteCore
+import lu.waldrich.dock.components 1.0 as LatteComponents
 
 import "pages" as Pages
 import "../controls" as LatteExtraControls
@@ -194,7 +194,7 @@ Loader {
 
                     PlasmaComponents.Label {
                         Layout.fillWidth: true
-                        text: "Better Dock"
+                        text: "Dock"
                         textFormat: Text.PlainText
                         elide: Text.ElideRight
                         font.pointSize: Kirigami.Theme.defaultFont.pointSize * 1.15

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/banner.svg" alt="Better Dock: your apps, one zoom away, on KDE Plasma" width="100%">
+<img src="docs/banner.svg" alt="Waldrich Dock: your apps, one zoom away, on KDE Plasma" width="100%">
 
 ![KDE Plasma 6](https://img.shields.io/badge/KDE_Plasma-6-1D99F3?logo=kde&logoColor=white)
 ![Wayland and X11](https://img.shields.io/badge/session-Wayland_%26_X11-3DAEE9)
@@ -21,7 +21,7 @@
 
 ## Why
 
-Latte Dock was the dock many people used on Plasma, and its development stopped. A port brought it to Plasma 6, but only for Wayland. Better Dock picks it up from there.
+Latte Dock was the dock many people used on Plasma, and its development stopped. A port brought it to Plasma 6, but only for Wayland. Waldrich Dock picks it up from there.
 
 - **Zoom that follows the pointer.** Icons grow and shrink smoothly around it, by as much as you like, and never jump.
 - **Notch and Island.** A dock that grows out of the screen edge, or one that floats as a pill, made to match Dynamic Island.
@@ -90,15 +90,15 @@ On Fedora, look for the `kf6-*-devel`, `plasma-*-devel`, `libplasma-devel` and `
 ### Build and install
 
 ```sh
-git clone https://github.com/jvwaldrich0/better-dock.git
-cd better-dock
+git clone https://github.com/jvwaldrich0/waldrich-dock.git
+cd waldrich-dock
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
     -DKDE_INSTALL_USE_QT_SYS_PATHS=ON -DBUILD_TESTING=OFF
 cmake --build build
 sudo cmake --install build
 ```
 
-Then open **Better Dock** from the app menu. To start it at login, right-click the dock, choose **Configure Better Dock…** and turn on **Enable autostart during startup** under Preferences.
+Then open **Dock** from the app menu. To start it at login, right-click the dock, choose **Configure Dock…** and turn on **Enable autostart during startup** under Preferences.
 
 **Update:** run `git pull && cmake --build build && sudo cmake --install build`, then restart the dock.
 
@@ -117,11 +117,9 @@ Then open **Better Dock** from the app menu. To start it at login, right-click t
 | Drag an app | Changes its place |
 | Press <kbd>Meta</kbd>+<kbd>1</kbd> to <kbd>9</kbd> | Opens or switches to the app in that position |
 | Press <kbd>Meta</kbd>+<kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>9</kbd> | Opens a new window of the app in that position |
-| Press <kbd>Meta</kbd>+<kbd>A</kbd> | Opens the edit window |
-| Press <kbd>Meta</kbd>+<kbd>`</kbd> | Shows the dock when it is hidden |
 | Right-click an empty part of the dock | Opens the menu: edit the dock, add widgets, add another dock or panel, switch layouts |
 
-Plasma's own panel may already use <kbd>Meta</kbd>+<kbd>1</kbd> to <kbd>9</kbd>. You can change the shortcuts in System Settings → Shortcuts → Better Dock.
+Plasma's own panel may already use <kbd>Meta</kbd>+<kbd>1</kbd> to <kbd>9</kbd>. Entries 11, 12, 13 and 17 to 19 use <kbd>Meta</kbd>+<kbd>Z</kbd>, <kbd>X</kbd>, <kbd>C</kbd>, <kbd>M</kbd>, <kbd>,</kbd> and <kbd>.</kbd>. Entries 10, 14, 15 and 16, "Show Dock/Panel" and "Cycle Through Dock/Panel Settings Windows" have no default key, so they do not clash with the Waldrich island; you can set them in System Settings → Shortcuts → Dock.
 
 ## Make it yours
 
@@ -139,7 +137,7 @@ Right-click the dock and choose **Edit Dock…**. Changes show on the dock as yo
 | **Size** | Icon size, zoom, length, and the distance from the edge of the screen. |
 | **Look** | Plasma theme, Notch or Island, and its color; background thickness, how much it follows the zoom, opacity, blur, rounded corners, shadows and colors that follow the window underneath. |
 | **Tasks** | What each mouse button does, window previews, grouping and badges. |
-| **Indicators** | The mark under open apps: Better Dock's own, Plasma's, or a tab style. |
+| **Indicators** | The mark under open apps: Waldrich Dock's own, Plasma's, or a tab style. |
 | **Layouts** | Save complete sets of docks and panels, switch between them, or give each Plasma activity its own. |
 
 <div align="center">
@@ -159,17 +157,17 @@ Turn on **Advanced** at the bottom of the edit window to see every option.
 
 ## Coming from Latte Dock
 
-The first time it opens, Better Dock copies your Latte Dock settings, layouts and templates. The originals stay where they are, so you can go back at any time.
+The first time it opens, Waldrich Dock copies your Latte Dock settings, layouts and templates. The originals stay where they are, so you can go back at any time.
 
 - **Quit Latte Dock first,** and turn off its autostart. Both can be installed, but two docks would compete for the same edge and shortcuts.
 - **Layouts and backups** exported from Latte Dock (`.layout.latte`, `.view.latte` and `.latterc`) can be imported.
 - **Indicators made for Latte Dock** don't work yet: they load its modules by name, and here those have another name.
 
-To copy the settings again, quit Better Dock, remove `~/.config/betterdockrc` and `~/.config/betterdock`, and open it.
+To copy the settings again, quit Waldrich Dock, remove `~/.config/waldrich-dockrc` and `~/.config/waldrich-dock`, and open it.
 
 ## Status
 
-Better Dock is young. It was tested on Plasma 6.7, on X11 and on Wayland: zoom, blur, edit window, auto-hide, dodging, reserved space and grouped windows. The Wayland tests ran in a nested session with one screen, so window previews, several screens and fractional scaling still need a look there. When the pointer moves very fast, the edge of an icon can slip past the curve for a moment. Please [open an issue](https://github.com/jvwaldrich0/better-dock/issues) if something is off.
+Waldrich Dock is young. It was tested on Plasma 6.7, on X11 and on Wayland: zoom, blur, edit window, auto-hide, dodging, reserved space and grouped windows. The Wayland tests ran in a nested session with one screen, so window previews, several screens and fractional scaling still need a look there. When the pointer moves very fast, the edge of an icon can slip past the curve for a moment. Please [open an issue](https://github.com/jvwaldrich0/waldrich-dock/issues) if something is off.
 
 ## Contributing
 
@@ -184,10 +182,10 @@ ctest --test-dir build --output-on-failure
 - [Michail Vourlakos](https://github.com/psifidotos) created Latte Dock and wrote most of the code this project stands on.
 - [Smith AR](https://github.com/audoban) worked on the original Latte Dock.
 - [David Goree](https://github.com/CaptSilver) ported it to Qt 6 and Plasma 6.
-- [João V. Waldrich](https://github.com/jvwaldrich0) created and maintains Better Dock.
+- [João V. Waldrich](https://github.com/jvwaldrich0) created and maintains Waldrich Dock.
 
 The full list is in [AUTHORS.md](AUTHORS.md), and the git history keeps every original commit.
 
 ## License
 
-Better Dock is distributed under the [GPL-3.0-or-later](LICENSE). The code that comes from Latte Dock keeps its authors' notices and its own license, GPL-2.0-or-later for most of it, which allows this. Each file, or `.reuse/dep5`, states its license, and the texts are in [LICENSES](LICENSES). Not affiliated with KDE or endorsed by Latte Dock's authors.
+Waldrich Dock is distributed under the [GPL-3.0-or-later](LICENSE). The code that comes from Latte Dock keeps its authors' notices and its own license, GPL-2.0-or-later for most of it, which allows this. Each file, or `.reuse/dep5`, states its license, and the texts are in [LICENSES](LICENSES). Not affiliated with KDE or endorsed by Latte Dock's authors.

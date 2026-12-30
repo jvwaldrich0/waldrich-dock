@@ -1,1 +1,1 @@
-plasma_install_package(package lu.waldrich.betterdock.shell shells shell)
+plasma_install_package(package lu.waldrich.dock.shell shells shell)

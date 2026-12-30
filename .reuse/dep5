@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: Better Dock
+Upstream-Name: Waldrich Dock
 Upstream-Contact: João V. Waldrich <contact@waldrich.lu>
-Source: https://github.com/jvwaldrich0/better-dock
+Source: https://github.com/jvwaldrich0/waldrich-dock
 
 Files: shell/package/contents/images/*.svgz
 Copyright: 2017 Michail Vourlakos

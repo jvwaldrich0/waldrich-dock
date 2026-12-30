@@ -54,11 +54,11 @@ void ScreenPool::load()
         QString serialized = m_configGroup.readEntry(key, QString());
 
         Data::Screen screenRecord(key, serialized);
-        //qDebug() << "lu.waldrich.betterdock ::: " << screenRecord.id << ":" << screenRecord.serialize();
+        //qDebug() << "lu.waldrich.dock ::: " << screenRecord.id << ":" << screenRecord.serialize();
 
         if (!key.isEmpty() && !serialized.isEmpty() && !m_screensTable.containsId(key)) {
             m_screensTable << screenRecord;
-            qDebug() << "lu.waldrich.betterdock :: Known Screen - " << screenRecord.id << " : " << screenRecord.name << " : " << screenRecord.geometry;
+            qDebug() << "lu.waldrich.dock :: Known Screen - " << screenRecord.id << " : " << screenRecord.name << " : " << screenRecord.geometry;
         }
     }
 
@@ -135,7 +135,7 @@ Latte::Data::ScreensTable ScreenPool::screensTable()
 
 void ScreenPool::reload(QString path)
 {
-    QFile rcfile(path + QStringLiteral("/betterdockrc"));
+    QFile rcfile(path + QStringLiteral("/waldrich-dockrc"));
 
     if (rcfile.exists()) {
         qDebug() << "load screen connectors from ::: " << rcfile.fileName();

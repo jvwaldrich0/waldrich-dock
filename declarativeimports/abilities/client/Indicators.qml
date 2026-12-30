@@ -5,7 +5,7 @@
 
 import QtQuick 2.0
 
-import lu.waldrich.betterdock.abilities.definition 0.1 as AbilityDefinition
+import lu.waldrich.dock.abilities.definition 0.1 as AbilityDefinition
 
 import "./indicators" as LocalIndicator
 
@@ -26,7 +26,7 @@ AbilityDefinition.Indicators {
 
     readonly property AbilityDefinition.Indicators local: AbilityDefinition.Indicators {
         isEnabled: false
-        type: "lu.waldrich.betterdock.default"
+        type: "lu.waldrich.dock.default"
 
         info.needsIconColors: false
         info.needsMouseEventCoordinates: false

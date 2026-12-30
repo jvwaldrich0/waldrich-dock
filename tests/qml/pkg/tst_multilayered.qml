@@ -152,7 +152,7 @@ TestCase {
         property color shadowColor: "black"
     }
 
-    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.betterdock.containment/contents/ui/background/MultiLayered.qml")
+    readonly property url targetUrl: Stage.share("plasma/plasmoids/lu.waldrich.dock.containment/contents/ui/background/MultiLayered.qml")
 
     function make() {
         const c = Qt.createComponent(targetUrl);

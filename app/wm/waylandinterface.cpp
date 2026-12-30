@@ -717,7 +717,7 @@ bool WaylandInterface::isAcceptableWindow(const KWayland::Client::PlasmaWindow *
             registerPlasmaIgnoredWindow(idFor(w));
             return false;
         }
-    } else if ((w->appId() == QLatin1String("betterdock"))
+    } else if ((w->appId() == QLatin1String("waldrichdock"))
                || (w->appId().startsWith(QLatin1String("ksmserver")))) {
         if (isFullScreenWindow(w)) {
             registerIgnoredWindow(idFor(w));
@@ -805,7 +805,7 @@ void WaylandInterface::windowCreatedProxy(KWayland::Client::PlasmaWindow *w)
     trackWindow(w);
     Q_EMIT windowAdded(idFor(w));
 
-    if (w->appId() == QLatin1String("betterdock")) {
+    if (w->appId() == QLatin1String("waldrichdock")) {
         Q_EMIT latteWindowAdded();
     }
 }
