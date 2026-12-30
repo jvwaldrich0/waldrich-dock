@@ -9,3 +9,5 @@ concurrency:
 jobs:
   build:
     uses: jvwaldrich0/waldrich/.github/workflows/app.yml@main
+    with:
+      scripts_ref: ci-final-fixes
