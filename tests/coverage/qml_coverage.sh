@@ -11,17 +11,16 @@
 # module, so the stock qmltestrunner cannot import them. A build against such a libplasma
 # makes bin/latteqmltestrunner for exactly that case; point the harness at it:
 #   QMLTESTRUNNER=<build>/bin/latteqmltestrunner tests/coverage/qml_coverage.sh
-# QMLTESTRUNNER defaults to the stock runner. LATTE_QT_QML_DIR is the Qt QML import
-# directory (default /usr/lib64/qt6/qml; the build probes Qt's QT_INSTALL_QML).
+# QMLTESTRUNNER defaults to the stock runner and LATTE_QT_QML_DIR, the Qt QML import
+# directory, to Qt's own QT_INSTALL_QML (tests/lib/qml_dirs.sh).
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
+. "$REPO/tests/lib/qml_dirs.sh"
 MIRROR="${MIRROR:-$REPO/build/_qmlcov/instrumented}"
 STAGE="${STAGE:-$REPO/build/_qmlcov/stage}"
 OUT="${OUT:-$REPO/build/_coverage}"
-QMLTESTRUNNER="${QMLTESTRUNNER:-/usr/lib64/qt6/bin/qmltestrunner}"
-# Where Qt's own QML modules live: the directory the build probes for the plasmoid modules.
-LATTE_QT_QML_DIR="${LATTE_QT_QML_DIR:-/usr/lib64/qt6/qml}"
+resolve_qt_paths || exit 1
 mkdir -p "$OUT" "$(dirname "$STAGE")"
 
 # Ticks ride on console.warn; if Qt Test ever hits its warning cap and silences

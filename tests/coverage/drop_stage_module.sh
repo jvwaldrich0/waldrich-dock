@@ -9,14 +9,8 @@ set -u
 STAGE="${1:?usage: drop_stage_module.sh <stage-dir>}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
-# Take the QML module dir from the stage itself rather than assuming lib64 or asking
-# qtpaths: ECM decides it at configure time and only the stage knows the answer.
-QMLREL="$(cd "$STAGE" && find usr -type d -path '*/lu/waldrich/dock' -print -quit)"
-QMLREL="${QMLREL%/lu/waldrich/dock}"
-if [ -z "$QMLREL" ]; then
-    echo "drop_stage_module: no lu/waldrich/dock QML module under $STAGE" >&2
-    exit 2
-fi
+. "$HERE/../lib/qml_dirs.sh"
+QMLREL="$(stage_qml_rel "$STAGE")" || exit 2
 
 mkdir -p "$STAGE/Stage"
 cp "$HERE/stage-module/qmldir" "$STAGE/Stage/qmldir"

@@ -28,6 +28,9 @@
 #   STAGE=<staged install> tests/manual/qml_load_compile.sh
 set -u
 
+REPO="$(cd "$(dirname "$0")/../.." && pwd)"
+. "$REPO/tests/lib/qml_dirs.sh"
+
 # Latte's own QML modules (lu.waldrich.dock.*) resolve out of a staged install, through the
 # import path the dock actually uses. The shellpackage ctest fixture builds that stage and
 # removes it again, so each run installs into an empty directory -- which is the property
@@ -35,14 +38,14 @@ set -u
 # Without it, a QML file deleted from the tree survives in the stage and goes on being
 # compiled here long after it is gone.
 STAGE="${STAGE:?set STAGE to a staged install; ctest passes it from the shellpackage fixture}"
-QMLTESTRUNNER="${QMLTESTRUNNER:-/usr/lib64/qt6/bin/qmltestrunner}"
-# Where Qt's own QML modules live. ctest passes the QT_INSTALL_QML it probed for the plasmoid
-# modules, so this script and that probe look in the same place.
-LATTE_QT_QML_DIR="${LATTE_QT_QML_DIR:-/usr/lib64/qt6/qml}"
 
 if [ ! -d "$STAGE/usr/share/plasma" ]; then
     echo "no staged install at $STAGE (expected the shellpackage fixture to provide it)"; exit 2
 fi
+# ctest passes the runner and Qt's QML dir from CMake (the QT_INSTALL_QML it probed for the
+# plasmoid modules, so this script and that probe look in the same place).
+resolve_qt_paths || exit 2
+QMLREL="$(stage_qml_rel "$STAGE")" || exit 2
 
 PKG="$STAGE/usr/share/plasma"
 # Indicators live outside the plasma package tree (share/waldrichdock/indicators) and
@@ -55,7 +58,7 @@ IND="$STAGE/usr/share/waldrichdock/indicators"
 # else compiles them: a broken one only errors inside whatever imports it, and
 # for a module this is also third-party import surface, so it can break an
 # indicator nobody here ships.
-MOD="$STAGE/usr/lib64/qt6/qml/lu/waldrich/dock"
+MOD="$STAGE/$QMLREL/lu/waldrich/dock"
 mapfile -t ALL < <(find \
     "$PKG/shells/lu.waldrich.dock.shell" \
     "$PKG/plasmoids/lu.waldrich.dock.containment" \
@@ -114,5 +117,5 @@ echo "compiling ${#FILES[@]} QML files (offscreen)..."
 # (e.g. a new component) is invisible to the gate.
 QT_QPA_PLATFORM=offscreen "$QMLTESTRUNNER" \
     -import "$LATTE_QT_QML_DIR" \
-    -import "$STAGE/usr/lib64/qt6/qml" \
+    -import "$STAGE/$QMLREL" \
     -input "$GEN"

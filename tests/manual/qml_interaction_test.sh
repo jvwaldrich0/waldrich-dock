@@ -16,22 +16,23 @@
 set -u
 
 REPO="$(cd "$(dirname "$0")/../.." && pwd)"
+. "$REPO/tests/lib/qml_dirs.sh"
 # Cases that instantiate real indicator QML pull in lu.waldrich.dock.core and
 # lu.waldrich.dock.components, and those resolve only from an installed module tree -- without
 # one the tests fail on "module is not installed" anywhere the dock is not already installed
 # system wide, which is every clean checkout and every CI runner. The shellpackage ctest
 # fixture stages that tree once for every gate that needs it.
 STAGE="${STAGE:?set STAGE to a staged install; ctest passes it from the shellpackage fixture}"
-QMLTESTRUNNER="${QMLTESTRUNNER:-/usr/lib64/qt6/bin/qmltestrunner}"
-# Where Qt's own QML modules live. ctest passes the QT_INSTALL_QML it probed for the plasmoid
-# modules, so this script and that probe look in the same place.
-LATTE_QT_QML_DIR="${LATTE_QT_QML_DIR:-/usr/lib64/qt6/qml}"
 
 export QT_QPA_PLATFORM=offscreen
 
 if [ ! -d "$STAGE/usr/share/plasma" ]; then
     echo "no staged install at $STAGE (expected the shellpackage fixture to provide it)"; exit 2
 fi
+# ctest passes the runner and Qt's QML dir from CMake (the QT_INSTALL_QML it probed for the
+# plasmoid modules, so this script and that probe look in the same place).
+resolve_qt_paths || exit 2
+QMLREL="$(stage_qml_rel "$STAGE")" || exit 2
 
 # Run each top-level leaf/interaction test as its own qmltestrunner process.
 # A single -input on the tests/qml directory would recurse into pkg/ (coverage)
@@ -47,7 +48,7 @@ for t in "$REPO"/tests/qml/tst_*.qml; do
     echo "== ${t##*/} =="
     "$QMLTESTRUNNER" -input "$t" \
         -import "$LATTE_QT_QML_DIR" \
-        -import "$STAGE/usr/lib64/qt6/qml" \
+        -import "$STAGE/$QMLREL" \
         -import "$REPO/tests/qml" || status=1
 done
 exit "$status"
