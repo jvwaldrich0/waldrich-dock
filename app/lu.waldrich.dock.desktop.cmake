@@ -117,6 +117,7 @@ Exec=@CMAKE_INSTALL_PREFIX@/bin/waldrichdock
 InitialPreference=1
 StartupNotify=false
 Terminal=false
+NoDisplay=@NO_DISPLAY@
 Type=Application
 StartupWMClass=waldrichdock
 X-DBUS-ServiceName=lu.waldrich.waldrichdock

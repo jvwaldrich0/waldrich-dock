@@ -126,11 +126,21 @@ if(LATTE_COVERAGE)
     target_link_options(waldrichdock PRIVATE ${LATTE_COV_LINK_FLAGS})
 endif()
 
+# Waldrich shows one entry for the island and the dock.
+option(MENU_ENTRY "Show the dock in the app menu" ON)
+if(MENU_ENTRY)
+    set(NO_DISPLAY false)
+else()
+    set(NO_DISPLAY true)
+endif()
 configure_file(lu.waldrich.dock.desktop.cmake lu.waldrich.dock.desktop)
 configure_file(lu.waldrich.dock.appdata.xml.cmake lu.waldrich.dock.appdata.xml)
 
 install(TARGETS waldrichdock ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/lu.waldrich.dock.desktop DESTINATION ${KDE_INSTALL_APPDIR})
+# In share, not lib: systemd looks there under any prefix, ~/.local included.
+configure_file(waldrich-dock.service.cmake waldrich-dock.service @ONLY)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/waldrich-dock.service DESTINATION ${KDE_INSTALL_DATADIR}/systemd/user)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/lu.waldrich.dock.appdata.xml DESTINATION ${KDE_INSTALL_METAINFODIR})
 install(FILES dbus/lu.waldrich.Dock.xml DESTINATION ${KDE_INSTALL_DBUSINTERFACEDIR})
 install(FILES waldrichdock.notifyrc DESTINATION ${KDE_INSTALL_KNOTIFYRCDIR})

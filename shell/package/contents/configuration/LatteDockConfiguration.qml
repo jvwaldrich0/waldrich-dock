@@ -286,6 +286,20 @@ Loader {
                     }
                 }
 
+                LatteComponents.Button {
+                    id: islandButton
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 8
+                    Layout.rightMargin: 8
+                    visible: viewConfig.hasIsland()
+                    isGhost: true
+                    icon.name: "configure"
+                    text: i18n("Island")
+                    QQC2.ToolTip.text: i18n("Open the settings of the island")
+                    QQC2.ToolTip.visible: hovered
+                    onClicked: viewConfig.openIslandSettings()
+                }
+
                 RowLayout {
                     id: advancedSettings
                     Layout.fillWidth: true

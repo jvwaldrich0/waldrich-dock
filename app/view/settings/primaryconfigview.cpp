@@ -15,6 +15,7 @@
 #include "../effects.h"
 #include "../panelshadows_p.h"
 #include "../view.h"
+#include "../../islandlink.h"
 #include "../../lattecorona.h"
 #include "../../layouts/manager.h"
 #include "../../layout/genericlayout.h"
@@ -160,6 +161,16 @@ void PrimaryConfigView::showConfigWindow()
     showAfter(PRIMARYWINDOWINTERVAL);
     showCanvasWindow();
     showSecondaryWindow();
+}
+
+bool PrimaryConfigView::hasIsland() const
+{
+    return IslandLink::isInstalled();
+}
+
+void PrimaryConfigView::openIslandSettings()
+{
+    IslandLink::openSettings();
 }
 
 void PrimaryConfigView::hideConfigWindow()

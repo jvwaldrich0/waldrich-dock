@@ -100,7 +100,7 @@ sudo cmake --install build
 
 Then open **Dock** from the app menu. To start it at login, right-click the dock, choose **Configure Dock…** and turn on **Enable autostart during startup** under Preferences.
 
-**Update:** run `git pull && cmake --build build && sudo cmake --install build`, then restart the dock.
+**Update:** run `git pull && cmake --build build && sudo cmake --install build`, then restart the dock: `systemctl --user daemon-reload && systemctl --user restart waldrich-dock` when it starts at login, which goes through a service in a systemd session.
 
 **Remove:** turn off the autostart, quit the dock from its menu and run `sudo xargs rm < build/install_manifest.txt`.
 

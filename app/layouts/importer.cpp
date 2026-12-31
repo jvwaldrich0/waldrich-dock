@@ -24,8 +24,11 @@
 
 // Qt
 #include <QFile>
+#include <QFileInfo>
 #include <QLatin1String>
+#include <QProcess>
 #include <QRegularExpression>
+#include <QStandardPaths>
 
 // KDE
 #include <KTar>
@@ -547,10 +550,36 @@ bool Importer::importHelper(QString fileName)
             && QFile::copy(archiveTempDir.path() + QStringLiteral("/lattedock-appletsrc"), appletsFile);
 }
 
+namespace {
+const QString DOCKUNIT = QStringLiteral("waldrich-dock.service");
+
+bool systemctl(const QStringList &args)
+{
+    QProcess process;
+    process.setStandardOutputFile(QProcess::nullDevice());
+    process.setStandardErrorFile(QProcess::nullDevice());
+    process.start(QStringLiteral("systemctl"), QStringList{QStringLiteral("--user")} + args);
+    return process.waitForFinished(5000) && process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0;
+}
+
+//! the service brings the dock back after a crash; it needs a session systemd knows of, as Plasma's is
+bool hasService()
+{
+    return !QStandardPaths::locate(QStandardPaths::GenericDataLocation, QStringLiteral("systemd/user/") + DOCKUNIT).isEmpty()
+            && systemctl({QStringLiteral("is-active"), QStringLiteral("graphical-session.target")});
+}
+
+bool isServiceEnabled()
+{
+    const QFileInfo link(Latte::configPath() + QStringLiteral("/systemd/user/graphical-session.target.wants/") + DOCKUNIT);
+    return link.isSymLink() || link.exists();
+}
+}
+
 bool Importer::isAutostartEnabled()
 {
     QFile autostartFile(Latte::configPath() + QStringLiteral("/autostart/lu.waldrich.dock.desktop"));
-    return autostartFile.exists();
+    return autostartFile.exists() || isServiceEnabled();
 }
 
 void Importer::enableAutostart()
@@ -561,6 +590,11 @@ void Importer::enableAutostart()
 
     if (autostartFile.exists()) {
         //! if autostart file already exists, do nothing
+        return;
+    }
+
+    //! one of the two, never both
+    if (hasService() && systemctl({QStringLiteral("enable"), DOCKUNIT})) {
         return;
     }
 
@@ -582,6 +616,10 @@ void Importer::disableAutostart()
 
     if (autostartFile.exists()) {
         autostartFile.remove();
+    }
+
+    if (isServiceEnabled()) {
+        systemctl({QStringLiteral("disable"), DOCKUNIT});
     }
 }
 
