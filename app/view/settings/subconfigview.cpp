@@ -67,7 +67,7 @@ SubConfigView::SubConfigView(Latte::View *view, const QString &title, const bool
             return;
         }
 
-        setScreen(m_latteView->screen());
+        Latte::WindowSystem::LayerShell::moveToScreen(this, m_latteView->screen());
 
         if (KWindowSystem::isPlatformX11()) {
             if (m_isNormalWindow) {

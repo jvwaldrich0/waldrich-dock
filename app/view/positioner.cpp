@@ -20,6 +20,7 @@
 #include "../layouts/manager.h"
 #include "../settings/universalsettings.h"
 #include "../wm/abstractwindowinterface.h"
+#include "../wm/waylandlayershell.h"
 
 // Qt
 #include <QDebug>
@@ -413,7 +414,7 @@ void Positioner::setScreenToFollow(QScreen *scr, bool updateScreenId)
     }
 
     qDebug() << "adapting to screen...";
-    m_view->setScreen(scr);
+    WindowSystem::LayerShell::moveToScreen(m_view, scr);
 
     updateContainmentScreen();
 
