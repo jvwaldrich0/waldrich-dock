@@ -12,7 +12,8 @@ import "./privates" as Ability
 
 Ability.AnimationsPrivate {
     //! Public Properties
-    active: Plasmoid.configuration.animationsEnabled && LatteCore.WindowSystem.compositingActive
+    //! KDE's "no animations" is the same as switching them off for this dock
+    active: Plasmoid.configuration.animationsEnabled && LatteCore.WindowSystem.compositingActive && LatteCore.Environment.durationFactor > 0
 
     duration.large: LatteCore.Environment.longDuration
     duration.proposed: speedFactor.current * 2.8 * duration.large

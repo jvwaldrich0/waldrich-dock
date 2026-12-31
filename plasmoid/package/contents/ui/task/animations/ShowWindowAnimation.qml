@@ -24,7 +24,7 @@ SequentialAnimation{
         property: "opacity"
         to: 0
         //it is not depend to durationTime when animations are active
-        duration: root.newWindowSlidingEnabled ? 750 : 0
+        duration: root.newWindowSlidingEnabled ? 750 * LatteCore.Environment.durationFactor : 0
         easing.type: Easing.InQuad
     }
     //end of ghost animation

@@ -9,6 +9,9 @@
 #include <QDebug>
 #include <QProcess>
 
+// KDE
+#include <KConfigGroup>
+
 // Plasma
 #include <Plasma/plasma_version.h>
 
@@ -21,7 +24,29 @@ const int Environment::SeparatorLength;
 
 Environment::Environment(QObject *parent)
     : QObject(parent)
+    , m_kdeglobals(KConfigWatcher::create(KSharedConfig::openConfig(QStringLiteral("kdeglobals"))))
 {
+    updateDurationFactor();
+    connect(m_kdeglobals.data(), &KConfigWatcher::configChanged, this, [this](const KConfigGroup &group) {
+        if (group.name() == QLatin1String("KDE")) {
+            updateDurationFactor();
+        }
+    });
+}
+
+void Environment::updateDurationFactor()
+{
+    const qreal factor = qBound(0.0, m_kdeglobals->config()->group(QStringLiteral("KDE")).readEntry("AnimationDurationFactor", 1.0), 10.0);
+
+    if (m_durationFactor != factor) {
+        m_durationFactor = factor;
+        Q_EMIT durationFactorChanged();
+    }
+}
+
+qreal Environment::durationFactor() const
+{
+    return m_durationFactor;
 }
 
 int Environment::separatorLength() const
@@ -31,12 +56,12 @@ int Environment::separatorLength() const
 
 uint Environment::shortDuration() const
 {
-    return SHORTDURATION;
+    return qRound(SHORTDURATION * m_durationFactor);
 }
 
 uint Environment::longDuration() const
 {
-    return LONGDURATION;
+    return qRound(LONGDURATION * m_durationFactor);
 }
 
 uint Environment::frameworksVersion() const

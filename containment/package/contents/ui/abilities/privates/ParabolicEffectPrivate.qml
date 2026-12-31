@@ -8,6 +8,7 @@ import QtQuick 2.7
 import org.kde.plasma.plasmoid 2.0
 import org.kde.plasma.core 2.0 as PlasmaCore
 
+import lu.waldrich.dock.core 0.2 as LatteCore
 import lu.waldrich.dock.abilities.host 0.1 as AbilityHost
 
 AbilityHost.ParabolicEffect {
@@ -28,7 +29,8 @@ AbilityHost.ParabolicEffect {
     readonly property real trackingRate: 30
     property real currentRate: arrivalRate
 
-    followRate: animations && animations.speedFactor.current > 0 ? currentRate / animations.speedFactor.current : 0
+    readonly property real pace: animations ? animations.speedFactor.current * LatteCore.Environment.durationFactor : 0
+    followRate: pace > 0 ? currentRate / pace : 0
 
     states: State {
         name: "tracking"

@@ -32,7 +32,7 @@ AbilityDefinition.Animations {
     requirements: local.requirements
 
     readonly property AbilityDefinition.Animations local: AbilityDefinition.Animations{
-        active: local.speedFactor.current !== 0
+        active: local.speedFactor.current !== 0 && LatteCore.Environment.durationFactor > 0
         hoverPixelSensitivity: 1
         speedFactor.normal: active ? speedFactor.current : 1.0
 

@@ -39,7 +39,7 @@ Loader {
             return b.mapToItem(root, 0, 0, b.width, b.height);
         }
 
-        property int animationSpeed: LatteCore.WindowSystem.compositingActive ? 500 : 0
+        property int animationSpeed: LatteCore.WindowSystem.compositingActive ? 500 * LatteCore.Environment.durationFactor : 0
         property int panelAlignment: plasmoid.configuration.alignment
 
         readonly property real appliedOpacity: imageTiler.opacity

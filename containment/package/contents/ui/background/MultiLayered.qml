@@ -650,7 +650,7 @@ BackgroundProperties{
             readonly property int lastEarSize: Math.max(0, Plasmoid.configuration.notchEarSize)
 
             Behavior on pill {
-                NumberAnimation { duration: 450 * animations.speedFactor.current; easing.type: Easing.InOutCubic }
+                NumberAnimation { duration: 450 * LatteCore.Environment.durationFactor * animations.speedFactor.current; easing.type: Easing.InOutCubic }
             }
             Behavior on fillColor {
                 ColorAnimation { duration: barLine.animationTime }

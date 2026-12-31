@@ -7,6 +7,8 @@ pragma Singleton
 
 import QtQuick
 
+import lu.waldrich.dock.core 0.2 as LatteCore
+
 //! The colors and measures of the Edit Dock window, the same ones Waldrich Island uses
 QtObject {
     readonly property color window: "#000000"
@@ -22,7 +24,7 @@ QtObject {
     readonly property int windowRadius: 22
     readonly property int cardRadius: 14
     readonly property int buttonRadius: 9
-    readonly property int duration: 140
+    readonly property int duration: 140 * LatteCore.Environment.durationFactor
 
     //! The backgrounds Waldrich Island offers
     readonly property var backgrounds: ["#000000", "#1c1c1e", "#0b1f33", "#1e1033", "#0f2a1d", "#2a1512", "#f2f2f7", "#fff4dc"]
