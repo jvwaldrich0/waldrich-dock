@@ -95,10 +95,10 @@ LayerShellQt::Window::Anchors anchorsBelowMargin(Plasma::Types::Location locatio
 //! commit of the surface on.
 bool setTopMargin(QWindow *window, int margin, Plasma::Types::Location location, Latte::Types::Alignment alignment);
 
-//! Drop all anchors (and the exclusive edge/margins) on a layer surface so the compositor centres
-//! it on its output. Used for the settings windows: anchoring them to the dock's edge welds them to
-//! whichever edge the dock had when they opened, so they get stuck there when the dock is moved.
-void setUnanchored(QWindow *window);
+//! Put @p window at @p position, whatever other surfaces reserve. Used for the settings windows: it is
+//! always counted from the top left corner, so that nothing ties them to the edge the dock had when
+//! they opened.
+void placeAt(QWindow *window, const QPoint &position, const QRect &screenGeometry);
 
 //! The anchors + margins that make a layer surface overlay the edit-mode canvas exactly.
 struct CanvasPlacement {

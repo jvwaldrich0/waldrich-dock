@@ -88,6 +88,11 @@ private Q_SLOTS:
     void canvasGeometry_leftEdge();
     void canvasGeometry_rightEdge();
 
+    // configWindowPosition
+    void configWindowPosition_clearOfCanvas_data();
+    void configWindowPosition_clearOfCanvas();
+    void configWindowPosition_sides();
+
     // slideEdge
     void slideEdge_topEdge();
     void slideEdge_rightEdge();
@@ -435,6 +440,54 @@ void PositionerGeometryTest::maximumNormalGeometry_multiMonitorOffset()
     QCOMPARE(result.y(), 0);
     QCOMPARE(result.width(), 50);
     QCOMPARE(result.height(), 1080);
+}
+
+// ---------------------------------------------------------------------------
+// configWindowPosition
+// ---------------------------------------------------------------------------
+
+void PositionerGeometryTest::configWindowPosition_clearOfCanvas_data()
+{
+    QTest::addColumn<int>("location");
+    QTest::addColumn<QRect>("available");
+    QTest::addColumn<QSize>("size");
+    QTest::addColumn<QPoint>("position");
+
+    // 1920x1080 at 150%, on the right of another screen; the dock takes 88px, its canvas 146px
+    QTest::newRow("bottom") << int(Plasma::Types::BottomEdge) << QRect(1920, 0, 1280, 632) << QSize(743, 567) << QPoint(2188, 7);
+    QTest::newRow("top") << int(Plasma::Types::TopEdge) << QRect(1920, 88, 1280, 632) << QSize(743, 567) << QPoint(2188, 146);
+    QTest::newRow("top, below the island") << int(Plasma::Types::TopEdge) << QRect(1920, 133, 1280, 587) << QSize(743, 522) << QPoint(2188, 191);
+    QTest::newRow("left") << int(Plasma::Types::LeftEdge) << QRect(2008, 0, 1192, 720) << QSize(743, 636) << QPoint(2066, 42);
+    QTest::newRow("right") << int(Plasma::Types::RightEdge) << QRect(1920, 0, 1192, 720) << QSize(743, 636) << QPoint(2311, 42);
+}
+
+void PositionerGeometryTest::configWindowPosition_clearOfCanvas()
+{
+    QFETCH(int, location);
+    QFETCH(QRect, available);
+    QFETCH(QSize, size);
+    QFETCH(QPoint, position);
+
+    const QRect screen(1920, 0, 1280, 720);
+    const auto edge = static_cast<Plasma::Types::Location>(location);
+    const bool vertical = edge == Plasma::Types::LeftEdge || edge == Plasma::Types::RightEdge;
+    // the canvas is where the dock is, what the dock itself takes is not left out for it
+    const QRect around = edge == Plasma::Types::TopEdge ? available.adjusted(0, -88, 0, 0) : screen;
+    const QRect canvas = canvasGeometry(edge, vertical ? Plasma::Types::Vertical : Plasma::Types::Horizontal, 146, screen, around);
+
+    const QRect window(configWindowPosition(edge, Latte::Types::Center, size, screen, available, canvas), size);
+    QCOMPARE(window.topLeft(), position);
+    QVERIFY(!window.intersects(canvas));
+    QVERIFY(screen.contains(window));
+}
+
+void PositionerGeometryTest::configWindowPosition_sides()
+{
+    const QRect screen(0, 0, 1280, 720);
+    const QRect available(0, 0, 1280, 632);
+    const QRect canvas(0, 574, 1280, 146);
+    QCOMPARE(configWindowPosition(Plasma::Types::BottomEdge, Latte::Types::Right, QSize(743, 567), screen, available, canvas), QPoint(537, 7));
+    QCOMPARE(configWindowPosition(Plasma::Types::BottomEdge, Latte::Types::Left, QSize(743, 567), screen, available, canvas), QPoint(0, 7));
 }
 
 // ---------------------------------------------------------------------------
