@@ -141,7 +141,9 @@ Corona::Corona(bool defaultLayoutOnStartup, QString layoutNameOnStartUp, QString
 
 Corona::~Corona()
 {
-    m_engine->deleteLater();
+    //! not deleteLater(), no event loop runs any more. Its KWayland objects have to go before the application
+    //! closes the Wayland connection: they would free their part of it on their own and Qt crashes there.
+    delete m_engine;
 
     qDebug() << "Latte Corona - deleted...";
 
