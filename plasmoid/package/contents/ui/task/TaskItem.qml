@@ -729,12 +729,17 @@ AbilityItem.BasicItem {
         }
     }
 
+    //! the user changed the volume from the dock, the badge shows it for a moment
+    signal volumeScrolled();
+
     function increaseVolume() {
         taskItem.audioStreams.forEach(function (item) { item.increaseVolume(); });
+        volumeScrolled();
     }
 
     function decreaseVolume() {
         taskItem.audioStreams.forEach(function (item) { item.decreaseVolume(); });
+        volumeScrolled();
     }
 
     function updateBadge() {

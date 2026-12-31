@@ -79,7 +79,13 @@ TestCase {
 
         click(picker, "style2");
         compare(plasmoid.configuration.backgroundStyle, 2);
-        verify(!findChild(picker, "earSlider").visible, "an island has no curves at the edge");
+        verify(!findChild(picker, "earSlider").visible, "a pill has no curves at the edge");
+
+        click(picker, "style3");
+        compare(plasmoid.configuration.backgroundStyle, 3);
+        compare(plasmoid.configuration.screenEdgeMargin, -1);
+        verify(!findChild(picker, "earSlider").visible, "straight corners have no curves");
+        verify(findChild(picker, "color#1c1c1e").visible);
 
         click(picker, "style0");
         compare(plasmoid.configuration.backgroundStyle, 0);

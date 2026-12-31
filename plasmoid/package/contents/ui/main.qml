@@ -123,6 +123,7 @@ PlasmoidItem {
     property bool showAudioBadge: Plasmoid.configuration.showAudioBadge
     property bool infoBadgeProminentColorEnabled: Plasmoid.configuration.infoBadgeProminentColorEnabled
     property bool audioBadgeActionsEnabled: Plasmoid.configuration.audioBadgeActionsEnabled
+    property bool volumeWheelEnabled: Plasmoid.configuration.volumeWheelEnabled
     property bool showOnlyCurrentScreen: Plasmoid.configuration.showOnlyCurrentScreen
     property bool showOnlyCurrentDesktop: Plasmoid.configuration.showOnlyCurrentDesktop
     property bool showOnlyCurrentActivity: Plasmoid.configuration.showOnlyCurrentActivity

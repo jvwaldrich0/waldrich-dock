@@ -218,7 +218,8 @@ MouseArea {
     }
 
     onWheel: (wheel) => {
-        var wheelActionsEnabled = (root.taskScrollAction !== LatteTasks.Types.ScrollNone || root.manualScrollTasksEnabled);
+        var changesVolume = root.volumeWheelEnabled && taskItem.playingAudio;
+        var wheelActionsEnabled = (changesVolume || root.taskScrollAction !== LatteTasks.Types.ScrollNone || root.manualScrollTasksEnabled);
 
         if (isSeparator
                 || wheelIsBlocked
@@ -233,10 +234,21 @@ MouseArea {
         var angleHorizontal = wheel.angleDelta.x / 8;
 
         wheelIsBlocked = true;
+        //! as fast as over the badge
+        scrollDelayer.interval = changesVolume ? 80 : 400;
         scrollDelayer.start();
 
         var verticalDirection = (Math.abs(angleVertical) > Math.abs(angleHorizontal));
         var mainAngle = verticalDirection ? angleVertical : angleHorizontal;
+
+        if (changesVolume) {
+            if (mainAngle > 2) {
+                taskItem.increaseVolume();
+            } else if (mainAngle < -2) {
+                taskItem.decreaseVolume();
+            }
+            return;
+        }
 
         var positiveDirection = (mainAngle > 12);
         var negativeDirection = (mainAngle < -12);

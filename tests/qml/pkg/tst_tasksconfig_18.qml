@@ -10,7 +10,7 @@
 //   - disableAllWindowsFunctionality, the page's one declared binding.
 //   - onIsCurrentPageChanged@29, driven through both branches (count<=1 no-op,
 //     count>1 requests the visual indicator).
-//   - the 20 checkbox onClicked@* handlers, each asserted to flip exactly one
+//   - the 21 checkbox onClicked@* handlers, each asserted to flip exactly one
 //     configuration bool.
 //   - the scrolling HeaderSwitch onPressed@447 toggle.
 //
@@ -84,7 +84,7 @@ TestCase {
     // Every bool the checkbox value/clicked bindings touch, in no special order.
     readonly property var boolKeys: [
         "hideAllTasks", "showInfoBadge", "showProgressBadge", "showAudioBadge",
-        "infoBadgeProminentColorEnabled", "audioBadgeActionsEnabled",
+        "infoBadgeProminentColorEnabled", "audioBadgeActionsEnabled", "volumeWheelEnabled",
         "isPreferredForDroppedLaunchers", "showWindowActions", "previewWindowAsPopup",
         "isPreferredForPositionShortcuts", "showOnlyCurrentScreen", "showOnlyCurrentDesktop",
         "showOnlyCurrentActivity", "showWindowsOnlyFromLaunchers", "groupTasksByDefault",
@@ -103,6 +103,7 @@ TestCase {
             + ' property bool showAudioBadge: true;\n'
             + ' property bool infoBadgeProminentColorEnabled: false;\n'
             + ' property bool audioBadgeActionsEnabled: false;\n'
+            + ' property bool volumeWheelEnabled: false;\n'
             + ' property bool isPreferredForDroppedLaunchers: false;\n'
             + ' property bool showWindowActions: true;\n'
             + ' property bool previewWindowAsPopup: false;\n'
@@ -254,14 +255,14 @@ TestCase {
 
     // Emit clicked() on every checkbox so each inline onClicked toggle handler
     // runs. The boxes have no ids, so collect them from the tree. Each handler
-    // flips exactly one tasks.configuration bool; assert that per box so all 20
+    // flips exactly one tasks.configuration bool; assert that per box so all 21
     // handlers are covered with an observable effect, not just one.
     function test_checkbox_onclicked_handlers() {
         cfg = makeConfig();
         const page = loadPage();
 
         const boxes = collect(page, isCheckBox, [], []);
-        compare(boxes.length, 20, "expected the 20 badge/interaction/filter/animation checkboxes");
+        compare(boxes.length, 21, "expected the 21 badge/interaction/filter/animation checkboxes");
 
         for (var i = 0; i < boxes.length; i++) {
             const before = snapshotBools();

@@ -33,7 +33,8 @@ ColumnLayout {
             model: [
                 { style: DockStyle.THEME, name: i18nc("background style", "Plasma theme"), tip: i18n("The panel background of the Plasma theme") },
                 { style: DockStyle.NOTCH, name: i18nc("background style", "Notch"), tip: i18n("Joined to the screen edge, like the notch of the island") },
-                { style: DockStyle.ISLAND, name: i18nc("background style", "Island"), tip: i18n("A floating pill, like the island") }
+                { style: DockStyle.FLOAT, name: i18nc("background style", "Float"), tip: i18n("A pill with a gap to the screen edge") },
+                { style: DockStyle.RECT, name: i18nc("background style", "Rect"), tip: i18n("On the screen edge, with straight corners") }
             ]
 
             QQC2.AbstractButton {
@@ -101,16 +102,16 @@ ColumnLayout {
                             width: parent.width * 0.62
                             height: 18
                             location: PlasmaCore.Types.BottomEdge
-                            pill: card.modelData.style === DockStyle.ISLAND ? 1 : 0
-                            radius: pill > 0 ? 9 : 7
-                            earSize: 5
+                            pill: card.modelData.style === DockStyle.FLOAT ? 1 : 0
+                            radius: pill > 0 ? 9 : card.modelData.style === DockStyle.RECT ? 1 : 7
+                            earSize: card.modelData.style === DockStyle.RECT ? 0 : 5
                             fillColor: picker.configuration.backgroundStyleColor
                         }
 
                         Row {
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.bottom: parent.bottom
-                            anchors.bottomMargin: card.modelData.style === DockStyle.ISLAND ? 10 : 4
+                            anchors.bottomMargin: card.modelData.style === DockStyle.FLOAT ? 10 : 4
                             spacing: 4
                             Repeater {
                                 model: ["#30d158", "#ff9f0a", "#0a84ff", "#ff375f"]

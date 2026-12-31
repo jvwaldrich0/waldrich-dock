@@ -172,7 +172,7 @@ Item {
         target: latteView && latteView.effects ? latteView.effects : null
         property: "backgroundAllCorners"
         when: latteView && latteView.effects
-        value: Plasmoid.configuration.backgroundAllCorners && !background.isNotch
+        value: Plasmoid.configuration.backgroundAllCorners && !background.isNotch && !background.isRect
                && (!root.screenEdgeMarginEnabled /*no-floating*/
                    || (root.screenEdgeMarginEnabled /*floating with justify alignment and 100% maxlength*/
                        && Plasmoid.configuration.maxLength===100

@@ -98,6 +98,15 @@ PlasmaComponents.Page {
                     bindTarget: tasksApplet.configuration
                     bindProperty: "audioBadgeActionsEnabled"
                 }
+
+                LatteComponents.CheckBox {
+                    Layout.maximumWidth: dialog.optionsWidth
+                    text: i18n("Change volume when scrolling an app that plays sound")
+                    enabled: tasksApplet.configuration.showAudioBadge
+                    tooltip: i18n("The mouse wheel changes the volume anywhere on the icon. Without sound it does what is set under Actions")
+                    bindTarget: tasksApplet.configuration
+                    bindProperty: "volumeWheelEnabled"
+                }
             }
         }
         //! END: Badges

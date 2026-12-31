@@ -284,11 +284,11 @@ ContainmentItem {
         }
     }
 
-    //! 0: Plasma theme, 1: Notch, 2: Island
+    //! 0: Plasma theme, 1: Notch, 2: Float, 3: Rect
     readonly property int backgroundStyle: LatteCore.WindowSystem.compositingActive ? Plasmoid.configuration.backgroundStyle : 0
 
-    //! a Notch is part of the screen edge, it can not float
-    property bool screenEdgeMarginEnabled: Plasmoid.configuration.screenEdgeMargin >= 0 && backgroundStyle !== 1
+    //! Notch and Rect are part of the screen edge, they can not float
+    property bool screenEdgeMarginEnabled: Plasmoid.configuration.screenEdgeMargin >= 0 && (backgroundStyle === 0 || backgroundStyle === 2)
 
     property int widthMargins: root.isVertical ? metrics.totals.thicknessEdges : metrics.totals.lengthEdges
     property int heightMargins: root.isHorizontal ? metrics.totals.thicknessEdges : metrics.totals.lengthEdges

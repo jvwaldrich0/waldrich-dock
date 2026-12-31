@@ -114,19 +114,19 @@
     </entry>
     <entry name="backgroundStyle" type="Int">
       <default>0</default>
-      <label>0: Plasma theme, 1: Notch, 2: Island. The last two match Waldrich Island</label>
+      <label>0: Plasma theme, 1: Notch, 2: Float, 3: Rect. The last three match Waldrich Island</label>
     </entry>
     <entry name="backgroundStyleColor" type="String">
       <default>#000000</default>
-      <label>color of the Notch and Island backgrounds</label>
+      <label>color of the Notch, Float and Rect backgrounds</label>
     </entry>
     <entry name="backgroundZoomStretch" type="Int">
       <default>100</default>
-      <label>how much of the zoom of the items the Notch and Island backgrounds follow, in percentage</label>
+      <label>how much of the zoom of the items the Notch, Float and Rect backgrounds follow, in percentage</label>
     </entry>
     <entry name="themeBackgroundOptions" type="String">
       <default></default>
-      <label>options of the Plasma theme background, kept while the Notch or the Island is used</label>
+      <label>options of the Plasma theme background, kept while another style is used</label>
     </entry>
     <entry name="notchEarSize" type="Int">
       <default>14</default>

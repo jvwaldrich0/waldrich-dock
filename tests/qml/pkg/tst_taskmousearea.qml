@@ -73,6 +73,24 @@ TestCase {
     property bool isDragged: false
     property bool disableRestoreZoom: false
 
+    // onWheel inputs.
+    property int taskScrollAction: 0
+    property bool manualScrollTasksEnabled: false
+    property bool volumeWheelEnabled: false
+    property bool isMinimized: false
+    property bool wheelIsBlocked: false
+    Timer {
+        id: scrollDelayer
+        onTriggered: root.wheelIsBlocked = false
+    }
+    function modelIndex() { return 0; }
+    QtObject {
+        id: tasksModel
+        property int activated: 0
+        function requestActivate(index) { activated++; }
+        function requestToggleMinimized(index) {}
+    }
+
     // model.WinIdList feeds root.windowsHovered from three handlers.
     property var model: ({ WinIdList: [11, 22], IsLauncher: false })
 
@@ -99,6 +117,10 @@ TestCase {
         property bool containsMouse: false
         property bool showPreviewsIsBlockedFromReleaseEvent: false
         property bool isAbleToShowPreview: true
+        property bool playingAudio: false
+        property int volumeSteps: 0
+        function increaseVolume() { volumeSteps++; }
+        function decreaseVolume() { volumeSteps--; }
         property var lastPressed: null
         property var lastReleased: null
         property int showPreviewWindowCalls: 0
@@ -249,6 +271,47 @@ TestCase {
         compare(obj.pressed, false);
         compare(root.activateTaskCalls, 1);
         compare(backend.cancelHighlightCalls, 1);
+    }
+
+    // The wheel changes the volume of an app that plays sound, when that is on; everything else
+    // keeps doing what is set for the wheel.
+    function test_wheelChangesTheVolume() {
+        const obj = make();
+        const cases = [
+            {tag: "off", on: false, playing: true, action: 1, volume: 0, windows: 1},
+            {tag: "playing", on: true, playing: true, action: 1, volume: 1, windows: 0},
+            {tag: "playing, no wheel action", on: true, playing: true, action: 0, volume: 1, windows: 0},
+            {tag: "silent", on: true, playing: false, action: 1, volume: 0, windows: 1},
+            {tag: "silent, no wheel action", on: true, playing: false, action: 0, volume: 0, windows: 0}
+        ];
+        for (const c of cases) {
+            root.volumeWheelEnabled = c.on;
+            root.taskScrollAction = c.action;
+            taskItem.playingAudio = c.playing;
+            taskItem.volumeSteps = 0;
+            tasksModel.activated = 0;
+            scrollDelayer.stop();
+            root.wheelIsBlocked = false;
+
+            mouseWheel(obj, 40, 40, 0, 120);
+            compare(taskItem.volumeSteps, c.volume, c.tag);
+            compare(tasksModel.activated, c.windows, c.tag);
+        }
+
+        // down again, once the wheel is free, which is sooner than for windows
+        root.volumeWheelEnabled = true;
+        taskItem.playingAudio = true;
+        taskItem.volumeSteps = 0;
+        scrollDelayer.stop();
+        root.wheelIsBlocked = false;
+        mouseWheel(obj, 40, 40, 0, -120);
+        mouseWheel(obj, 40, 40, 0, -120);
+        compare(taskItem.volumeSteps, -1, "a touchpad sends more than that at once");
+        tryCompare(root, "wheelIsBlocked", false, 300);
+
+        root.volumeWheelEnabled = false;
+        root.taskScrollAction = 0;
+        taskItem.playingAudio = false;
     }
 
     // onEntered launcher branch: an open preview dialog is hidden with the "1"
