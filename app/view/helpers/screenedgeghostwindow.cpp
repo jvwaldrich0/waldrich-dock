@@ -72,7 +72,7 @@ void ScreenEdgeGhostWindow::updateGeometry()
         return;
     }
 
-    QRect newGeometry = m_latteView->absoluteGeometry();
+    QRect newGeometry = m_latteView->logicalGeometry();
 
     m_thickness = 6;
 
@@ -81,22 +81,22 @@ void ScreenEdgeGhostWindow::updateGeometry()
 
     if (m_latteView->formFactor() == Plasma::Types::Horizontal) {
         //! set minimum length to be 25% of screen width
-        length = qMax(m_latteView->screenGeometry().width()/4,qMin(m_latteView->absoluteGeometry().width(), m_latteView->screenGeometry().width() - 1));
-        lengthDifference = qMax(0,length - m_latteView->absoluteGeometry().width()) / 2;
+        length = qMax(m_latteView->screenGeometry().width()/4,qMin(m_latteView->logicalGeometry().width(), m_latteView->screenGeometry().width() - 1));
+        lengthDifference = qMax(0,length - m_latteView->logicalGeometry().width()) / 2;
     } else {
         //! set minimum length to be 25% of screen height
-        length = qMax(m_latteView->screenGeometry().height()/4,qMin(m_latteView->absoluteGeometry().height(), m_latteView->screenGeometry().height() - 1));
-        lengthDifference = qMax(0,length - m_latteView->absoluteGeometry().height()) / 2;
+        length = qMax(m_latteView->screenGeometry().height()/4,qMin(m_latteView->logicalGeometry().height(), m_latteView->screenGeometry().height() - 1));
+        lengthDifference = qMax(0,length - m_latteView->logicalGeometry().height()) / 2;
     }
 
     if (m_latteView->formFactor() == Plasma::Types::Horizontal) {
-        int leftF = qMax(m_latteView->screenGeometry().left(), m_latteView->absoluteGeometry().left() - lengthDifference);
-        int rightF = qMax(m_latteView->screenGeometry().left(), qMin(m_latteView->screenGeometry().right(), m_latteView->absoluteGeometry().right() + lengthDifference));
+        int leftF = qMax(m_latteView->screenGeometry().left(), m_latteView->logicalGeometry().left() - lengthDifference);
+        int rightF = qMax(m_latteView->screenGeometry().left(), qMin(m_latteView->screenGeometry().right(), m_latteView->logicalGeometry().right() + lengthDifference));
         newGeometry.setLeft(leftF);
         newGeometry.setRight(rightF);
     } else {
-        int topF = qMax(m_latteView->screenGeometry().top(), m_latteView->absoluteGeometry().top() - lengthDifference);
-        int bottomF = qMax(m_latteView->screenGeometry().top(), qMin(m_latteView->screenGeometry().bottom(), m_latteView->absoluteGeometry().bottom() + lengthDifference));
+        int topF = qMax(m_latteView->screenGeometry().top(), m_latteView->logicalGeometry().top() - lengthDifference);
+        int bottomF = qMax(m_latteView->screenGeometry().top(), qMin(m_latteView->screenGeometry().bottom(), m_latteView->logicalGeometry().bottom() + lengthDifference));
         newGeometry.setTop(topF);
         newGeometry.setBottom(bottomF);
     }
