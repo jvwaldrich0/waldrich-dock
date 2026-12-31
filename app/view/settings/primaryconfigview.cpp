@@ -14,6 +14,7 @@
 #include "secondaryconfigview.h"
 #include "../effects.h"
 #include "../panelshadows_p.h"
+#include "../positionergeometry.h"
 #include "../view.h"
 #include "../../islandlink.h"
 #include "../../lattecorona.h"
@@ -67,6 +68,9 @@ PrimaryConfigView::PrimaryConfigView(Latte::View *view)
 
     if (m_corona) {
         connections << connect(m_corona, &Latte::Corona::availableScreenRectChangedFrom, this, &PrimaryConfigView::updateAvailableScreenGeometry);
+        connections << connect(m_corona->islandLink(), &IslandLink::reservedChanged, this, [this]() {
+            updateAvailableScreenGeometry();
+        });
 
         connections << connect(m_corona->layoutsManager(), &Latte::Layouts::Manager::currentLayoutIsSwitching, this, [this]() {
             if (isVisible()) {
@@ -330,6 +334,11 @@ void PrimaryConfigView::instantUpdateAvailableScreenGeometry()
     QString activityid = m_latteView->layout()->lastUsedActivity();
 
     m_availableScreenGeometry = m_corona->availableScreenRectWithCriteria(currentScrId, activityid, ignoreModes, {}, false, true);
+
+    //! below Waldrich Island, which is only counted in where a dock is under it
+    const int islandBottom = m_latteView->screenGeometry().y() + m_corona->islandLink()->taken(m_latteView->positioner()->currentScreenName());
+    m_availableScreenGeometry.setTop(qMax(m_availableScreenGeometry.top(), islandBottom));
+
     Q_EMIT availableScreenGeometryChanged();
 }
 
@@ -366,50 +375,8 @@ void PrimaryConfigView::syncGeometry()
     const auto availGeometry = m_availableScreenGeometry;
     const auto canvasGeometry = m_latteView->positioner()->canvasGeometry();
 
-    int canvasThickness = m_latteView->formFactor() == Plasma::Types::Vertical ? canvasGeometry.width() : canvasGeometry.height();
-
-    QPoint position{0, 0};
-
-    int xPos{0};
-    int yPos{0};
-
-    switch (m_latteView->formFactor()) {
-    case Plasma::Types::Horizontal: {
-        if (inAdvancedMode()) {
-            if (qApp->isLeftToRight()) {
-                xPos = availGeometry.x() + availGeometry.width() - size.width();
-            } else {
-                xPos = availGeometry.x();
-            }
-        } else {
-            xPos = scrGeometry.center().x() - size.width() / 2;
-        }
-
-        if (location == Plasma::Types::TopEdge) {
-            yPos = canvasGeometry.y() + canvasThickness;
-        } else if (location == Plasma::Types::BottomEdge) {
-            yPos = scrGeometry.y() + scrGeometry.height() - canvasThickness - size.height();
-        }
-    }
-        break;
-
-    case Plasma::Types::Vertical: {
-        if (location == Plasma::Types::LeftEdge) {
-            xPos = scrGeometry.x() + canvasThickness;
-            yPos =  availGeometry.y() + (availGeometry.height() - size.height())/2;
-        } else if (location == Plasma::Types::RightEdge) {
-            xPos = scrGeometry.x() + scrGeometry.width() - canvasThickness - size.width();
-            yPos =  availGeometry.y() + (availGeometry.height() - size.height())/2;
-        }
-    }
-        break;
-
-    default:
-        qWarning() << "no sync geometry, wrong formFactor";
-        break;
-    }
-
-    position = {xPos, yPos};
+    const auto side = !inAdvancedMode() ? Latte::Types::Center : qApp->isLeftToRight() ? Latte::Types::Right : Latte::Types::Left;
+    const QPoint position = PositionerGeometry::configWindowPosition(location, side, size, scrGeometry, availGeometry, canvasGeometry);
 
     updateEnabledBorders();
 
@@ -424,11 +391,8 @@ void PrimaryConfigView::syncGeometry()
     m_geometryWhenVisible = geometry;
 
     if (KWindowSystem::isPlatformWayland()) {
-        //! layer-shell ignores setPosition(). Anchoring the settings window to the dock's edge
-        //! welds it there: it then stays stuck on whatever edge the dock had when it opened, even
-        //! after the dock is moved. Drop the anchors so the compositor centres it on the screen
-        //! instead — clear of the dock wherever the dock sits.
-        Latte::WindowSystem::LayerShell::setUnanchored(this);
+        //! layer-shell ignores setPosition()
+        Latte::WindowSystem::LayerShell::placeAt(this, position, scrGeometry);
     } else {
         setPosition(position);
     }

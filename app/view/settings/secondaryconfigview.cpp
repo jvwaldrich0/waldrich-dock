@@ -114,7 +114,7 @@ void SecondaryConfigView::syncGeometry()
         }
 
         if (location == Plasma::Types::TopEdge) {
-            yPos = scrGeometry.y() + canvasThickness;
+            yPos = canvasGeometry.y() + canvasThickness;
         } else if (location == Plasma::Types::BottomEdge) {
             yPos = scrGeometry.y() + scrGeometry.height() - canvasThickness - size.height();
         }
@@ -150,9 +150,8 @@ void SecondaryConfigView::syncGeometry()
     m_geometryWhenVisible = geometry;
 
     if (KWindowSystem::isPlatformWayland()) {
-        //! layer-shell ignores setPosition(). Like the primary config view, drop the anchors so the
-        //! compositor centres it rather than welding it to the edge the dock had when it opened.
-        Latte::WindowSystem::LayerShell::setUnanchored(this);
+        //! layer-shell ignores setPosition()
+        Latte::WindowSystem::LayerShell::placeAt(this, position, scrGeometry);
     } else {
         setPosition(position);
     }

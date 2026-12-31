@@ -252,12 +252,14 @@ bool setTopMargin(QWindow *window, int margin, Plasma::Types::Location location,
     return true;
 }
 
-void setUnanchored(QWindow *window)
+void placeAt(QWindow *window, const QPoint &position, const QRect &screenGeometry)
 {
     if (LSW *ls = LSW::get(window)) {
+        const QPoint offset = position - screenGeometry.topLeft();
         ls->setExclusiveEdge(LSW::AnchorNone);
-        ls->setAnchors(LSW::Anchors());
-        ls->setMargins(QMargins());
+        ls->setAnchors(LSW::Anchors(LSW::AnchorTop) | LSW::AnchorLeft);
+        ls->setMargins(QMargins(offset.x(), offset.y(), 0, 0));
+        ls->setExclusiveZone(-1);
     }
 }
 

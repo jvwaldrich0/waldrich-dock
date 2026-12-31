@@ -257,6 +257,39 @@ inline QRect canvasGeometry(Plasma::Types::Location location,
     return canvas;
 }
 
+// Where a settings window goes: next to the canvas, never over it. Along a horizontal dock it is at the
+// given side, along a vertical one always in the middle of the available space.
+inline QPoint configWindowPosition(Plasma::Types::Location location,
+                                   Latte::Types::Alignment side,
+                                   const QSize &size,
+                                   const QRect &screenGeometry,
+                                   const QRect &availableScreenRect,
+                                   const QRect &canvas)
+{
+    int x{screenGeometry.center().x() - size.width() / 2};
+
+    if (side == Latte::Types::Left) {
+        x = availableScreenRect.x();
+    } else if (side == Latte::Types::Right) {
+        x = availableScreenRect.x() + availableScreenRect.width() - size.width();
+    }
+
+    const int y = availableScreenRect.y() + (availableScreenRect.height() - size.height()) / 2;
+
+    switch (location) {
+    case Plasma::Types::TopEdge:
+        return {x, canvas.y() + canvas.height()};
+    case Plasma::Types::BottomEdge:
+        return {x, canvas.y() - size.height()};
+    case Plasma::Types::LeftEdge:
+        return {canvas.x() + canvas.width(), y};
+    case Plasma::Types::RightEdge:
+        return {canvas.x() - size.width(), y};
+    default:
+        return {0, 0};
+    }
+}
+
 // From Positioner::slideLocation() — the switch body only, without the
 // Floating-resolution that belongs to the live caller. Returns SlideEdge::None
 // for any location not one of the four edges (including Floating).
