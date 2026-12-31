@@ -100,6 +100,10 @@ public Q_SLOTS:
     Q_INVOKABLE void openIslandSettings();
     Q_INVOKABLE void setSticker(bool blockFocusLost);    
     Q_INVOKABLE void updateEffects();
+    //! the shadow of the theme goes around the whole window, also where that is empty
+    Q_INVOKABLE void setThemeShadow(bool shown);
+    //! only right on X11
+    Q_INVOKABLE QPoint pointerPosition() const;
 
 Q_SIGNALS:
     void availableScreenGeometryChanged();

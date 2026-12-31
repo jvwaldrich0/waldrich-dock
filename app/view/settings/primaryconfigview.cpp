@@ -25,6 +25,7 @@
 #include "../../wm/waylandlayershell.h"
 
 // Qt
+#include <QCursor>
 #include <QQuickItem>
 #include <QQmlContext>
 #include <QQmlEngine>
@@ -356,6 +357,20 @@ void PrimaryConfigView::updateAvailableScreenGeometry(View *origin)
 QRect PrimaryConfigView::availableScreenGeometry() const
 {
     return m_availableScreenGeometry;
+}
+
+void PrimaryConfigView::setThemeShadow(bool shown)
+{
+    if (shown) {
+        m_corona->dialogShadows()->addWindow(this, m_enabledBorders);
+    } else {
+        m_corona->dialogShadows()->removeWindow(this);
+    }
+}
+
+QPoint PrimaryConfigView::pointerPosition() const
+{
+    return QCursor::pos();
 }
 
 QRect PrimaryConfigView::geometryWhenVisible() const

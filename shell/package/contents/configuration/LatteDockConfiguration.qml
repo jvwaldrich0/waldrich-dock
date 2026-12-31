@@ -26,8 +26,11 @@ Loader {
 
     sourceComponent: FocusScope {
         id: dialog
-        width: appliedWidth
-        height: appliedHeight
+        //! On Wayland it is as large as it can get while it is resized and only its content changes. The
+        //! pointer is told from the corner of the window, and could not be followed if that moved.
+        property bool resizing: false
+        width: resizing ? maxWidth : appliedWidth
+        height: resizing ? maxHeight : appliedHeight
 
         readonly property bool basicLevel: !advancedLevel
         readonly property bool advancedLevel: universalSettings.inAdvancedModeForEditSettings
@@ -85,10 +88,10 @@ Loader {
         onHeightChanged: viewConfig.syncGeometry();
 
         //! applied size in order to not be out of boundaries
-        //! width can be between 200px - maxWidth
-        //! height can be between 400px - maxHeight
-        property int appliedWidth: Math.min(maxWidth, Math.max(420, chosenWidth))
-        property int appliedHeight: universalSettings.inAdvancedModeForEditSettings ? maxHeight : Math.min(maxHeight, Math.max(400, chosenHeight))
+        readonly property int minWidth: 420
+        readonly property int minHeight: 400
+        property int appliedWidth: Math.min(maxWidth, Math.max(minWidth, chosenWidth))
+        property int appliedHeight: universalSettings.inAdvancedModeForEditSettings ? maxHeight : Math.min(maxHeight, Math.max(minHeight, chosenHeight))
 
         Layout.minimumWidth: width
         Layout.minimumHeight: height
@@ -137,7 +140,25 @@ Loader {
 
         LatteExtraControls.IslandFrame {
             id: windowFrame
-            anchors.fill: parent
+            width: dialog.appliedWidth
+            height: dialog.appliedHeight
+            //! where it is without the room for resizing: next to the dock, in the middle along it
+            x: {
+                if (dialog.panelIsVertical) {
+                    return plasmoid.location === PlasmaCore.Types.LeftEdge ? 0 : dialog.width - width;
+                } else if (dialog.advancedLevel) {
+                    return Qt.application.layoutDirection === Qt.RightToLeft ? 0 : dialog.width - width;
+                }
+
+                return Math.floor(dialog.width / 2) - Math.floor(width / 2);
+            }
+            y: {
+                if (dialog.panelIsVertical) {
+                    return Math.floor((dialog.height - height) / 2);
+                }
+
+                return plasmoid.location === PlasmaCore.Types.TopEdge ? 0 : dialog.height - height;
+            }
             Component.onCompleted: viewConfig.updateEffects()
 
             LatteExtraControls.DragCorner {
@@ -146,9 +167,9 @@ Loader {
         }
 
         PlasmaComponents.Label{
-            anchors.top: parent.top
+            anchors.top: windowFrame.top
             anchors.topMargin: windowFrame.gap + 2
-            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.horizontalCenter: windowFrame.horizontalCenter
             text: dialog.advancedLevel ?
                       i18nc("view settings width scale","Width %1%",userScaleWidth * 100) :
                       i18nc("view settings width scale","Width %1% / Height %2%", userScaleWidth * 100, userScaleHeight * 100)
@@ -158,7 +179,7 @@ Loader {
 
         RowLayout {
             id: content
-            anchors.fill: parent
+            anchors.fill: windowFrame
             anchors.margins: windowFrame.gap + dialog.panelMargin
             spacing: dialog.panelMargin
 

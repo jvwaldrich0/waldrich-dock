@@ -5,23 +5,31 @@
 
 import QtQuick 2.7
 import org.kde.plasma.core 2.0 as PlasmaCore
+import lu.waldrich.dock.core 0.2 as LatteCore
 import lu.waldrich.dock.components 1.0 as LatteComponents
 
-//! The corner of the window that resizes it, an arc that follows the rounded edge of the panel
+//! The corner of the window that resizes it, an arc that follows the rounded edge of the panel. It is away
+//! from the sides that stay in place.
 Item {
     id: _corner
     width: 30
     height: 30
-    anchors.top: parent.top
+    anchors.top: atBottom ? undefined : parent.top
+    anchors.bottom: atBottom ? parent.bottom : undefined
     anchors.left: atRight ? undefined : parent.left
     anchors.right: atRight ? parent.right : undefined
     clip: true
+    LayoutMirroring.enabled: false
 
+    readonly property bool isHorizontal: plasmoid.formFactor === PlasmaCore.Types.Horizontal
     readonly property bool atRight: plasmoid.location === PlasmaCore.Types.LeftEdge
+                                    || (isHorizontal && dialog.advancedLevel && Qt.application.layoutDirection === Qt.RightToLeft)
+    readonly property bool atBottom: plasmoid.location === PlasmaCore.Types.TopEdge
     readonly property alias isActive: resizeWindowMouseArea.isActive
 
     Rectangle {
         x: _corner.atRight ? _corner.width - width : 0
+        y: _corner.atBottom ? _corner.height - height : 0
         width: 80
         height: 80
         radius: LatteComponents.Look.windowRadius
@@ -38,90 +46,120 @@ Item {
         anchors.fill: parent
         hoverEnabled: true
 
-        cursorShape: plasmoid.location === PlasmaCore.Types.LeftEdge ? Qt.SizeBDiagCursor : Qt.SizeFDiagCursor
+        cursorShape: _corner.atRight !== _corner.atBottom ? Qt.SizeBDiagCursor : Qt.SizeFDiagCursor
 
         readonly property bool isActive: containsMouse || pressed
 
         property bool initialized: false
-        property int initGlobalX: 0
-        property int initGlobalY: 0
-        property int initWidth: 100
-        property int initHeight: 100
-        property real initScaleWidth: 1
-        property real initScaleHeight: 1
+        property point startPos
+        property size startSize
+        //! on Wayland, where the pointer was last, and how far the corner of the window went when it grew
+        property point lastPos
+        property point shift: Qt.point(0, 0)
 
-        property int curGlobalX: 0
-        property int curGlobalY: 0
+        //! The pointer is told from the old corner until the grown window is on the screen
+        Timer {
+            id: shiftTimer
+            interval: 100
+            onTriggered: resizeWindowMouseArea.shift = Qt.point(0, 0)
+        }
+
+        function clamped(size, min, max) {
+            return Math.min(max, Math.max(min, size));
+        }
+
+        function moved(from, to) {
+            return Math.abs(to.x - from.x) + Math.abs(to.y - from.y);
+        }
+
+        function pointerPos(mouse) {
+            if (!LatteCore.WindowSystem.isPlatformWayland) {
+                return viewConfig.pointerPosition();
+            }
+
+            var pos = mapToItem(dialog, mouse.x, mouse.y);
+
+            if (!dialog.resizing) {
+                return pos;
+            }
+
+            var oldPos = Qt.point(pos.x + shift.x, pos.y + shift.y);
+
+            if (moved(lastPos, oldPos) < moved(lastPos, pos)) {
+                pos = oldPos;
+            } else {
+                shift = Qt.point(0, 0);
+            }
+
+            lastPos = pos;
+            return pos;
+        }
+
+        function grow() {
+            viewConfig.setThemeShadow(false);
+            dialog.resizing = true;
+            viewConfig.syncGeometry();
+            shift = Qt.point(windowFrame.x, windowFrame.y);
+            startPos = Qt.point(startPos.x + shift.x, startPos.y + shift.y);
+            shiftTimer.restart();
+        }
+
+        function finish() {
+            if (initialized) {
+                initialized = false;
+
+                if (dialog.resizing) {
+                    dialog.resizing = false;
+                    viewConfig.syncGeometry();
+                    viewConfig.setThemeShadow(true);
+                }
+
+                universalSettings.setScreenScales(latteView.positioner.currentScreenName, dialog.userScaleWidth, dialog.userScaleHeight);
+            }
+        }
 
         onPressed: (mouse) => {
-            if (pressed) {
-                var pos = mapToItem(dialog, mouse.x, mouse.y);
-                initGlobalX = viewConfig.x + pos.x;
-                initGlobalY = viewConfig.y + pos.y;
-
-                initWidth = dialog.width;
-                initHeight = dialog.height;
-                initScaleWidth = dialog.userScaleWidth;
-                initScaleHeight = dialog.userScaleHeight;
-                initialized = true;
-            }
+            startPos = pointerPos(mouse);
+            startSize = Qt.size(dialog.appliedWidth, dialog.appliedHeight);
+            initialized = true;
         }
 
         onPositionChanged: (mouse) => {
-            if (pressed && initialized) {
-                var pos = mapToItem(dialog, mouse.x, mouse.y);
-                curGlobalX = viewConfig.x + pos.x;
-                curGlobalY = viewConfig.y + pos.y;
+            if (!pressed || !initialized) {
+                return;
+            }
 
-                var differX = 0;
+            var pos = pointerPos(mouse);
 
-                if (plasmoid.location !== PlasmaCore.Types.LeftEdge) {
-                    differX = initGlobalX - curGlobalX;
-                } else {
-                    differX = curGlobalX - initGlobalX;
-                }
+            if (LatteCore.WindowSystem.isPlatformWayland && !dialog.resizing) {
+                grow();
+                pos = Qt.point(pos.x + shift.x, pos.y + shift.y);
+                lastPos = pos;
+            }
 
-                //! In normal settings mode for horizontal View when dragging the corner the length must be increased two times
-                //! in order to be in the exact position when finished
-                var percentXMultiplier = (!dialog.advancedLevel && plasmoid.formFactor===PlasmaCore.Types.Horizontal ? 2 : 1);
+            var differX = (_corner.atRight ? 1 : -1) * (pos.x - startPos.x);
+            var differY = (_corner.atBottom ? 1 : -1) * (pos.y - startPos.y);
 
-                var percentX = percentXMultiplier * (differX / initWidth);
-                var newScaleWidth = Math.max(0.35, initScaleWidth + (percentX*initScaleWidth)).toFixed(3);
+            //! it grows to both sides where it is centred
+            var newWidth = startSize.width + (_corner.isHorizontal && !dialog.advancedLevel ? 2 : 1) * differX;
+            dialog.userScaleWidth = (clamped(newWidth, dialog.minWidth, dialog.maxWidth) / dialog.proposedWidth).toFixed(3);
 
-                var newScaleHeight = dialog.userScaleHeight;
+            //! the advanced mode always takes the whole height
+            if (!dialog.advancedLevel) {
+                var newHeight = startSize.height + (_corner.isHorizontal ? 1 : 2) * differY;
+                dialog.userScaleHeight = (clamped(newHeight, dialog.minHeight, dialog.maxHeight) / dialog.proposedHeight).toFixed(3);
+            }
 
-                if (!dialog.advancedLevel) {
-                    var differY = 0;
-
-                    if (plasmoid.location !== PlasmaCore.Types.LeftEdge) {
-                        if (plasmoid.location === PlasmaCore.Types.TopEdge) {
-                            differY = curGlobalY - initGlobalY;
-                        } else {
-                            differY = initGlobalY - curGlobalY;
-                        }
-                    } else {
-                        differY = initGlobalY - curGlobalY;
-                    }
-
-                    var percentYMultiplier = (!dialog.advancedLevel && plasmoid.formFactor===PlasmaCore.Types.Vertical ? 2 : 1);
-                    var percentY = percentYMultiplier * (differY / initHeight);
-                    newScaleHeight = Math.max(0.5, initScaleHeight + (percentY*initScaleHeight)).toFixed(3);
-                }
-
-                universalSettings.setScreenScales(latteView.positioner.currentScreenName, newScaleWidth, newScaleHeight);
-                dialog.userScaleWidth = newScaleWidth;
-                dialog.userScaleHeight = newScaleHeight;
+            if (!dialog.resizing) {
                 viewConfig.syncGeometry();
-            } else if (!pressed) {
-                initialized = false;
             }
         }
 
-        onReleased: {
-            initialized = false;
-        }
+        onReleased: finish()
+        onCanceled: finish()
 
         onDoubleClicked: {
+            initialized = false;
             dialog.userScaleWidth = 1;
             dialog.userScaleHeight = 1;
             universalSettings.setScreenScales(latteView.positioner.currentScreenName, 1, 1);
