@@ -11,6 +11,8 @@
 #include <QQmlEngine>
 #include <QJSEngine>
 
+// KDE
+#include <KConfigWatcher>
 
 namespace Latte{
 
@@ -20,8 +22,10 @@ class Environment final: public QObject
 
     Q_PROPERTY(int separatorLength READ separatorLength CONSTANT)
 
-    Q_PROPERTY(uint shortDuration READ shortDuration CONSTANT)
-    Q_PROPERTY(uint longDuration READ longDuration CONSTANT)
+    //! KDE's animation speed as it is now: 1 is the default, 0 is no animations
+    Q_PROPERTY(qreal durationFactor READ durationFactor NOTIFY durationFactorChanged)
+    Q_PROPERTY(uint shortDuration READ shortDuration NOTIFY durationFactorChanged)
+    Q_PROPERTY(uint longDuration READ longDuration NOTIFY durationFactorChanged)
 
     Q_PROPERTY(uint frameworksVersion READ frameworksVersion CONSTANT)
     Q_PROPERTY(uint plasmaDesktopVersion READ plasmaDesktopVersion CONSTANT)
@@ -33,6 +37,7 @@ public:
 
     int separatorLength() const;
 
+    qreal durationFactor() const;
     uint shortDuration() const;
     uint longDuration() const;
 
@@ -42,11 +47,18 @@ public:
 public Q_SLOTS:
     Q_INVOKABLE uint makeVersion(uint major, uint minor, uint release) const;
 
+Q_SIGNALS:
+    void durationFactorChanged();
+
 private:
     uint identifyPlasmaDesktopVersion();
 
 private:
+    void updateDurationFactor();
+
     int m_plasmaDesktopVersion{ -1};
+    qreal m_durationFactor{1.0};
+    KConfigWatcher::Ptr m_kdeglobals;
 
 };
 

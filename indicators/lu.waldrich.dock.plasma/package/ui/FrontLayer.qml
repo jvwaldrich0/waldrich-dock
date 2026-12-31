@@ -10,6 +10,8 @@ import org.kde.plasma.core 2.0 as PlasmaCore
 import org.kde.ksvg 1.0 as KSvg
 import org.kde.kirigami 2.20 as Kirigami
 
+import lu.waldrich.dock.core 0.2 as LatteCore
+
 Item {
     anchors.fill: parent
 
@@ -99,7 +101,7 @@ Item {
                 property: "width"
                 //! Don't animate above for length
                 to: maxLength * multiplier
-                duration: 700
+                duration: 700 * LatteCore.Environment.durationFactor
                 easing.type: Easing.Linear
 
                 readonly property int multiplier: indicator.scaleFactor * 2
@@ -109,7 +111,7 @@ Item {
                 target: clickedRectangle
                 property: "opacity"
                 to: 0
-                duration: 700
+                duration: 700 * LatteCore.Environment.durationFactor
                 easing.type: Easing.Linear
             }
         }

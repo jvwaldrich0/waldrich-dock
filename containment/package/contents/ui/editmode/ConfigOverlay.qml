@@ -267,7 +267,7 @@ MouseArea {
 
     Timer {
         id: hideTimer
-        interval: animations.duration.large * 2
+        interval: 480 //! time for the pointer to reach the tooltip, whatever the animation speed
         onTriggered: {
             root.latteDebug.debugLog("hideTimer FIRED tooltipMA.containsMouse=" + tooltipMouseArea.containsMouse + " configArea.containsMouse=" + configurationArea.containsMouse);
             if (!tooltipMouseArea.containsMouse) {

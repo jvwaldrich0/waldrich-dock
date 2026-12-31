@@ -13,6 +13,7 @@ add_library(lattecoreplugin SHARED ${lattecoreplugin_SRCS})
 target_link_libraries(lattecoreplugin
     Qt6::Quick
     Qt6::Qml
+    KF6::ConfigCore
     KF6::CoreAddons
     Plasma::Plasma
     KF6::Svg

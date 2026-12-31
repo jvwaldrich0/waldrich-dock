@@ -287,7 +287,7 @@ ecm_add_test(coretoolstest.cpp
     ${CMAKE_SOURCE_DIR}/declarativeimports/core/environment.cpp
     ${CMAKE_SOURCE_DIR}/declarativeimports/core/extras.cpp
     TEST_NAME coretoolstest
-    LINK_LIBRARIES Qt6::Test Qt6::Core Qt6::Gui Qt6::Qml Plasma::Plasma
+    LINK_LIBRARIES Qt6::Test Qt6::Core Qt6::DBus Qt6::Gui Qt6::Qml KF6::ConfigCore Plasma::Plasma
 )
 target_include_directories(coretoolstest PRIVATE
     ${CMAKE_SOURCE_DIR}/declarativeimports/core)

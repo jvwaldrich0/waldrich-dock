@@ -31,8 +31,11 @@ Item{
     property color currentColor: glowItem.showAttention ? animationColorAlpha : basicColorAlpha
 
     property color animationColor: "red" // it is used only internally for the animation
+    //! a pulse of no length stays at the normal color: show the attention color still instead
+    readonly property bool pulses: animation > 0
+    readonly property color shownAttentionColor: pulses ? animationColor : attentionColor
     readonly property color basicColorAlpha: Qt.rgba(basicColor.r, basicColor.g, basicColor.b, glowOpacity)
-    readonly property color animationColorAlpha: Qt.rgba(animationColor.r, animationColor.g, animationColor.b, glowOpacity)
+    readonly property color animationColorAlpha: Qt.rgba(shownAttentionColor.r, shownAttentionColor.g, shownAttentionColor.b, glowOpacity)
     readonly property color contrastColorAlpha: Qt.rgba(contrastColor.r, contrastColor.g, contrastColor.b, Math.min(glowOpacity+0.25,1))
     readonly property color contrastColorAlpha2: Qt.rgba(contrastColor.r, contrastColor.g, contrastColor.b, 0.3)
 
@@ -277,28 +280,33 @@ Item{
             sourceComponent:Rectangle {
                 id: smallCircleInAttention
 
-                color: glowItem.animationColor
+                color: glowItem.shownAttentionColor
                 radius: smallCircle.radius
 
-                SequentialAnimation{
-                    running: glowItem.showAttention
-                    loops: Animation.Infinite
-                    alwaysRunToEnd: true
+                Loader {
+                    active: glowItem.pulses
+                    sourceComponent: Item {
+                        SequentialAnimation{
+                            running: true
+                            loops: Animation.Infinite
+                            alwaysRunToEnd: true
 
-                    PropertyAnimation {
-                        target: glowItem
-                        property: "animationColor"
-                        to: glowItem.attentionColor
-                        duration: glowItem.animation
-                        easing.type: Easing.InOutQuad
-                    }
+                            PropertyAnimation {
+                                target: glowItem
+                                property: "animationColor"
+                                to: glowItem.attentionColor
+                                duration: glowItem.animation
+                                easing.type: Easing.InOutQuad
+                            }
 
-                    PropertyAnimation {
-                        target: glowItem
-                        property: "animationColor"
-                        to: glowItem.basicColor
-                        duration: glowItem.animation
-                        easing.type: Easing.InOutQuad
+                            PropertyAnimation {
+                                target: glowItem
+                                property: "animationColor"
+                                to: glowItem.basicColor
+                                duration: glowItem.animation
+                                easing.type: Easing.InOutQuad
+                            }
+                        }
                     }
                 }
             }

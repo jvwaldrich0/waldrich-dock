@@ -10,6 +10,11 @@
 #include "tools.h"
 #include "environment.h"
 #include "extras.h"
+#include "xdgsandbox.h"
+
+// KDE
+#include <KConfigGroup>
+#include <KSharedConfig>
 
 // Plasma
 #include <Plasma/Plasma>
@@ -17,9 +22,11 @@
 
 // Qt
 #include <QColor>
+#include <QDBusConnection>
 #include <QMetaObject>
 #include <QMetaProperty>
 #include <QRect>
+#include <QSignalSpy>
 #include <QString>
 #include <QtTest>
 
@@ -28,12 +35,14 @@ class CoreToolsTest : public QObject
     Q_OBJECT
 
 private Q_SLOTS:
+    void initTestCase();
     void colorBrightness_matchesWeightedAverage();
     void colorBrightness_blackAndWhite();
     void colorLumina_blackAndWhite();
     void colorLumina_monotonicWithGrey();
 
     void environment_constants();
+    void environment_durationsFollowTheAnimationSpeed();
     void environment_makeVersion();
     void environment_frameworksVersionMatchesPlasma();
     void environment_propertiesAreConstant_data();
@@ -42,7 +51,16 @@ private Q_SLOTS:
     void extras_qRectToStr();
     void extras_qEnumToStrLocation();
     void extras_almostEqual();
+
+private:
+    XdgSandbox m_sandbox;
 };
+
+//! Environment reads kdeglobals: never the developer's own
+void CoreToolsTest::initTestCase()
+{
+    QVERIFY(m_sandbox.arm());
+}
 
 void CoreToolsTest::colorBrightness_matchesWeightedAverage()
 {
@@ -101,6 +119,34 @@ void CoreToolsTest::environment_constants()
     QVERIFY(env.shortDuration() < env.longDuration());
 }
 
+void CoreToolsTest::environment_durationsFollowTheAnimationSpeed()
+{
+    const auto setFactor = [](const char *factor) {
+        KConfigGroup group(KSharedConfig::openConfig(QStringLiteral("kdeglobals")), QStringLiteral("KDE"));
+        group.writeEntry("AnimationDurationFactor", factor, KConfig::Notify);
+        group.sync();
+    };
+
+    setFactor("0.5");
+    Latte::Environment env;
+    QCOMPARE(env.shortDuration(), 20u);
+    QCOMPARE(env.longDuration(), 120u);
+
+    if (!QDBusConnection::sessionBus().isConnected()) {
+        QSKIP("KConfig announces changes on the session bus, and there is none");
+    }
+
+    QSignalSpy changed(&env, &Latte::Environment::durationFactorChanged);
+    setFactor("0");
+    QTRY_COMPARE(changed.count(), 1);
+    QCOMPARE(env.durationFactor(), 0.0);
+    QCOMPARE(env.shortDuration(), 0u);
+    QCOMPARE(env.longDuration(), 0u);
+
+    setFactor("1");
+    QTRY_COMPARE(env.longDuration(), 240u);
+}
+
 void CoreToolsTest::environment_makeVersion()
 {
     Latte::Environment env;
@@ -128,8 +174,6 @@ void CoreToolsTest::environment_propertiesAreConstant_data()
     QTest::addColumn<QString>("name");
 
     QTest::newRow("separatorLength") << "separatorLength";
-    QTest::newRow("shortDuration") << "shortDuration";
-    QTest::newRow("longDuration") << "longDuration";
     QTest::newRow("frameworksVersion") << "frameworksVersion";
     QTest::newRow("plasmaDesktopVersion") << "plasmaDesktopVersion";
 }

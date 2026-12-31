@@ -81,6 +81,22 @@ TestCase {
         verify(maxBlue > 0.9, "attention pulse never returned to basicColor (peak blue " + maxBlue + ")");
     }
 
+    // Without animations there is no time to pulse, and a pulse of no length stays at the normal
+    // color: the attention color is shown still, also when they go off half way.
+    function test_attentionWithoutAnimations() {
+        const glow = makeGlow({showAttention: true, showGlow: false, glowOpacity: 1,
+                               basicColor: "#0000ff", attentionColor: "#00ff00",
+                               animation: 60, width: 20, height: 20});
+        wait(100);
+        glow.animation = 0;
+        wait(200);
+        verify(Qt.colorEqual(glow.currentColor, "#00ff00"), "attention color is not shown: " + glow.currentColor);
+        var steps = 0;
+        glow.animationColorChanged.connect(function () { steps++; });
+        glow.animation = 60;
+        tryVerify(function () { return steps > 2; }, 1000, "the pulse did not come back");
+    }
+
     // animationColor is a plain property that outlives the Loader wrapping the
     // pulse, so the second attention episode starts from whatever mid-transition
     // color the first one was interrupted at. Its peak must still be attentionColor.

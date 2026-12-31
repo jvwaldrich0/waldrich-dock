@@ -25,7 +25,7 @@ Item{
                                           && !inSlidingOut
 
     property int animationSpeed: LatteCore.WindowSystem.compositingActive ?
-                                     (root.editMode ? 400 : animations.speedFactor.current * 1.62 * animations.duration.large) : 0
+                                     (root.editMode ? 400 * LatteCore.Environment.durationFactor : animations.speedFactor.current * 1.62 * animations.duration.large) : 0
 
     property bool inClientSideScreenEdgeSliding: root.behaveAsDockWithMask && hideThickScreenGap
     property bool inNormalState: ((animations.needBothAxis.count === 0) && (animations.needLength.count === 0))
@@ -501,7 +501,7 @@ Item{
         id: slidingAnimationAutoHiddenIn
 
         PauseAnimation{
-            duration: manager.inRelocationHiding && animations.active ? 500 : 0
+            duration: manager.inRelocationHiding && animations.active ? 500 * LatteCore.Environment.durationFactor : 0
         }
 
         PropertyAnimation {

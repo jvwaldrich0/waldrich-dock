@@ -6,6 +6,8 @@
 import QtQuick
 import QtQuick.Templates as T
 
+import lu.waldrich.dock.core 0.2 as LatteCore
+
 T.Switch {
     id: control
     implicitWidth: indicator.implicitWidth
@@ -33,7 +35,7 @@ T.Switch {
 
             Behavior on x {
                 enabled: !control.down
-                NumberAnimation { duration: 180; easing.type: Easing.OutCubic }
+                NumberAnimation { duration: 180 * LatteCore.Environment.durationFactor; easing.type: Easing.OutCubic }
             }
         }
     }

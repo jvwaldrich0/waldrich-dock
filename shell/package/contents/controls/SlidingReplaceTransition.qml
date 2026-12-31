@@ -4,6 +4,8 @@
 
 import QtQuick 2.7
 
+import lu.waldrich.dock.core 0.2 as LatteCore
+
 //! Page swap for the settings StackViews: the new page slides in from one edge while the
 //! old one leaves through the other, both fading.
 //!
@@ -17,7 +19,7 @@ Transition {
     property bool forward: true
     property real slideWidth: 0
 
-    readonly property int slideDuration: 260
+    readonly property int slideDuration: 260 * LatteCore.Environment.durationFactor
 
     ParallelAnimation {
         PropertyAnimation {
