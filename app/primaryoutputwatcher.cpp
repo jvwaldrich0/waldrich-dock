@@ -12,7 +12,7 @@
 #include <QGuiApplication>
 #include <QScreen>
 
-#include "qwayland-kde-primary-output-v1.h"
+#include "qwayland-kde-output-order-v1.h"
 #include <KWayland/Client/connection_thread.h>
 #include <KWayland/Client/registry.h>
 
@@ -23,23 +23,40 @@
 #include <xcb/xcb.h>
 #endif
 
-class WaylandPrimaryOutput : public QObject, public QtWayland::kde_primary_output_v1
+//! KWin sends the names of the outputs by priority, all of them after every change: the first one
+//! is the primary.
+class WaylandOutputOrder : public QObject, public QtWayland::kde_output_order_v1
 {
     Q_OBJECT
 public:
-    WaylandPrimaryOutput(struct ::wl_registry *registry, int id, int version, QObject *parent)
+    WaylandOutputOrder(struct ::wl_registry *registry, int id, int version, QObject *parent)
         : QObject(parent)
-        , QtWayland::kde_primary_output_v1(registry, id, version)
+        , QtWayland::kde_output_order_v1(registry, id, version)
     {
     }
 
-    void kde_primary_output_v1_primary_output(const QString &outputName) override
+    void kde_output_order_v1_output(const QString &outputName) override
     {
-        Q_EMIT primaryOutputChanged(outputName);
+        if (m_first.isEmpty()) {
+            m_first = outputName;
+        }
+    }
+
+    void kde_output_order_v1_done() override
+    {
+        //! with every output off there is nothing in the list
+        if (!m_first.isEmpty()) {
+            Q_EMIT primaryOutputChanged(m_first);
+        }
+
+        m_first.clear();
     }
 
 Q_SIGNALS:
     void primaryOutputChanged(const QString &outputName);
+
+private:
+    QString m_first;
 };
 
 PrimaryOutputWatcher::PrimaryOutputWatcher(QObject *parent)
@@ -125,9 +142,9 @@ void PrimaryOutputWatcher::setupRegistry()
     }
     m_registry = new KWayland::Client::Registry(this);
     connect(m_registry, &KWayland::Client::Registry::interfaceAnnounced, this, [this](const QByteArray &interface, quint32 name, quint32 version) {
-        if (interface == WaylandPrimaryOutput::interface()->name) {
-            auto m_outputManagement = new WaylandPrimaryOutput(m_registry->registry(), name, version, this);
-            connect(m_outputManagement, &WaylandPrimaryOutput::primaryOutputChanged, this, [this](const QString &outputName) {
+        if (interface == WaylandOutputOrder::interface()->name) {
+            auto outputOrder = new WaylandOutputOrder(m_registry->registry(), name, version, this);
+            connect(outputOrder, &WaylandOutputOrder::primaryOutputChanged, this, [this](const QString &outputName) {
                 m_primaryOutputWayland = outputName;
                 // Only set the outputName when there's a QScreen attached to it
                 if (screenForName(outputName)) {

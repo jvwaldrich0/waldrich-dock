@@ -26,10 +26,13 @@ constexpr int MAXSIDEPANELTHICKNESS = 512;
 //! the predicates below. It is approximate, not pixel perfect. Each component is rounded on
 //! its own rather than scaling the rect as a whole, because rounding right()/bottom() instead
 //! of width()/height() walks the far edge by a pixel on odd geometry at a fractional scale.
-inline QRect scaledForGlobalScale(const QRect &geometry, qreal factor)
+//!
+//! Qt leaves the place where a screen starts in device pixels and scales only what is inside it, so
+//! a global geometry needs the origin of its screen; one relative to a window has none.
+inline QRect scaledForGlobalScale(const QRect &geometry, qreal factor, const QPoint &screenOrigin = QPoint())
 {
-    return QRect(qRound(geometry.x() * factor),
-                 qRound(geometry.y() * factor),
+    return QRect(screenOrigin.x() + qRound((geometry.x() - screenOrigin.x()) * factor),
+                 screenOrigin.y() + qRound((geometry.y() - screenOrigin.y()) * factor),
                  qRound(geometry.width() * factor),
                  qRound(geometry.height() * factor));
 }

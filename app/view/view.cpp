@@ -739,8 +739,10 @@ void View::updateAbsoluteGeometry(bool bypassChecks)
         }
     }
 
+    m_logicalGeometry = absGeometry;
+
     if (KWindowSystem::isPlatformX11() && devicePixelRatio() != 1.0) {
-        absGeometry = WindowSystem::WindowGeometryPredicates::scaledForGlobalScale(absGeometry, devicePixelRatio());
+        absGeometry = WindowSystem::WindowGeometryPredicates::scaledForGlobalScale(absGeometry, devicePixelRatio(), screen()->geometry().topLeft());
     }
 
     if (m_absoluteGeometry == absGeometry && !bypassChecks) {
@@ -1123,6 +1125,11 @@ void View::setAlignment(int alignment)
 QRect View::absoluteGeometry() const
 {
     return m_absoluteGeometry;
+}
+
+QRect View::logicalGeometry() const
+{
+    return m_logicalGeometry;
 }
 
 QRect View::screenGeometry() const

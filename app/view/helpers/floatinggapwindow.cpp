@@ -74,22 +74,22 @@ void FloatingGapWindow::updateGeometry()
 
     m_thickness = m_latteView->screenEdgeMargin();
 
-    int length = m_latteView->formFactor() == Plasma::Types::Horizontal ? m_latteView->absoluteGeometry().width() : m_latteView->absoluteGeometry().height();
+    int length = m_latteView->formFactor() == Plasma::Types::Horizontal ? m_latteView->logicalGeometry().width() : m_latteView->logicalGeometry().height();
 
     if (m_latteView->location() == Plasma::Types::BottomEdge) {
-        int xF = qMax(m_latteView->screenGeometry().left(), m_latteView->absoluteGeometry().left());
+        int xF = qMax(m_latteView->screenGeometry().left(), m_latteView->logicalGeometry().left());
         newGeometry.moveLeft(xF);
         newGeometry.moveTop(m_latteView->screenGeometry().bottom() - m_thickness);
     } else if (m_latteView->location() == Plasma::Types::TopEdge) {
-        int xF = qMax(m_latteView->screenGeometry().left(), m_latteView->absoluteGeometry().left());
+        int xF = qMax(m_latteView->screenGeometry().left(), m_latteView->logicalGeometry().left());
         newGeometry.moveLeft(xF);
         newGeometry.moveTop(m_latteView->screenGeometry().top());
     } else if (m_latteView->location() == Plasma::Types::LeftEdge) {
-        int yF = qMax(m_latteView->screenGeometry().top(), m_latteView->absoluteGeometry().top());
+        int yF = qMax(m_latteView->screenGeometry().top(), m_latteView->logicalGeometry().top());
         newGeometry.moveLeft(m_latteView->screenGeometry().left());
         newGeometry.moveTop(yF);
     } else if (m_latteView->location() == Plasma::Types::RightEdge) {
-        int yF = qMax(m_latteView->screenGeometry().top(), m_latteView->absoluteGeometry().top());
+        int yF = qMax(m_latteView->screenGeometry().top(), m_latteView->logicalGeometry().top());
         newGeometry.moveLeft(m_latteView->screenGeometry().right() - m_thickness);
         newGeometry.moveTop(yF);
     }

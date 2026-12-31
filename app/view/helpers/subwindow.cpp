@@ -65,7 +65,7 @@ SubWindow::SubWindow(Latte::View *view, QString debugType) :
     connect(m_latteView, &Latte::View::screenGeometryChanged, this, &SubWindow::updateGeometry);
     connect(m_latteView, &Latte::View::locationChanged, this, &SubWindow::updateGeometry);
     connect(m_latteView, &QQuickView::screenChanged, this, [this]() {
-        setScreen(m_latteView->screen());
+        WindowSystem::LayerShell::moveToScreen(this, m_latteView->screen());
         updateGeometry();
     });
 

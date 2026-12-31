@@ -701,7 +701,7 @@ bool Windows::isActiveInViewScreen(Latte::View *view, const WindowInfoWrap &winf
     auto screenGeometry = m_views[view]->screenGeometry();
 
     if (KWindowSystem::isPlatformX11() && view->devicePixelRatio() != 1.0) {
-        screenGeometry = WindowGeometryPredicates::scaledForGlobalScale(screenGeometry, view->devicePixelRatio());
+        screenGeometry = WindowGeometryPredicates::scaledForGlobalScale(screenGeometry, view->devicePixelRatio(), screenGeometry.topLeft());
     }
 
     return WindowTrackingPredicates::isActiveInViewScreen(winfo, screenGeometry);
@@ -712,7 +712,7 @@ bool Windows::isMaximizedInViewScreen(Latte::View *view, const WindowInfoWrap &w
     auto screenGeometry = m_views[view]->screenGeometry();
 
     if (KWindowSystem::isPlatformX11() && view->devicePixelRatio() != 1.0) {
-        screenGeometry = WindowGeometryPredicates::scaledForGlobalScale(screenGeometry, view->devicePixelRatio());
+        screenGeometry = WindowGeometryPredicates::scaledForGlobalScale(screenGeometry, view->devicePixelRatio(), screenGeometry.topLeft());
     }
 
     //! updated implementation to identify the screen that the maximized window is present
@@ -737,7 +737,7 @@ bool Windows::isTouchingViewEdge(Latte::View *view, const QRect &windowgeometry)
     QRect screenGeometry = view->screenGeometry();
 
     if (KWindowSystem::isPlatformX11() && view->devicePixelRatio() != 1.0) {
-        screenGeometry = WindowGeometryPredicates::scaledForGlobalScale(screenGeometry, view->devicePixelRatio());
+        screenGeometry = WindowGeometryPredicates::scaledForGlobalScale(screenGeometry, view->devicePixelRatio(), screenGeometry.topLeft());
     }
 
     bool inCurrentScreen{screenGeometry.contains(windowgeometry.topLeft()) || screenGeometry.contains(windowgeometry.bottomRight())};

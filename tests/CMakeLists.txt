@@ -396,8 +396,8 @@ set_tests_properties(viewmodelstest PROPERTIES
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen;${LATTE_NO_SESSION_BUS}")
 
 set_source_files_properties(
-    ${CMAKE_BINARY_DIR}/app/qwayland-kde-primary-output-v1.cpp
-    ${CMAKE_BINARY_DIR}/app/wayland-kde-primary-output-v1-protocol.c
+    ${CMAKE_BINARY_DIR}/app/qwayland-kde-output-order-v1.cpp
+    ${CMAKE_BINARY_DIR}/app/wayland-kde-output-order-v1-protocol.c
     PROPERTIES GENERATED TRUE)
 # Both ScreenPool implementations are self-contained: their headers pull in only
 # data/screendata.h and primaryoutputwatcher.h, not the Corona/View graph, so the
@@ -407,8 +407,8 @@ ecm_add_test(screenpooltest.cpp
     ${CMAKE_SOURCE_DIR}/app/screenpool.cpp
     ${CMAKE_SOURCE_DIR}/app/plasma/extended/screenpool.cpp
     ${CMAKE_SOURCE_DIR}/app/primaryoutputwatcher.cpp
-    ${CMAKE_BINARY_DIR}/app/qwayland-kde-primary-output-v1.cpp
-    ${CMAKE_BINARY_DIR}/app/wayland-kde-primary-output-v1-protocol.c
+    ${CMAKE_BINARY_DIR}/app/qwayland-kde-output-order-v1.cpp
+    ${CMAKE_BINARY_DIR}/app/wayland-kde-output-order-v1-protocol.c
     ${CMAKE_SOURCE_DIR}/app/data/genericdata.cpp
     ${CMAKE_SOURCE_DIR}/app/data/activitydata.cpp
     ${CMAKE_SOURCE_DIR}/app/data/appletdata.cpp

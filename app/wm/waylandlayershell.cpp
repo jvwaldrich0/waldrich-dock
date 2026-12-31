@@ -8,6 +8,7 @@
 // local
 #include <config-latte.h>
 
+#include <QGuiApplication>
 #include <QMargins>
 #include <QScreen>
 #include <QWindow>
@@ -138,7 +139,10 @@ void updateAnchoring(QWindow *window, QScreen *screen,
             window->resize(seeded);
         }
 #if HAVE_LAYERSHELLQT_SETSCREEN
-        ls->setScreen(screen);
+        //! a visible one is already on its output: moveToScreen()
+        if (!window->isVisible()) {
+            ls->setScreen(screen);
+        }
 #endif
     }
 
@@ -161,6 +165,35 @@ void configureView(QWindow *window, QScreen *screen,
     updateAnchoring(window, screen, location, alignment);
     ls->setLayer(LSW::LayerTop);
     ls->setKeyboardInteractivity(LSW::KeyboardInteractivityNone);
+    //! the compositor dismisses the surface when its output goes away; moveToScreen() maps it elsewhere
+    ls->setCloseOnDismissed(false);
+}
+
+void moveToScreen(QWindow *window, QScreen *screen)
+{
+    window->setScreen(screen);
+
+    if (!QGuiApplication::platformName().startsWith(QLatin1String("wayland"))) {
+        return;
+    }
+
+    if (LSW *ls = LSW::get(window)) {
+#if HAVE_LAYERSHELLQT_SETSCREEN
+        //! already made for it; asking the window would not do, Qt changes its screen on its own
+        if (ls->screen() == screen) {
+            return;
+        }
+
+        ls->setScreen(screen);
+#endif
+        //! a view gets here before configureView(), and the scope only counts when the surface is made
+        ls->setScope(QStringLiteral("dock"));
+
+        if (window->isVisible()) {
+            window->hide();
+            window->show();
+        }
+    }
 }
 
 void applyLayer(QWindow *window, Latte::Types::Visibility mode)

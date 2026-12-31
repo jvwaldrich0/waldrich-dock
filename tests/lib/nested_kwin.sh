@@ -77,7 +77,9 @@ remove_nested_kwin_dir() {
 # returned.
 #
 #   launch_nested_kwin [--width N] [--height N] [--timeout SECS] [--home DIR] [--env K=V]...
-#                      -- SESSION
+#                      [--kwin ARG]... -- SESSION
+#
+# --kwin hands an argument to kwin_wayland as it is, e.g. --kwin --output-count=2 --kwin --xwayland.
 #
 # HOME and the XDG base dirs are pointed at a sandbox before the bus and the compositor start,
 # not from inside the session script: by the time the session runs, kwin_wayland and the private
@@ -96,7 +98,7 @@ remove_nested_kwin_dir() {
 # if the timeout fires mid-run.
 launch_nested_kwin() {
     local width=1280 height=800 timeout=120 home="" own_home=""
-    local -a outer_env=()
+    local -a outer_env=() kwin_args=()
 
     while [ $# -gt 0 ]; do
         case "$1" in
@@ -105,6 +107,7 @@ launch_nested_kwin() {
             --timeout) timeout="$2"; shift 2;;
             --home) home="$2"; shift 2;;
             --env) outer_env+=("$2"); shift 2;;
+            --kwin) kwin_args+=("$2"); shift 2;;
             --) shift; break;;
             *) echo "launch_nested_kwin: unknown option $1" >&2; return 2;;
         esac
@@ -132,13 +135,24 @@ launch_nested_kwin() {
     #
     # The sandbox is exported in a subshell so it does not leak into the calling harness.
     (
+        # Not the services installed in the developer's home: the bus would start them, and they stay.
+        XDG_DATA_DIRS="$(tr ':' '\n' <<<"${XDG_DATA_DIRS:-/usr/local/share:/usr/share}" | grep -vF "$HOME/" | paste -sd:)"
+        export XDG_DATA_DIRS
         seed_sandbox_home "$home" || exit 2
         exec env XDG_RUNTIME_DIR="$rt" KWIN_WAYLAND_NO_PERMISSION_CHECKS=1 LATTE_NESTED_SESSION=1 "${outer_env[@]}" \
             timeout "$timeout" dbus-run-session -- \
-            kwin_wayland --virtual --width "$width" --height "$height" \
+            kwin_wayland --virtual --width "$width" --height "$height" "${kwin_args[@]}" \
             --no-lockscreen --exit-with-session "$session"
     )
     rc=$?
+
+    # What the session's bus started outlives it by a moment and writes its files again behind the
+    # rm. It is told apart by the runtime dir, which is only this session's.
+    local i
+    for ((i = 0; i < 50; i++)); do
+        grep -qzxF "XDG_RUNTIME_DIR=$rt" /proc/[0-9]*/environ 2>/dev/null || break
+        sleep 0.1
+    done
 
     # xdg-document-portal FUSE-mounts $XDG_RUNTIME_DIR/doc when the session activates it, and
     # rm cannot unlink a mountpoint. Without the unmount, every run leaked its runtime dir and

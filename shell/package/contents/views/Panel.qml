@@ -64,9 +64,8 @@ KSvg.FrameSvgItem {
         }
     }
 
-    Component.onDestruction: {
-        console.log("latte view qml source deleting...");
-    }
+    //! No Component.onDestruction here: this goes with the view, whose QML context has lost its
+    //! context object by then, and looking up any name crashes.
 
     Connections {
         target: root.containmentApplet

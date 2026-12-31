@@ -167,7 +167,7 @@ To copy the settings again, quit Waldrich Dock, remove `~/.config/waldrichdockrc
 
 ## Status
 
-Waldrich Dock is young. It was tested on Plasma 6.7, on X11 and on Wayland: zoom, blur, edit window, auto-hide, dodging, reserved space and grouped windows. The Wayland tests ran in a nested session with one screen, so window previews, several screens and fractional scaling still need a look there. When the pointer moves very fast, the edge of an icon can slip past the curve for a moment. Please [open an issue](https://github.com/jvwaldrich0/waldrich-dock/issues) if something is off.
+Waldrich Dock is young. It was tested on Plasma 6.7, on X11 and on Wayland: zoom, blur, edit window, auto-hide, dodging, reserved space and grouped windows. The Wayland tests ran in a nested session, so window previews still need a look there. Several screens and scales from 100 to 200% were tested the same way on Plasma 6.8, on Wayland and through Xwayland (`tests/e2e/screens.sh`), not yet in a real X11 session. When the pointer moves very fast, the edge of an icon can slip past the curve for a moment. Please [open an issue](https://github.com/jvwaldrich0/waldrich-dock/issues) if something is off.
 
 ## Contributing
 

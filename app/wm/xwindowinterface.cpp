@@ -10,6 +10,7 @@
 // local
 #include <coretypes.h>
 #include "tasktools.h"
+#include "windowgeometrypredicates.h"
 #include "view/view.h"
 #include "view/helpers/screenedgeghostwindow.h"
 
@@ -127,19 +128,27 @@ void XWindowInterface::setViewExtraFlags(QObject *view,bool isPanelWindow, Latte
     }
 }
 
-void XWindowInterface::setViewStruts(QWindow &view, const QRect &rect
+void XWindowInterface::setViewStruts(QWindow &view, const QRect &logicalRect
                                      , Plasma::Types::Location location)
 {
     NETExtendedStrut strut;
 
+    //! struts are in device pixels, over all the screens
+    const auto device = [](const QScreen *screen, const QRect &geometry) {
+        return WindowGeometryPredicates::scaledForGlobalScale(geometry, screen->devicePixelRatio(), screen->geometry().topLeft());
+    };
     const auto screen = view.screen();
+    const QRect rect = device(screen, logicalRect);
+    const QRect currentScreen = device(screen, screen->geometry());
+    QRect wholeScreen(0, 0, 1, 1);
 
-    const QRect currentScreen {screen->geometry()};
-    const QRect wholeScreen {{0, 0}, screen->virtualSize()};
+    for (const auto scr : qGuiApp->screens()) {
+        wholeScreen |= device(scr, scr->geometry());
+    }
 
     switch (location) {
     case Plasma::Types::TopEdge: {
-        const int topOffset {screen->geometry().top()};
+        const int topOffset {currentScreen.top()};
         strut.top_width = rect.height() + topOffset;
         strut.top_start = rect.x();
         strut.top_end = rect.x() + rect.width() - 1;
@@ -155,7 +164,7 @@ void XWindowInterface::setViewStruts(QWindow &view, const QRect &rect
     }
 
     case Plasma::Types::LeftEdge: {
-        const int leftOffset = {screen->geometry().left()};
+        const int leftOffset = {currentScreen.left()};
         strut.left_width = rect.width() + leftOffset;
         strut.left_start = rect.y();
         strut.left_end = rect.y() + rect.height() - 1;
@@ -175,12 +184,18 @@ void XWindowInterface::setViewStruts(QWindow &view, const QRect &rect
         return;
     }
 
-    KX11Extras::setExtendedStrut(view.winId(),
-                                    strut.left_width,   strut.left_start,   strut.left_end,
-                                    strut.right_width,  strut.right_start,  strut.right_end,
-                                    strut.top_width,    strut.top_start,    strut.top_end,
-                                    strut.bottom_width, strut.bottom_start, strut.bottom_end
-                                    );
+    //! not KX11Extras::setExtendedStrut(): it scales everything once more, the origin of the screen included
+    NETStrut plain;
+    plain.left = strut.left_width;
+    plain.right = strut.right_width;
+    plain.top = strut.top_width;
+    plain.bottom = strut.bottom_width;
+
+    NETWinInfo info(xcbConnection(), view.winId(), xcbRootWindow(), NET::Properties(), NET::Properties2());
+    info.setExtendedStrut(strut);
+    info.setStrut(plain);
+    //! with nothing else to send, an idle dock would keep them to itself
+    xcb_flush(xcbConnection());
 }
 
 void XWindowInterface::switchToNextVirtualDesktop()

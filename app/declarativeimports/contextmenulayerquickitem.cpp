@@ -126,7 +126,7 @@ QPoint ContextMenuLayerQuickItem::popUpTopLeft(Plasma::Applet *applet, const QRe
 {
     PlasmaQuick::AppletQuickItem *ai = PlasmaQuick::AppletQuickItem::itemForApplet(applet);
 
-    QRect globalItemRect = m_latteView->absoluteGeometry();
+    QRect globalItemRect = m_latteView->logicalGeometry();
 
     if (ai && applet != m_latteView->containment()) {
         QPointF appletGlobalTopLeft = ai->mapToGlobal(QPointF(ai->x(), ai->y()));

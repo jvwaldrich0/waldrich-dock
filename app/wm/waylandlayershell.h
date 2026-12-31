@@ -70,6 +70,10 @@ void configureView(QWindow *window, QScreen *screen,
 void updateAnchoring(QWindow *window, QScreen *screen,
                      Plasma::Types::Location location, Latte::Types::Alignment alignment);
 
+//! Put @p window on @p screen. A layer surface stays on the output it was made for, so a visible
+//! one is mapped again. On X11 this is QWindow::setScreen().
+void moveToScreen(QWindow *window, QScreen *screen);
+
 //! Update the stacking layer of an (already layer-shell) window from its visibility mode.
 void applyLayer(QWindow *window, Latte::Types::Visibility mode);
 

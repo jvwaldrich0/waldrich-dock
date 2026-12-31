@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Capture the nested kwin's output via org.kde.KWin.ScreenShot2 and write a PNG.
-# Usage: shot.py <out.png> [workspace | screen | area x y w h]
+# Usage: shot.py <out.png> [workspace | screen | output NAME | area x y w h]
 import os, sys, struct, zlib
 import dbus
 
@@ -17,6 +17,8 @@ opts = dbus.Dictionary({"native-resolution": dbus.Boolean(True)}, signature="sv"
 if mode == "area":
     x, y, ww, hh = (int(a) for a in sys.argv[3:7])
     reply = iface.CaptureArea(x, y, ww, hh, opts, dbus.types.UnixFd(w))
+elif mode == "output":
+    reply = iface.CaptureScreen(sys.argv[3], opts, dbus.types.UnixFd(w))
 elif mode == "screen":
     reply = iface.CaptureActiveScreen(opts, dbus.types.UnixFd(w))
 else:
@@ -26,6 +28,8 @@ os.close(w)
 meta = {str(k): v for k, v in reply.items()}
 width = int(meta["width"]); height = int(meta["height"])
 stride = int(meta.get("stride", width * 4))
+# QImage::Format_RGBX8888 and its two RGBA siblings; everything else KWin sends is BGRA in memory.
+rgba = int(meta.get("format", 0)) in (16, 17, 18)
 
 buf = bytearray()
 while True:
@@ -41,7 +45,9 @@ def write_png(path, w, h, stride, raw):
         rows.append(0)
         row = raw[y*stride : y*stride + w*4]
         for x in range(0, len(row), 4):
-            b, g, r_, a = row[x], row[x+1], row[x+2], row[x+3]
+            b, g, r_ = row[x:x+3]
+            if rgba:
+                b, r_ = r_, b
             rows += bytes((r_, g, b))
     def chunk(typ, data):
         c = typ + data
