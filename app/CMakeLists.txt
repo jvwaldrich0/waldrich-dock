@@ -57,8 +57,8 @@ ki18n_wrap_ui(waldrichdock-app_SRCS settings/settingsdialog/settingsdialog.ui)
 ki18n_wrap_ui(waldrichdock-app_SRCS settings/viewsdialog/viewsdialog.ui)
 
 ecm_add_qtwayland_client_protocol(waldrichdock-app_SRCS
-    PROTOCOL ${PLASMA_WAYLAND_PROTOCOLS_DIR}/kde-primary-output-v1.xml
-    BASENAME kde-primary-output-v1
+    PROTOCOL ${PLASMA_WAYLAND_PROTOCOLS_DIR}/kde-output-order-v1.xml
+    BASENAME kde-output-order-v1
 )
 
 # Everything except main.cpp builds once into an object library, so the tests can
