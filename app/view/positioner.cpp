@@ -301,7 +301,13 @@ int Positioner::islandStrip() const
         return 0;
     }
 
-    return m_corona->islandLink()->reserved(m_view->screen()->name());
+    const QString screenName = m_view->screen()->name();
+    return m_view->location() == Plasma::Types::TopEdge ? m_corona->islandLink()->taken(screenName) : m_corona->islandLink()->takenAtSides(screenName);
+}
+
+int Positioner::islandReserved() const
+{
+    return m_corona && m_view->screen() ? m_corona->islandLink()->reserved(m_view->screen()->name()) : 0;
 }
 
 QString Positioner::currentScreenName() const
@@ -622,11 +628,6 @@ void Positioner::immediateSyncGeometry()
             }
         }
 
-        if (WindowSystem::LayerShell::setTopMargin(m_view, m_inStartup ? 0 : strip.height())) {
-            //! KWin takes the margin with the next frame, and an idle dock draws none
-            m_view->update();
-        }
-
         m_lastAvailableScreenRect = availableScreenRect;
 
         m_view->effects()->updateEnabledBorders();
@@ -634,6 +635,15 @@ void Positioner::immediateSyncGeometry()
         resizeWindow(availableScreenRect);
         updatePosition(availableScreenRect);
         updateCanvasGeometry(availableScreenRect);
+
+        //! at a side of the screen, also where the dock starts in the room that is left
+        const int inRoom = m_view->formFactor() == Plasma::Types::Vertical ? m_validGeometry.y() - availableScreenRect.y() : 0;
+        const int topMargin = m_inStartup || strip.isEmpty() ? 0 : strip.height() + qMax(0, inRoom);
+
+        if (WindowSystem::LayerShell::setTopMargin(m_view, topMargin, m_view->location(), static_cast<Types::Alignment>(m_view->alignment()))) {
+            //! KWin takes the margin with the next frame, and an idle dock draws none
+            m_view->update();
+        }
 
         qDebug() << "syncGeometry() calculations for screen: " << m_view->screen()->name() << " _ " << m_view->screen()->geometry();
         qDebug() << "syncGeometry() calculations for edge: " << m_view->location();

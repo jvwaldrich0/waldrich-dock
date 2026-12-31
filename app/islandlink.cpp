@@ -30,15 +30,16 @@ IslandLink::IslandLink(QObject *parent)
 {
     auto bus = QDBusConnection::sessionBus();
     bus.connect(SERVICE, PATH, INTERFACE, QStringLiteral("reservedChanged"), this, SLOT(setReserved(QString, int)));
+    bus.connect(SERVICE, PATH, INTERFACE, QStringLiteral("takenChanged"), this, SLOT(setTaken(QString, int, bool)));
 
     auto watcher = new QDBusServiceWatcher(SERVICE, bus, QDBusServiceWatcher::WatchForOwnerChange, this);
-    connect(watcher, &QDBusServiceWatcher::serviceUnregistered, this, [this]() { setReserved(QString(), 0); });
+    connect(watcher, &QDBusServiceWatcher::serviceUnregistered, this, &IslandLink::clear);
     connect(watcher, &QDBusServiceWatcher::serviceRegistered, this, &IslandLink::ask);
 
     ask();
 }
 
-//! the answer is the signal
+//! the answer is the signals
 void IslandLink::ask()
 {
     auto message = QDBusMessage::createMethodCall(SERVICE, PATH, INTERFACE, QStringLiteral("askReserved"));
@@ -60,6 +61,35 @@ void IslandLink::setReserved(const QString &screenName, int height)
     m_screenName = screenName;
     m_height = qMax(0, height);
     Q_EMIT reservedChanged();
+}
+
+//! an island from before takenChanged only tells what it reserves
+int IslandLink::taken(const QString &screenName) const
+{
+    return qMax(reserved(screenName), screenName == m_takenScreenName ? m_taken : 0);
+}
+
+int IslandLink::takenAtSides(const QString &screenName) const
+{
+    return m_cornersTaken ? taken(screenName) : reserved(screenName);
+}
+
+void IslandLink::setTaken(const QString &screenName, int height, bool corners)
+{
+    if (screenName == m_takenScreenName && height == m_taken && corners == m_cornersTaken) {
+        return;
+    }
+
+    m_takenScreenName = screenName;
+    m_taken = qMax(0, height);
+    m_cornersTaken = corners;
+    Q_EMIT reservedChanged();
+}
+
+void IslandLink::clear()
+{
+    setReserved(QString(), 0);
+    setTaken(QString(), 0, false);
 }
 
 bool IslandLink::isInstalled()

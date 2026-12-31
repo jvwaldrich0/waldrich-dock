@@ -126,6 +126,13 @@ void LayerShellMappingTest::canvasPlacement_byEdge()
     //! under the strip of Waldrich Island
     QCOMPARE(LayerShell::canvasPlacement(Plasma::Types::TopEdge, QRect(0, 32, 1920, 40), screen).margins, QMargins(0, 32, 0, 0));
 
+    //! a dock at the side of the screen hangs from the top while something is above it
+    for (const auto alignment : {Latte::Types::Center, Latte::Types::Justify, Latte::Types::Bottom}) {
+        QCOMPARE(LayerShell::anchorsBelowMargin(Plasma::Types::LeftEdge, alignment, 38), LSW::Anchors(LSW::AnchorLeft | LSW::AnchorTop));
+        QCOMPARE(LayerShell::anchorsBelowMargin(Plasma::Types::LeftEdge, alignment, 0), LayerShell::anchorsFor(Plasma::Types::LeftEdge, alignment));
+        QCOMPARE(LayerShell::anchorsBelowMargin(Plasma::Types::TopEdge, alignment, 38), LayerShell::anchorsFor(Plasma::Types::TopEdge, alignment));
+    }
+
     //! Vertical docks don't span the full screen height (the canvas starts at the available area's
     //! top, e.g. below a top panel at y=100). Anchor the dock edge + top, then push down with a top
     //! margin = canvasGeometry.y() - screen.y(); the explicit height carries the rest. A single
