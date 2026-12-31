@@ -363,6 +363,11 @@ TestCase {
         obj.updateAudioStreams();
     }
 
+    SignalSpy {
+        id: volumeSpy
+        signalName: "volumeScrolled"
+    }
+
     // Volume mutators iterate audioStreams. The volume/muted GETTERS short-circuit
     // on hasAudioStream; with showAudioBadge false they return 0/false even with
     // streams present. Assert the short-circuit and the per-stream mutations.
@@ -378,6 +383,8 @@ TestCase {
         compare(obj.volume, 0);
         compare(obj.muted, false);
 
+        volumeSpy.target = obj;
+        volumeSpy.clear();
         obj.increaseVolume();
         compare(s1.volume, 35);
         compare(s2.volume, 75);
@@ -385,6 +392,7 @@ TestCase {
         obj.decreaseVolume();
         compare(s1.volume, 30);
         compare(s2.volume, 70);
+        compare(volumeSpy.count, 2);
 
         // muted getter is false -> toggleMuted mutes every stream.
         obj.toggleMuted();

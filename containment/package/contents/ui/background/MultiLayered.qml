@@ -62,7 +62,9 @@ BackgroundProperties{
             return 0;
         }
 
-        var radius = customRadiusIsEnabled ? customRadius : Math.max(themePadding, solidPadding);
+        //! a Rect keeps as much as a Notch, the swelling needs it to go around the last items
+        var radius = isRect && zoomStretch > 0 ? roundRadius :
+                     customRadiusIsEnabled ? customRadius : Math.max(themePadding, solidPadding);
         return Math.max(0, radius - metrics.margin.length);
     }
 
@@ -202,15 +204,22 @@ BackgroundProperties{
     //! Metrics related
     readonly property bool isGreaterThanItemThickness: root.useThemePanel && (totals.visualThickness >= (metrics.iconSize + metrics.margin.tailThickness))
 
-    //! Notch and Island, the backgrounds that match Waldrich Island
+    //! Notch, Float and Rect, the backgrounds that match Waldrich Island
     readonly property bool isNotch: root.backgroundStyle === 1
-    readonly property bool isIsland: root.backgroundStyle === 2
-    //! not from the two above: going from one to the other, both would be false for a moment
+    readonly property bool isFloat: root.backgroundStyle === 2
+    readonly property bool isRect: root.backgroundStyle === 3
+    //! not from the ones above: going from one to the other, all would be false for a moment
     readonly property bool isStyled: root.backgroundStyle > 0
     readonly property color styleColor: isStyled ? Plasmoid.configuration.backgroundStyleColor : "transparent"
     readonly property int earSize: isNotch && root.behaveAsDockWithMask ? Math.max(0, Plasmoid.configuration.notchEarSize) : 0
     //! percentages of the thickness, the same proportions Waldrich Island has
-    readonly property int styleRadius: isIsland ? 50 : 38
+    readonly property int styleRadius: isFloat ? 50 : 38
+    //! pixels that are left of the corners of a Rect
+    readonly property int rectRadius: 3
+    readonly property int roundRadius: {
+        var percentage = Plasmoid.configuration.backgroundRadius >= 0 ? Math.min(50, Plasmoid.configuration.backgroundRadius) : styleRadius;
+        return percentage/100 * (root.isHorizontal ? solidBackground.height : solidBackground.width);
+    }
 
     //! The background swells around the items that are zoomed. It is followed on every frame because
     //! the items also move while they grow.
@@ -273,8 +282,7 @@ BackgroundProperties{
         }
 
         if (isStyled) {
-            var percentage = Plasmoid.configuration.backgroundRadius >= 0 ? Math.min(50, Plasmoid.configuration.backgroundRadius) : styleRadius;
-            return percentage/100 * (root.isHorizontal ? solidBackground.height : solidBackground.width);
+            return isRect ? rectRadius : roundRadius;
         }
 
         return Plasmoid.formFactor === PlasmaCore.Types.Horizontal ?
@@ -578,7 +586,7 @@ BackgroundProperties{
             return 0;
         }
 
-        //! the Notch and the Island are drawn from the layer above, this one only gives them the shadow
+        //! Notch, Float and Rect are drawn from the layer above, this one only gives them the shadow
         backgroundColor: barLine.isStyled ? "transparent" : colorizerManager.backgroundColor
         shadowColor: customShadowColor
         shadowSize: customShadowIsEnabled ? customShadow : 0
@@ -624,17 +632,18 @@ BackgroundProperties{
         }
     }
 
-    //! Layer 5: Notch and Island
+    //! Layer 5: Notch, Float and Rect
     Loader {
         id: styleLoader
         anchors.fill: solidBackground
         active: barLine.isStyled
+        readonly property real duration: 450 * LatteCore.Environment.durationFactor * animations.speedFactor.current
         sourceComponent: LatteComponents.IslandShape {
             location: Plasmoid.location
-            pill: barLine.isIsland ? 1 : 0
-            radius: barLine.customRadius
+            pill: barLine.isFloat ? 1 : 0
+            radius: barLine.rectRadius * square + barLine.roundRadius * (1 - square)
             bumps: barLine.bumps
-            earSize: barLine.isNotch ? barLine.earSize : lastEarSize
+            earSize: (barLine.isNotch ? barLine.earSize : lastEarSize) * (1 - square)
             startIsFree: root.isHorizontal ? barLine.hasLeftBorder : barLine.hasTopBorder
             endIsFree: root.isHorizontal ? barLine.hasRightBorder : barLine.hasBottomBorder
             opacity: overlayedBackground.backgroundOpacity
@@ -646,11 +655,15 @@ BackgroundProperties{
                 return colorizerManager.backgroundColorBrightness > 127.5 ? Qt.rgba(0, 0, 0, 0.14) : "transparent";
             }
 
-            //! the ears shrink while the Notch turns into the Island
+            //! the ears shrink while the Notch turns into another style
             readonly property int lastEarSize: Math.max(0, Plasmoid.configuration.notchEarSize)
+            property real square: barLine.isRect ? 1 : 0
 
             Behavior on pill {
-                NumberAnimation { duration: 450 * LatteCore.Environment.durationFactor * animations.speedFactor.current; easing.type: Easing.InOutCubic }
+                NumberAnimation { duration: styleLoader.duration; easing.type: Easing.InOutCubic }
+            }
+            Behavior on square {
+                NumberAnimation { duration: styleLoader.duration; easing.type: Easing.InOutCubic }
             }
             Behavior on fillColor {
                 ColorAnimation { duration: barLine.animationTime }

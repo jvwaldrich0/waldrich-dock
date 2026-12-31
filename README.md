@@ -13,7 +13,7 @@
 
 [Install](#install) · [Using it](#using-it) · [Make it yours](#make-it-yours) · [Coming from Latte Dock](#coming-from-latte-dock) · [Credits](#credits)
 
-<a href="docs/demo.mp4"><img src="docs/demo.webp" alt="The pointer slides along the dock: the icons grow and the black background swells around them. In the edit window, the dock changes from Island to Notch and back and gets thicker, and then it swells again" width="820"></a>
+<a href="docs/demo.mp4"><img src="docs/demo.webp" alt="The pointer slides along the dock: the icons grow and the black background swells around them. In the edit window, the dock changes from Float to Notch and back and gets thicker, and then it swells again" width="820"></a>
 
 <sub>Recorded on X11. Click it for the video.</sub>
 
@@ -24,19 +24,19 @@
 Latte Dock was the dock many people used on Plasma, and its development stopped. A port brought it to Plasma 6, but only for Wayland. Waldrich Dock picks it up from there.
 
 - **Zoom that follows the pointer.** Icons grow and shrink smoothly around it, by as much as you like, and never jump.
-- **Notch and Island.** A dock that grows out of the screen edge, or one that floats as a pill, made to match Waldrich Island.
-- **A background that moves with the zoom.** The Notch and the Island swell around the icons that grow, in one smooth curve.
+- **Notch, Float and Rect.** A dock that grows out of the screen edge, one that floats as a pill, or one with straight corners: the styles of Waldrich Island.
+- **A background that moves with the zoom.** All three swell around the icons that grow, in one smooth curve.
 - **Wayland and X11.** The same build runs on both. Plasma itself supports X11 up to version 6.7.
 - **Apps and widgets together.** Any Plasma widget can sit next to your apps.
 - **Out of your way.** Always visible, hidden until you need it, or dodging only the windows that touch it.
 - **On any edge.** One dock or several, at the bottom, top, left or right, as a dock or as a full panel.
 
 <div align="center">
-<img src="docs/island.webp" alt="Island: the dock floats as a black pill that swells around the zoomed icons" width="49%">
+<img src="docs/island.webp" alt="Float: the dock floats as a black pill that swells around the zoomed icons" width="49%">
 <img src="docs/notch.webp" alt="Notch: the dock is joined to the bottom edge by two small curves and swells around the zoomed icons" width="49%">
-<img src="docs/thick.webp" alt="Island at 160% thickness: more room around the icons and a taller curve" width="49%">
-<img src="docs/translucent.webp" alt="Island with a translucent background: the wallpaper shows through the dock and its curve" width="49%">
-<br><sub>Island, Notch, a thicker Island and a translucent one</sub>
+<img src="docs/thick.webp" alt="Float at 160% thickness: more room around the icons and a taller curve" width="49%">
+<img src="docs/translucent.webp" alt="Float with a translucent background: the wallpaper shows through the dock and its curve" width="49%">
+<br><sub>Float, Notch, a thicker Float and a translucent one</sub>
 </div>
 
 ## What this adds to the port
@@ -48,11 +48,12 @@ Latte Dock was the dock many people used on Plasma, and its development stopped.
 | **Blur in the right place** | On X11, the blur sits behind the dock instead of floating above it. |
 | **A dock that always comes back** | Some icon sizes, such as 58 px, could leave the dock hidden after a restart. |
 | **A new zoom** | Every icon follows the pointer as a spring: it starts softly, keeps its speed when you change direction and is the same at any refresh rate. |
-| **Notch and Island** | Two backgrounds next to the one of the Plasma theme, with eight colors or your own, on any edge of the screen. |
-| **A background that follows the zoom** | The Notch and the Island swell around the icons that grow, by as much as you like. The blur follows the curve. |
-| **A thicker dock** | The background goes up to 200% thickness in the three styles, with the icons still in the middle. |
+| **Notch, Float and Rect** | Three backgrounds next to the one of the Plasma theme, with eight colors or your own, on any edge of the screen. |
+| **A background that follows the zoom** | They swell around the icons that grow, by as much as you like. The blur follows the curve. |
+| **A thicker dock** | The background goes up to 200% thickness in every style, with the icons still in the middle. |
 | **A new edit window** | Dark, with the pages on the side, the backgrounds drawn so you see what you pick, and pages that scroll to their last option. |
 | **Task options that work** | On Plasma 6, the Tasks page and the lists of the edit window didn't respond. |
+| **Volume per app** | Scroll on the sound badge of an app, or on its whole icon, and see the volume in the badge. |
 | **Its own identity** | Its own name, icon and settings, so it doesn't touch the ones from Latte Dock. |
 
 ## Install
@@ -113,7 +114,8 @@ Then open **Dock** from the app menu. To start it at login, right-click the dock
 |---|---|
 | Click an app | Opens it, minimizes it or brings it back; with several windows, shows them side by side |
 | Middle-click an app | Opens a new window of it |
-| Scroll on an app | Goes through its windows |
+| Scroll on an app | Goes through its windows, or changes its volume while it plays, if you turn that on |
+| Click the sound badge of an app, or scroll on it | Mutes the app, or changes its volume |
 | Drag an app | Changes its place |
 | Press <kbd>Meta</kbd>+<kbd>1</kbd> to <kbd>9</kbd> | Opens or switches to the app in that position |
 | Press <kbd>Meta</kbd>+<kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>9</kbd> | Opens a new window of the app in that position |
@@ -135,8 +137,10 @@ Right-click the dock and choose **Edit Dock…**. Changes show on the dock as yo
 | **Place** | The edge of the screen, the alignment, and which screen it follows. |
 | **Visibility** | Always visible, auto hide, dodge the active window, dodge maximized windows, windows go below, or a sidebar on demand, with its own delays. |
 | **Size** | Icon size, zoom, length, and the distance from the edge of the screen. |
-| **Look** | Plasma theme, Notch or Island, and its color; background thickness, how much it follows the zoom, opacity, blur, rounded corners, shadows and colors that follow the window underneath. |
+| **Look** | Plasma theme, Notch, Float or Rect, and its color; background thickness, how much it follows the zoom, opacity, blur, rounded corners, shadows and colors that follow the window underneath. |
 | **Tasks** | What each mouse button does, window previews, grouping and badges. |
+| **Volume** | The sound badge, the volume by scrolling on it, and by scrolling anywhere on the app. |
+| **Motion** | The zoom, the bounce of an app that starts, the bounce of one that needs attention, and the speed, or none at all. Plasma's "no animations" is followed too. |
 | **Indicators** | The mark under open apps: Waldrich Dock's own, Plasma's, or a tab style. |
 | **Layouts** | Save complete sets of docks and panels, switch between them, or give each Plasma activity its own. |
 
@@ -150,7 +154,7 @@ To change the background, open **Appearance** and pick one under **Style**. Goin
 
 Two sliders under **Background** shape the dock:
 
-- **Follow zoom**, for the Notch and the Island, sets how far the background rises around the zoomed icons, from 0% (it stays flat) to 200%.
+- **Follow zoom**, for the Notch, the Float and the Rect, sets how far the background rises around the zoomed icons, from 0% (it stays flat) to 200%.
 - **Thickness** goes up to 200%. Above 100%, the dock grows around the icons, which keep their size.
 
 Turn on **Advanced** at the bottom of the edit window to see every option.
@@ -167,7 +171,7 @@ To copy the settings again, quit Waldrich Dock, remove `~/.config/waldrichdockrc
 
 ## Status
 
-Waldrich Dock is young. It was tested on Plasma 6.7, on X11 and on Wayland: zoom, blur, edit window, auto-hide, dodging, reserved space and grouped windows. The Wayland tests ran in a nested session, so window previews still need a look there. Several screens and scales from 100 to 200% were tested the same way on Plasma 6.8, on Wayland and through Xwayland (`tests/e2e/screens.sh`), not yet in a real X11 session. When the pointer moves very fast, the edge of an icon can slip past the curve for a moment. Please [open an issue](https://github.com/jvwaldrich0/waldrich-dock/issues) if something is off.
+Waldrich Dock is young. It was tested on Plasma 6.7, on X11 and on Wayland: zoom, blur, edit window, auto-hide, dodging, reserved space and grouped windows. The Wayland tests ran in a nested session, so window previews still need a look there. Several screens and scales from 100 to 200% were tested the same way on Plasma 6.8, on Wayland and through Xwayland (`tests/e2e/screens.sh`), not yet in a real X11 session. The edges, styles, indicators, animations and the volume per app were looked at in the same nested sessions, the volume with a sound server of its own and on Wayland only: Plasma 6.8 no longer gives the dock the windows of X11, so there the dock only shows the launchers. When the pointer moves very fast, the edge of an icon can slip past the curve for a moment. Please [open an issue](https://github.com/jvwaldrich0/waldrich-dock/issues) if something is off.
 
 ## Contributing
 

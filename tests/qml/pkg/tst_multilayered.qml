@@ -370,7 +370,7 @@ TestCase {
         return null;
     }
 
-    // Notch and Island are drawn by one shape, which goes from one to the other; the Plasma theme
+    // Notch, Float and Rect are drawn by one shape, which goes from one to the other; the Plasma theme
     // doesn't have it, and its own frame goes away while the shape is there.
     function test_backgroundStyles_drawTheShape() {
         const obj = make();
@@ -385,9 +385,19 @@ TestCase {
         verify(Qt.colorEqual(shape.fillColor, colorizerManager.backgroundColor));
 
         root.backgroundStyle = 2;
-        verify(obj.isIsland);
-        verify(shape.pill < 1, "the Notch must turn into the Island step by step");
+        verify(obj.isFloat);
+        verify(shape.pill < 1, "the Notch must turn into the Float step by step");
         tryCompare(shape, "pill", 1, 3000);
+
+        root.backgroundStyle = 3;
+        verify(obj.isRect);
+        compare(islandShape(obj), shape, "the same shape goes on");
+        tryCompare(shape, "square", 1, 3000);
+        tryCompare(shape, "pill", 0, 3000);
+        compare(shape.radius, 3);
+        compare(shape.earSize, 0);
+        compare(obj.customRadius, 3);
+        compare(obj.earSize, 0);
 
         root.backgroundStyle = 0;
         compare(islandShape(obj), null);

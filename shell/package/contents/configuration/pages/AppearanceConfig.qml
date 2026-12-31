@@ -758,8 +758,8 @@ PlasmaComponents.Page {
                     LatteComponents.Slider {
                         id: screenEdgeMarginSlider
                         Layout.fillWidth: true
-                        //! a notch is part of the screen edge
-                        enabled: stylePicker.style !== 1
+                        //! Notch and Rect are part of the screen edge
+                        enabled: stylePicker.style === 0 || stylePicker.style === 2
 
                         value: plasmoid.configuration.screenEdgeMargin
                         from: -1
@@ -816,7 +816,7 @@ PlasmaComponents.Page {
 
                 LatteComponents.ComboBox {
                     Layout.fillWidth: true
-                    //! the Notch and the Island take their colors from the color they have
+                    //! Notch, Float and Rect take their colors from the color they have
                     enabled: !stylePicker.isStyled
                     model: [
                         {
@@ -1097,7 +1097,8 @@ PlasmaComponents.Page {
                     LatteComponents.Slider {
                         id: radiusSlider
                         Layout.fillWidth: true
-                        enabled: showBackground.checked
+                        //! the corners of a Rect are always the same
+                        enabled: showBackground.checked && stylePicker.style !== 3
 
                         value: plasmoid.configuration.backgroundRadius
                         from: -1
@@ -1241,7 +1242,7 @@ PlasmaComponents.Page {
                         checkable: true
                         checked: plasmoid.configuration.backgroundAllCorners
                         enabled: showBackground.checked
-                                 && stylePicker.style !== 1
+                                 && stylePicker.style !== 1 && stylePicker.style !== 3
                                  && ((plasmoid.configuration.screenEdgeMargin===-1) /*no-floating*/
                                      || (plasmoid.configuration.screenEdgeMargin > -1 /*floating with justify alignment and 100% maxlength*/
                                          && plasmoid.configuration.alignment ===LatteCore.Types.Justify

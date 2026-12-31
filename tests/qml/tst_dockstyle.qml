@@ -40,21 +40,38 @@ TestCase {
         compare(configuration.useThemePanel, true);
     }
 
-    function test_islandFloats() {
-        DockStyle.apply(configuration, DockStyle.ISLAND);
+    function test_floatLeavesAGap() {
+        DockStyle.apply(configuration, DockStyle.FLOAT);
         compare(configuration.screenEdgeMargin, 8);
     }
 
-    function test_islandKeepsABiggerGap() {
+    // The numbers are what is saved.
+    function test_savedValuesStay() {
+        compare([DockStyle.THEME, DockStyle.NOTCH, DockStyle.FLOAT, DockStyle.RECT], [0, 1, 2, 3]);
+    }
+
+    function test_rectTouchesTheEdge() {
+        DockStyle.apply(configuration, DockStyle.FLOAT);
+        configuration.backgroundRadius = 30;
+        DockStyle.apply(configuration, DockStyle.RECT);
+        compare(configuration.backgroundStyle, DockStyle.RECT);
+        compare(configuration.screenEdgeMargin, -1);
+        compare(configuration.backgroundRadius, 30, "kept for the styles with round corners");
+        DockStyle.apply(configuration, DockStyle.THEME);
+        compare(configuration.backgroundRadius, 12);
+        compare(configuration.screenEdgeMargin, 5);
+    }
+
+    function test_floatKeepsABiggerGap() {
         configuration.screenEdgeMargin = 20;
-        DockStyle.apply(configuration, DockStyle.ISLAND);
+        DockStyle.apply(configuration, DockStyle.FLOAT);
         compare(configuration.screenEdgeMargin, 20);
     }
 
     // What was changed while a style was on doesn't replace what the theme had.
     function test_themeOptionsComeBack() {
         DockStyle.apply(configuration, DockStyle.NOTCH);
-        DockStyle.apply(configuration, DockStyle.ISLAND);
+        DockStyle.apply(configuration, DockStyle.FLOAT);
         configuration.panelSize = 80;
         configuration.backgroundRadius = 30;
         DockStyle.apply(configuration, DockStyle.THEME);
@@ -64,12 +81,12 @@ TestCase {
         compare(configuration.screenEdgeMargin, 5);
     }
 
-    // Notch to Island keeps the thickness and the corners chosen for them.
+    // Notch to Float keeps the thickness and the corners chosen for them.
     function test_betweenStylesKeepsTheOptions() {
         DockStyle.apply(configuration, DockStyle.NOTCH);
         configuration.panelSize = 80;
         configuration.backgroundRadius = 30;
-        DockStyle.apply(configuration, DockStyle.ISLAND);
+        DockStyle.apply(configuration, DockStyle.FLOAT);
         compare(configuration.panelSize, 80);
         compare(configuration.backgroundRadius, 30);
     }
@@ -81,7 +98,7 @@ TestCase {
     }
 
     function test_nothingSaved() {
-        configuration.backgroundStyle = DockStyle.ISLAND;
+        configuration.backgroundStyle = DockStyle.FLOAT;
         configuration.themeBackgroundOptions = "broken";
         DockStyle.apply(configuration, DockStyle.THEME);
         compare(configuration.backgroundStyle, DockStyle.THEME);

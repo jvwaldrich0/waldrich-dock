@@ -16,6 +16,18 @@ import lu.waldrich.dock.components 1.0 as LatteComponents
 Item {
     id: background
 
+    readonly property bool showsVolume: volumeTimer.running
+
+    Connections {
+        target: taskItem
+        function onVolumeScrolled() { volumeTimer.restart(); }
+    }
+
+    Timer {
+        id: volumeTimer
+        interval: 1200
+    }
+
     Item {
         id: subRectangle
         width: parent.width/ 2
@@ -60,11 +72,21 @@ Item {
 
             style3d: taskItem.abilities.myView.badgesIn3DStyle
 
+            Text {
+                anchors.centerIn: parent
+                visible: background.showsVolume
+                text: taskItem.volume
+                color: Kirigami.Theme.textColor
+                font.pixelSize: 0.45 * parent.height
+                font.bold: true
+            }
+
             LatteCore.IconItem{
                 id: audioStreamIcon
                 anchors.centerIn: parent
                 width: 0.9*parent.width
                 height: width
+                opacity: background.showsVolume ? 0 : 1
                 colorGroup: KSvg.Svg.Button
                 usesPlasmaTheme: true
 
