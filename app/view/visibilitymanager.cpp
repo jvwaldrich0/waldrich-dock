@@ -14,6 +14,7 @@
 #include "helpers/screenedgeghostwindow.h"
 #include "windowstracker/currentscreentracker.h"
 #include "../apptypes.h"
+#include "../islandlink.h"
 #include "../lattecorona.h"
 #include "../screenpool.h"
 #include "../layouts/manager.h"
@@ -293,6 +294,9 @@ void VisibilityManager::setMode(Latte::Types::Visibility mode)
             updateStrutsBasedOnLayoutsAndActivities(true);
         });
 
+        //! what the island reserves can change with the dock staying where it is
+        m_connections[base+5] = connect(m_corona->islandLink(), &IslandLink::reservedChanged, this, &VisibilityManager::updateStrutsAfterTimer);
+
         raiseView(true);
         break;
     }
@@ -427,6 +431,8 @@ void VisibilityManager::updateStrutsBasedOnLayoutsAndActivities(bool forceUpdate
             //! the struts do not take any effect
             m_publishedStruts = computedStruts;
             m_wm->setViewStruts(*m_latteView, m_publishedStruts, m_latteView->location());
+            //! KWin takes them with the next frame, and an idle dock draws none
+            m_latteView->update();
         }
     } else {
         m_publishedStruts = QRect();
@@ -497,10 +503,10 @@ QRect VisibilityManager::acceptableStruts()
 
     switch (m_latteView->location()) {
     case Plasma::Types::TopEdge: {
-        //! The dock is under the strip of the island. An X11 strut goes from the edge of the screen. On
-        //! Wayland KWin adds the margin of the dock to its zone, and then the strip of the island once more.
-        const int strip = m_latteView->positioner()->islandStrip();
-        const int thickness = KWindowSystem::isPlatformX11() ? m_strutsThickness + strip : qMax(1, m_strutsThickness - strip);
+        //! The dock is under the island. An X11 strut goes from the edge of the screen. On Wayland KWin adds
+        //! the margin of the dock to its zone, and then what the island reserves once more.
+        const auto *positioner = m_latteView->positioner();
+        const int thickness = KWindowSystem::isPlatformX11() ? m_strutsThickness + positioner->islandStrip() : qMax(1, m_strutsThickness - positioner->islandReserved());
         calcs = QRect(m_latteView->x(), m_latteView->screenGeometry().top(), m_latteView->width(), thickness);
         break;
     }

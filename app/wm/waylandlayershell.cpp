@@ -225,7 +225,14 @@ void setExclusiveZone(QWindow *window, int zone)
     }
 }
 
-bool setTopMargin(QWindow *window, int margin)
+LSW::Anchors anchorsBelowMargin(Plasma::Types::Location location, Latte::Types::Alignment alignment, int margin)
+{
+    const bool vertical = (location == Plasma::Types::LeftEdge || location == Plasma::Types::RightEdge);
+
+    return vertical && margin > 0 ? LSW::Anchors(edgeFor(location)) | LSW::AnchorTop : anchorsFor(location, alignment);
+}
+
+bool setTopMargin(QWindow *window, int margin, Plasma::Types::Location location, Latte::Types::Alignment alignment)
 {
     if (!QGuiApplication::platformName().startsWith(QLatin1String("wayland"))) {
         return false;
@@ -234,10 +241,13 @@ bool setTopMargin(QWindow *window, int margin)
     LSW *ls = LSW::get(window);
     const QMargins margins(0, margin, 0, 0);
 
-    if (!ls || ls->margins() == margins) {
+    const LSW::Anchors anchors = anchorsBelowMargin(location, alignment, margin);
+
+    if (!ls || (ls->margins() == margins && ls->anchors() == anchors)) {
         return false;
     }
 
+    ls->setAnchors(anchors);
     ls->setMargins(margins);
     return true;
 }

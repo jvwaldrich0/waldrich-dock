@@ -87,9 +87,13 @@ void setFocusPolicy(QWindow *window, bool takesFocus);
 //! Reserve/release struts on a layer-shell window (0 releases).
 void setExclusiveZone(QWindow *window, int zone);
 
-//! Keep the top of the dock this far from the edge, where it is anchored to it. True when that is
-//! new; it counts from the next commit of the surface on.
-bool setTopMargin(QWindow *window, int margin);
+//! The anchors of a dock kept below something at the top of the screen. At a side it then hangs from the
+//! top: centred, KWin would leave the margin out.
+LayerShellQt::Window::Anchors anchorsBelowMargin(Plasma::Types::Location location, Latte::Types::Alignment alignment, int margin);
+
+//! Keep the top of the dock this far from the edge. True when that is new; it counts from the next
+//! commit of the surface on.
+bool setTopMargin(QWindow *window, int margin, Plasma::Types::Location location, Latte::Types::Alignment alignment);
 
 //! Drop all anchors (and the exclusive edge/margins) on a layer surface so the compositor centres
 //! it on its output. Used for the settings windows: anchoring them to the dock's edge welds them to
