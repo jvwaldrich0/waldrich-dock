@@ -34,13 +34,24 @@ TestCase {
         property int y: 0
         property int syncCalls: 0
         function syncGeometry() { syncCalls++; }
+        property point pointer: Qt.point(500, 500)
+        function pointerPosition() { return pointer; }
     }
 
     Item {
         id: dialog
         property bool advancedLevel: true
+        property bool resizing: false
         width: 400
         height: 300
+        property int appliedWidth: 600
+        property int appliedHeight: 500
+        property int proposedWidth: 1000
+        property int proposedHeight: 1000
+        property int minWidth: 420
+        property int minHeight: 400
+        property int maxWidth: 800
+        property int maxHeight: 700
         property real userScaleWidth: 1.4
         property real userScaleHeight: 1.2
     }
@@ -78,6 +89,9 @@ TestCase {
         dialog.userScaleHeight = 1.2;
         universalSettings.scaleCalls = [];
         viewConfig.syncCalls = 0;
+        dialog.advancedLevel = true;
+        plasmoid.location = 0;
+        plasmoid.formFactor = 0;
     }
 
     function makeCorner() {
@@ -112,6 +126,48 @@ TestCase {
 
         mouseRelease(corner, corner.width / 2, corner.height / 2);
         compare(area.initialized, false, "release must clear the drag state");
+    }
+
+    // The corner sits away from the sides that stay in place and the size follows the pointer: twice as
+    // much where the window is centred, and never past its limits. Everywhere but on Wayland, where the
+    // positions come from the window itself.
+    function test_drag_followsPointer() {
+        const cases = [
+            { tag: "bottom", location: 4, formFactor: 2, advanced: false, x: -50, y: -30, width: 0.7, height: 0.53 },
+            { tag: "bottom, advanced", location: 4, formFactor: 2, advanced: true, x: -50, y: -30, width: 0.65, height: 1.2 },
+            { tag: "top", location: 3, formFactor: 2, advanced: false, x: 50, y: 30, width: 0.5, height: 0.53 },
+            { tag: "left", location: 5, formFactor: 3, advanced: false, x: 50, y: -30, width: 0.65, height: 0.56 },
+            { tag: "right", location: 6, formFactor: 3, advanced: false, x: -50, y: -30, width: 0.65, height: 0.56 },
+            { tag: "too large", location: 4, formFactor: 2, advanced: false, x: -500, y: -500, width: 0.8, height: 0.7 },
+            { tag: "too small", location: 4, formFactor: 2, advanced: false, x: 500, y: 500, width: 0.42, height: 0.4 }
+        ];
+
+        for (const data of cases) {
+            init();
+            drag(data);
+            compare(universalSettings.scaleCalls.length, 1, data.tag);
+        }
+    }
+
+    function drag(data) {
+        plasmoid.location = data.location;
+        plasmoid.formFactor = data.formFactor;
+        dialog.advancedLevel = data.advanced;
+        const corner = makeCorner();
+        compare(corner.x, data.location === 5 ? host.width - corner.width : 0, data.tag);
+        compare(corner.y, data.location === 3 ? host.height - corner.height : 0, data.tag);
+
+        viewConfig.pointer = Qt.point(500, 500);
+        mousePress(corner, 15, 15);
+        viewConfig.pointer = Qt.point(500 + data.x, 500 + data.y);
+        mouseMove(corner, 14, 14);
+        compare(dialog.userScaleWidth, data.width, data.tag);
+        compare(dialog.userScaleHeight, data.height, data.tag);
+        compare(universalSettings.scaleCalls.length, 0, "saved when it is let go");
+
+        mouseRelease(corner, 14, 14);
+        compare(universalSettings.scaleCalls[0].scaleW, data.width, data.tag);
+        compare(universalSettings.scaleCalls[0].scaleH, data.height, data.tag);
     }
 
     // Double click resets both user scales to 1, persists them for the current
