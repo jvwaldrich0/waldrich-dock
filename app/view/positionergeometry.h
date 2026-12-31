@@ -232,7 +232,7 @@ inline QRect canvasGeometry(Plasma::Types::Location location,
     switch (location) {
     case Plasma::Types::TopEdge:
         canvas.moveLeft(screenGeometry.x());
-        canvas.moveTop(screenGeometry.y());
+        canvas.moveTop(availableScreenRect.y());
         break;
 
     case Plasma::Types::BottomEdge:

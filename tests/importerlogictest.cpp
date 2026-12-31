@@ -163,6 +163,7 @@ private Q_SLOTS:
     void importLayoutHelperDedupsName();
     void availableTemplatesScanAndDedup();
     void autostartEnableDisableRoundTrip();
+    void autostartGoesThroughTheServiceWhereThereIsOne();
     void enableAutostartCopiesTheSystemDesktopFileOverTheUsers();
     void checkRepairMovesLinkedContainments();
     void importLayoutInstanceEmitsSignal();
@@ -483,6 +484,39 @@ void ImporterLogicTest::autostartEnableDisableRoundTrip()
 
     Importer::disableAutostart();
     QVERIFY(!Importer::isAutostartEnabled());
+}
+
+void ImporterLogicTest::autostartGoesThroughTheServiceWhereThereIsOne()
+{
+    const auto write = [](const QString &path, const QString &text) {
+        QVERIFY(QDir().mkpath(QFileInfo(path).path()));
+        QFile file(path);
+        QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Text));
+        file.write(text.toUtf8());
+        QVERIFY(file.setPermissions(file.permissions() | QFileDevice::ExeOwner));
+    };
+    // Stands in for the real systemctl, which would answer for the session the test runs in.
+    QTemporaryDir bin;
+    const QString wants = configPath() + QStringLiteral("/systemd/user/graphical-session.target.wants");
+    write(bin.filePath(QStringLiteral("systemctl")), QStringLiteral("#!/bin/sh\ncase $2 in\nenable) mkdir -p '%1'; ln -s /x '%1'/$3 ;;\ndisable) rm '%1'/$3 ;;\nesac\n").arg(wants));
+    const QString unit = m_dataDir.path() + QStringLiteral("/systemd/user/waldrich-dock.service");
+    write(unit, QString());
+    const QByteArray path = qgetenv("PATH");
+    qputenv("PATH", QByteArray(bin.path().toLocal8Bit() + ":/usr/bin:/bin"));
+
+    const QString entry = configPath() + QStringLiteral("/autostart/lu.waldrich.dock.desktop");
+    Importer::enableAutostart();
+    QVERIFY(Importer::isAutostartEnabled());
+    QVERIFY(!QFile::exists(entry));
+
+    // Off takes both away, also an entry from before there was a service.
+    write(entry, QStringLiteral("[Desktop Entry]\n"));
+    Importer::disableAutostart();
+    QVERIFY(!Importer::isAutostartEnabled());
+    QVERIFY(!QFile::exists(entry));
+
+    qputenv("PATH", path);
+    QFile::remove(unit);
 }
 
 void ImporterLogicTest::enableAutostartCopiesTheSystemDesktopFileOverTheUsers()

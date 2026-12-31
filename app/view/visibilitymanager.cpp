@@ -497,7 +497,11 @@ QRect VisibilityManager::acceptableStruts()
 
     switch (m_latteView->location()) {
     case Plasma::Types::TopEdge: {
-        calcs = QRect(m_latteView->x(), m_latteView->screenGeometry().top(), m_latteView->width(), m_strutsThickness);
+        //! The dock is under the strip of the island. An X11 strut goes from the edge of the screen. On
+        //! Wayland KWin adds the margin of the dock to its zone, and then the strip of the island once more.
+        const int strip = m_latteView->positioner()->islandStrip();
+        const int thickness = KWindowSystem::isPlatformX11() ? m_strutsThickness + strip : qMax(1, m_strutsThickness - strip);
+        calcs = QRect(m_latteView->x(), m_latteView->screenGeometry().top(), m_latteView->width(), thickness);
         break;
     }
 

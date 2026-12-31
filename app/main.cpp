@@ -16,8 +16,8 @@
 #include "tools/lattemigration.h"
 
 // C++
-#include <memory>
 #include <csignal>
+#include <memory>
 
 // Qt
 #include <QApplication>
@@ -40,6 +40,7 @@
 #include <KAboutData>
 #include <KDBusService>
 #include <KSharedConfig>
+#include <KSignalHandler>
 // KQuickAddons/QtQuickSettings removed: gone in KF6 (render backend now auto-configured)
 
 
@@ -98,6 +99,12 @@ int main(int argc, char **argv)
                           , {QStringLiteral("single"), i18nc("command line", "Single layout memory mode. Only one layout is active at any case.")}
                           , {QStringLiteral("multiple"), i18nc("command line", "Multiple layouts memory mode. Multiple layouts can be active at any time based on Activities running.")}
                       });
+
+    //! the service restarts it, KCrash must not do it too
+    QCommandLineOption noRespawnOption(QStringList() << QStringLiteral("no-respawn"));
+    noRespawnOption.setDescription(QStringLiteral("Do not start again after a crash."));
+    noRespawnOption.setFlags(QCommandLineOption::HiddenFromHelp);
+    parser.addOption(noRespawnOption);
 
     //! START: Hidden options for Developer and Debugging usage
     QCommandLineOption graphicsOption(QStringList() << QStringLiteral("graphics"));
@@ -400,18 +407,25 @@ int main(int argc, char **argv)
     //! debug/mask options
     Latte::DebugOutput::installMessageHandler(Latte::DebugOutput::outputRequested(parser));
 
-    auto signal_handler = [](int) {
+    //! exit() does nothing before exec(), and starting takes a while
+    bool stopped{false};
+    KSignalHandler::self()->watchSignal(SIGTERM);
+    KSignalHandler::self()->watchSignal(SIGINT);
+    QObject::connect(KSignalHandler::self(), &KSignalHandler::signalReceived, &app, [&stopped]() {
+        stopped = true;
+        //! not quit(): a window may refuse to close
         qGuiApp->exit();
-    };
-
-    std::signal(SIGKILL, signal_handler);
-    std::signal(SIGINT, signal_handler);
+    });
 
     KCrash::setDrKonqiEnabled(true);
-    KCrash::setFlags(KCrash::AutoRestart | KCrash::AlwaysDirectly);
+    KCrash::setFlags(parser.isSet(noRespawnOption) ? KCrash::AlwaysDirectly : KCrash::AutoRestart | KCrash::AlwaysDirectly);
 
     Latte::Corona corona(defaultLayoutOnStartup, layoutNameOnStartup, addViewTemplateNameOnStartup, memoryUsage);
     KDBusService service(KDBusService::Unique);
+
+    if (stopped) {
+        QMetaObject::invokeMethod(&app, []() { qGuiApp->exit(); }, Qt::QueuedConnection);
+    }
 
     return app.exec();
 }

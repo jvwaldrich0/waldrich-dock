@@ -12,6 +12,7 @@
 #include "positionergeometry.h"
 #include "view.h"
 #include "visibilitymanager.h"
+#include "../islandlink.h"
 #include "../lattecorona.h"
 #include "../plasmascreenid.h"
 #include "../screenpool.h"
@@ -71,6 +72,7 @@ Positioner::Positioner(Latte::View *parent)
             connect(m_corona->wm(), &WindowSystem::AbstractWindowInterface::latteWindowAdded, this, &Positioner::updateWaylandId);
         }
 
+        connect(m_corona->islandLink(), &IslandLink::reservedChanged, this, &Positioner::syncGeometry);
         connect(m_corona->layoutsManager(), &Layouts::Manager::currentLayoutIsSwitching, this, &Positioner::onCurrentLayoutIsSwitching);
         /////
 
@@ -291,6 +293,15 @@ Latte::WindowSystem::WindowId Positioner::trackedWindowId()
     }
 
     return m_trackedWindowId;
+}
+
+int Positioner::islandStrip() const
+{
+    if (!m_corona || !m_view->screen() || m_view->location() == Plasma::Types::BottomEdge) {
+        return 0;
+    }
+
+    return m_corona->islandLink()->reserved(m_view->screen()->name());
 }
 
 QString Positioner::currentScreenName() const
@@ -538,6 +549,7 @@ void Positioner::immediateSyncGeometry()
         QRegion freeRegion;;
         QRect maximumRect;
         QRect availableScreenRect = m_view->screen()->geometry();
+        const QRect strip(availableScreenRect.topLeft(), QSize(availableScreenRect.width(), islandStrip()));
 
         if (m_inStartup) {
             //! paint out-of-screen
@@ -575,7 +587,7 @@ void Positioner::immediateSyncGeometry()
                 //! paint out-of-screen
                 freeRegion = availableScreenRect;
             } else {
-                freeRegion = latteCorona->availableScreenRegionWithCriteria(fixedScreen, activityid, ignoreModes, ignoreEdges);
+                freeRegion = latteCorona->availableScreenRegionWithCriteria(fixedScreen, activityid, ignoreModes, ignoreEdges).subtracted(strip);
             }
 
             //! On startup when offscreen use offscreen screen geometry.
@@ -604,6 +616,15 @@ void Positioner::immediateSyncGeometry()
         } else {
             m_view->effects()->setForceTopBorder(false);
             m_view->effects()->setForceBottomBorder(false);
+
+            if (m_view->location() == Plasma::Types::TopEdge && !m_inStartup) {
+                availableScreenRect.setTop(availableScreenRect.top() + strip.height());
+            }
+        }
+
+        if (WindowSystem::LayerShell::setTopMargin(m_view, m_inStartup ? 0 : strip.height())) {
+            //! KWin takes the margin with the next frame, and an idle dock draws none
+            m_view->update();
         }
 
         m_lastAvailableScreenRect = availableScreenRect;

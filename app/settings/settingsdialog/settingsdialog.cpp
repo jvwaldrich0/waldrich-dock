@@ -12,6 +12,7 @@
 #include "../universalsettings.h"
 #include "../generic/generictools.h"
 #include "../screensdialog/screensdialog.h"
+#include "../../islandlink.h"
 #include "../../lattecorona.h"
 #include "../../screenpool.h"
 #include "../../data/layoutdata.h"
@@ -140,6 +141,13 @@ void SettingsDialog::initFileMenu()
     screensAction->setShortcut(QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_S));
     screensAction->setToolTip(i18n("Examine your screens and remove deprecated references"));
     connect(screensAction, &QAction::triggered, this, &SettingsDialog::showScreensDialog);
+
+    if (IslandLink::isInstalled()) {
+        QAction *islandAction = m_fileMenu->addAction(i18n("&Island Settings..."));
+        islandAction->setIcon(QIcon::fromTheme(QStringLiteral("configure")));
+        connect(islandAction, &QAction::triggered, this, &IslandLink::openSettings);
+        m_fileMenu->addSeparator();
+    }
 
     QAction *quitAction = m_fileMenu->addAction(i18n("&Quit Dock"));
     quitAction->setIcon(QIcon::fromTheme(QStringLiteral("application-exit")));

@@ -96,6 +96,8 @@ public:
 public Q_SLOTS:
     Q_INVOKABLE void syncGeometry() override;
     Q_INVOKABLE void hideConfigWindow();
+    Q_INVOKABLE bool hasIsland() const;
+    Q_INVOKABLE void openIslandSettings();
     Q_INVOKABLE void setSticker(bool blockFocusLost);    
     Q_INVOKABLE void updateEffects();
 
