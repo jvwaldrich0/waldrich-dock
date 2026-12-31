@@ -57,6 +57,8 @@ public:
     virtual ~Positioner();
 
     int currentScreenId() const;
+    //! the strip Waldrich Island keeps on the top of this screen, 0 where the dock does not meet it
+    int islandStrip() const;
     QString currentScreenName() const;
 
     int slideOffset() const;

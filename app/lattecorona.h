@@ -45,6 +45,7 @@ class CentralLayout;
 class CoronaEngine;
 class ScreenPool;
 class GlobalShortcuts;
+class IslandLink;
 class UniversalSettings;
 class View;
 class ViewSettingsFactory;
@@ -129,6 +130,7 @@ public:
 
     KActivities::Consumer *activitiesConsumer() const;
     GlobalShortcuts *globalShortcuts() const;
+    IslandLink *islandLink() const;
     ScreenPool *screenPool() const;
     UniversalSettings *universalSettings() const;
     ViewSettingsFactory *viewSettingsFactory() const;
@@ -209,6 +211,8 @@ private Q_SLOTS:
     void onAvailableScreenRegionChangedFrom(Latte::View *origin);
 
 private:
+    IslandLink *m_islandLink{nullptr};
+
     void cleanConfig();
     void qmlRegisterTypes() const;
 

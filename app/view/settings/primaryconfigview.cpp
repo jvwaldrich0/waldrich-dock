@@ -375,7 +375,7 @@ void PrimaryConfigView::syncGeometry()
         }
 
         if (location == Plasma::Types::TopEdge) {
-            yPos = scrGeometry.y() + canvasThickness;
+            yPos = canvasGeometry.y() + canvasThickness;
         } else if (location == Plasma::Types::BottomEdge) {
             yPos = scrGeometry.y() + scrGeometry.height() - canvasThickness - size.height();
         }

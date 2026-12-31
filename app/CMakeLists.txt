@@ -2,6 +2,7 @@ set(waldrichdock-app_SRCS
     alternativeshelper.cpp
     apptypes.cpp
     infoview.cpp
+    islandlink.cpp
     coronahelpers.cpp
     coronaengine.cpp
     lattecorona.cpp

@@ -13,6 +13,7 @@
 #include "apptypes.h"
 #include "coronaengine.h"
 #include "coronahelpers.h"
+#include "islandlink.h"
 #include "waldrichdockadaptor.h"
 #include "plasmascreenid.h"
 #include "qmlobjectloader.h"
@@ -97,6 +98,7 @@ Corona::Corona(bool defaultLayoutOnStartup, QString layoutNameOnStartUp, QString
     //! The engine owns the collaborators; it hands this shell its m_engine pointer first thing
     //! so accessor forwarding already works while the collaborators construct.
     m_engine = new CoronaEngine(this);
+    m_islandLink = new IslandLink(this);
 
     connect(qApp, &QApplication::aboutToQuit, this, &Corona::onAboutToQuit);
 
@@ -315,6 +317,11 @@ PanelShadows *Corona::dialogShadows() const
 GlobalShortcuts *Corona::globalShortcuts() const
 {
     return m_engine->globalShortcuts();
+}
+
+IslandLink *Corona::islandLink() const
+{
+    return m_islandLink;
 }
 
 ScreenPool *Corona::screenPool() const

@@ -225,6 +225,23 @@ void setExclusiveZone(QWindow *window, int zone)
     }
 }
 
+bool setTopMargin(QWindow *window, int margin)
+{
+    if (!QGuiApplication::platformName().startsWith(QLatin1String("wayland"))) {
+        return false;
+    }
+
+    LSW *ls = LSW::get(window);
+    const QMargins margins(0, margin, 0, 0);
+
+    if (!ls || ls->margins() == margins) {
+        return false;
+    }
+
+    ls->setMargins(margins);
+    return true;
+}
+
 void setUnanchored(QWindow *window)
 {
     if (LSW *ls = LSW::get(window)) {
@@ -242,6 +259,7 @@ CanvasPlacement canvasPlacement(Plasma::Types::Location location,
     switch (location) {
     case Plasma::Types::TopEdge:
         placement.anchors = LSW::Anchors(LSW::AnchorTop) | LSW::AnchorLeft | LSW::AnchorRight;
+        placement.margins.setTop(canvasGeometry.y() - screenGeometry.y());
         break;
     case Plasma::Types::BottomEdge:
         placement.anchors = LSW::Anchors(LSW::AnchorBottom) | LSW::AnchorLeft | LSW::AnchorRight;

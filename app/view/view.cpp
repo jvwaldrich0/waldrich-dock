@@ -731,7 +731,7 @@ void View::updateAbsoluteGeometry(bool bypassChecks)
         if (location() == Plasma::Types::BottomEdge) {
             absGeometry.moveTop(screenGeometry().bottom() - currentScreenEdgeMargin - m_normalThickness);
         } else if (location() == Plasma::Types::TopEdge) {
-            absGeometry.moveTop(screenGeometry().top() + currentScreenEdgeMargin);
+            absGeometry.moveTop(screenGeometry().top() + m_positioner->islandStrip() + currentScreenEdgeMargin);
         } else if (location() == Plasma::Types::LeftEdge) {
             absGeometry.moveLeft(screenGeometry().left() + currentScreenEdgeMargin);
         } else if (location() == Plasma::Types::RightEdge) {
