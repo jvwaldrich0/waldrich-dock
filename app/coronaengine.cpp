@@ -118,6 +118,9 @@ CoronaEngine::CoronaEngine(Latte::Corona *shell, const Deps &deps)
 
 CoronaEngine::~CoronaEngine()
 {
+    //! the last one to be made, its destructor still reads the universal settings
+    delete m_layoutsManager;
+
     delete m_activitiesConsumer;
 
     //! IScreenInfo is a plain (non-QObject) helper; an injected one belongs to the caller.
