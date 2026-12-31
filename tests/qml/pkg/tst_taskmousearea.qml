@@ -304,6 +304,19 @@ TestCase {
         verify(!obj.hoveredTimer.running);
     }
 
+    // The middle button has to reach the task; Qt 6 has no Qt.MidButton any more.
+    function test_middleButtonReachesTheTask() {
+        const obj = make();
+        verify(obj.acceptedButtons & Qt.MiddleButton);
+        taskItem.isLauncher = true;
+        root.isLauncher = true;
+
+        mousePress(root, 40, 40, Qt.MiddleButton);
+        compare(root.lastButtonClicked, Qt.MiddleButton);
+        mouseRelease(root, 40, 40, Qt.MiddleButton);
+        compare(taskItem.lastReleased[2], Qt.MiddleButton);
+    }
+
     // onExited restores the preview ability and (with previews on) schedules a
     // hide; onContainsMouseChanged on the same leave drops the pressed flag and
     // un-highlights the hovered windows.
