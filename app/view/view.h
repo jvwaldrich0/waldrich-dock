@@ -200,7 +200,10 @@ public:
     float offset() const;
     void setOffset(float offset);
 
+    //! as the window manager sees it: in device pixels on X11
     QRect absoluteGeometry() const;
+    //! the same in the coordinates of Qt, to place other windows of ours by it
+    QRect logicalGeometry() const;
     QRect screenGeometry() const;
 
     QRect localGeometry() const;
@@ -415,6 +418,7 @@ private:
 
     QRect m_localGeometry;
     QRect m_absoluteGeometry;
+    QRect m_logicalGeometry;
 
     QString m_name;
 

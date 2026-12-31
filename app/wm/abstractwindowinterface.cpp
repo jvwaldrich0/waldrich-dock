@@ -146,7 +146,7 @@ QList<QRect> AbstractWindowInterface::currentScreenGeometries() const
         auto screenGeometry = scr->geometry();
 
         if (KWindowSystem::isPlatformX11() && scr->devicePixelRatio() != 1.0) {
-            screenGeometry = WindowGeometryPredicates::scaledForGlobalScale(screenGeometry, scr->devicePixelRatio());
+            screenGeometry = WindowGeometryPredicates::scaledForGlobalScale(screenGeometry, scr->devicePixelRatio(), screenGeometry.topLeft());
         }
 
         geometries << screenGeometry;

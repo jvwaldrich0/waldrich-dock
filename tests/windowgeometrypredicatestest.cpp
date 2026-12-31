@@ -36,6 +36,7 @@ private Q_SLOTS:
 
     void scaledForGlobalScale_data();
     void scaledForGlobalScale();
+    void scaledForGlobalScale_onASecondScreen();
 };
 
 void WindowGeometryPredicatesTest::isFullScreen_data()
@@ -138,6 +139,16 @@ void WindowGeometryPredicatesTest::scaledForGlobalScale()
     QFETCH(qreal, factor);
     QFETCH(QRect, expected);
     QCOMPARE(Latte::WindowSystem::WindowGeometryPredicates::scaledForGlobalScale(geometry, factor), expected);
+}
+
+void WindowGeometryPredicatesTest::scaledForGlobalScale_onASecondScreen()
+{
+    // Two 1920x1080 screens at 150%: Qt starts the second one at 1920, unscaled, and makes both 1280x720.
+    const QRect second(1920, 0, 1280, 720);
+    QCOMPARE(Latte::WindowSystem::WindowGeometryPredicates::scaledForGlobalScale(second, 1.5, second.topLeft()), QRect(1920, 0, 1920, 1080));
+    // A dock at the bottom of it.
+    QCOMPARE(Latte::WindowSystem::WindowGeometryPredicates::scaledForGlobalScale(QRect(2400, 632, 320, 88), 1.5, second.topLeft()),
+             QRect(2640, 948, 480, 132));
 }
 
 QTEST_APPLESS_MAIN(WindowGeometryPredicatesTest)
