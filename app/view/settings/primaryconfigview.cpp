@@ -405,16 +405,17 @@ void PrimaryConfigView::syncGeometry()
 
     m_geometryWhenVisible = geometry;
 
-    if (KWindowSystem::isPlatformWayland()) {
-        //! layer-shell ignores setPosition()
-        Latte::WindowSystem::LayerShell::placeAt(this, position, scrGeometry);
-    } else {
-        setPosition(position);
-    }
-
     setMaximumSize(size);
     setMinimumSize(size);
-    resize(size);
+
+    if (KWindowSystem::isPlatformWayland()) {
+        //! layer-shell ignores the position
+        Latte::WindowSystem::LayerShell::placeAt(this, position, scrGeometry);
+        resize(size);
+    } else {
+        //! at once: moved first, it could be past the edge of the screen for a moment and be pushed back
+        setGeometry(geometry);
+    }
 
     Q_EMIT m_latteView->configWindowGeometryChanged();
 }
